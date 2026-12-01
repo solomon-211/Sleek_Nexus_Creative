@@ -18,20 +18,8 @@ const navLinks = [
       { icon: 'fa-laptop-code',  label: 'IT Consulting',   to: '/services/consulting' },
     ],
   },
-  {
-    label: 'Work', to: '/work',
-    products: [
-      {
-        badge: 'Coming Soon',
-        sector: 'Hospitality',
-        icon: 'fa-hotel',
-        title: 'SNCInn',
-        desc: 'Hotel management built for South Sudan',
-        body: "Rooms, bookings, billing, and guest requests in one platform — designed for South Sudan's hotels, with offline-first support for power and internet outages.",
-        to: '/products/sncinn',
-      },
-    ],
-  },
+  // Work's products dropdown (SNCInn) is off for now; add `products: [...]` back to show it.
+  { label: 'Work',    to: '/work' },
   { label: 'Contact', to: '/contact' },
   { label: 'Hub',     to: '/innovation-hub', highlight: true },
 ]

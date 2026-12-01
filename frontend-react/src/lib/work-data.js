@@ -12,9 +12,11 @@ export const SNCINN_URL     = null // not yet deployed
 // Live products — shown on Home, on /work, and in the Innovation Hub's
 // "Innovation in Action". Everything said here should be true of the live
 // site; check it there before changing a claim.
-export const liveProducts = [
+// Set `hidden: true` to take a product off the site without deleting it.
+const allProducts = [
   {
     id: 'sncinn',
+    hidden: true, // off the site for now; remove this line to bring it back
     title: 'SNCInn',
     sector: 'Hospitality',
     icon: 'fa-hotel',
@@ -83,6 +85,8 @@ export const liveProducts = [
     services: ['Software Development', 'UI/UX Design', 'Health Technology'],
   },
 ]
+
+export const liveProducts = allProducts.filter((p) => !p.hidden)
 
 export const brandWork = [
   {

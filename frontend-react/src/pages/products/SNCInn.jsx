@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../../components/ui/SEO'
-import { pageSeo } from '../../lib/seo-data'
+import { sncinnSeo } from '../../lib/seo-data'
 import { fadeUp, fadeLeft, fadeRight, staggerContainer, staggerItem } from '../../lib/animations'
 import PageHeader from '../../components/ui/PageHeader'
 import CtaBand from '../../components/ui/CtaBand'
@@ -62,7 +62,7 @@ const STATS = [
 export default function SNCInn() {
   return (
     <>
-      <SEO {...pageSeo['/products/sncinn']} />
+      <SEO {...sncinnSeo} />
 
       <PageHeader
         tone="dark"

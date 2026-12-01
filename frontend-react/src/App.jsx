@@ -28,8 +28,7 @@ const UIUX       = lazy(() => import('./pages/services/UIUX'))
 const Branding   = lazy(() => import('./pages/services/Branding'))
 const Consulting = lazy(() => import('./pages/services/Consulting'))
 
-// Product pages
-const SNCInn     = lazy(() => import('./pages/products/SNCInn'))
+// Product pages: SNCInn (./pages/products/SNCInn) is off the site for now.
 
 // Team-only leads dashboard: its own chunk (with the Supabase library), and
 // rendered without the public site's navbar, footer and contact bar.
@@ -88,7 +87,7 @@ function AnimatedRoutes() {
                   <Route path="/services/consulting" element={<PageWrapper><Consulting /></PageWrapper>} />
 
                   {/* Product pages */}
-                  <Route path="/products/sncinn" element={<PageWrapper><SNCInn /></PageWrapper>} />
+                  <Route path="/products/sncinn" element={<Navigate to="/work" replace />} />
 
                   {/* Redirects for removed pages */}
                   <Route path="/about/our-story"        element={<Navigate to="/about" replace />} />
