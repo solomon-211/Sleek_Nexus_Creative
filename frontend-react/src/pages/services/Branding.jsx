@@ -6,7 +6,7 @@ import SEO from '../../components/ui/SEO'
 import { pageSeo } from '../../lib/seo-data'
 import { fadeUp } from '../../lib/animations'
 import FaqAccordion from '../../components/ui/FaqAccordion'
-import DragGallery from '../../components/ui/DragGallery'
+import MarqueeGallery from '../../components/ui/MarqueeGallery'
 import Img from '../../components/ui/Img'
 import { brandWork as brandGallery } from '../../lib/work-data'
 import CtaBand from '../../components/ui/CtaBand'
@@ -121,7 +121,7 @@ export default function Branding() {
         </div>
       </section>
 
-      {/* BRAND WORK GALLERY — drag to explore */}
+      {/* BRAND WORK GALLERY — scrolls on its own */}
       <section className="py-16 sm:py-24 bg-gray-50">
         <div className="container-page">
           <div className="text-center mb-8">
@@ -132,41 +132,35 @@ export default function Branding() {
               to campaign materials and merchandise.
             </p>
           </div>
-          <p className="flex items-center justify-center gap-2 text-xs font-semibold text-muted uppercase tracking-widest mb-6">
-            <i className="fas fa-hand-pointer" /> Drag to explore
-          </p>
         </div>
-        <div className="container-page">
-          <DragGallery>
-            {brandGallery.map(({ src, title, category, desc }) => (
-              <div
-                key={title}
-                className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 w-[280px] sm:w-[320px] flex-shrink-0"
-              >
-                <div className="relative overflow-hidden h-56 sm:h-64">
-                  <Img
-                    src={src}
-                    alt={title}
-                    sizes="320px"
-                    draggable={false}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none select-none"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
-                    <span className="text-[#1B2F3B] text-xs font-bold uppercase tracking-widest bg-primary px-3 py-1 rounded-full">
-                      {category}
-                    </span>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <span className="text-primary text-xs font-bold uppercase tracking-wider">{category}</span>
-                  <h3 className="font-heading font-bold text-dark mt-1 mb-2">{title}</h3>
-                  <p className="text-muted text-sm leading-relaxed">{desc}</p>
+        <MarqueeGallery>
+          {brandGallery.map(({ src, title, category, desc }) => (
+            <div
+              key={title}
+              className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 w-[280px] sm:w-[320px] flex-shrink-0"
+            >
+              <div className="relative overflow-hidden h-56 sm:h-64">
+                <Img
+                  src={src}
+                  alt={title}
+                  sizes="320px"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none select-none"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                  <span className="text-[#1B2F3B] text-xs font-bold uppercase tracking-widest bg-primary px-3 py-1 rounded-full">
+                    {category}
+                  </span>
                 </div>
               </div>
-            ))}
-          </DragGallery>
-        </div>
+              <div className="p-5">
+                <span className="text-primary text-xs font-bold uppercase tracking-wider">{category}</span>
+                <h3 className="font-heading font-bold text-dark mt-1 mb-2">{title}</h3>
+                <p className="text-muted text-sm leading-relaxed">{desc}</p>
+              </div>
+            </div>
+          ))}
+        </MarqueeGallery>
       </section>
 
       {/* PROCESS */}

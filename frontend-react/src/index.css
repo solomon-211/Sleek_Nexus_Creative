@@ -8,6 +8,14 @@
   to   { transform: translateX(-50%); }
 }
 
+/* MarqueeGallery: visitors who ask for reduced motion get a still strip they
+   can scroll sideways themselves, without the duplicate copy. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-gallery { overflow-x: auto; -webkit-mask-image: none !important; mask-image: none !important; }
+  .marquee-gallery .marquee-track { animation: none; }
+  .marquee-gallery .marquee-copy { display: none; }
+}
+
 /* Diagonal wipe reveal — used for the split CTA section */
 @keyframes wipe-in {
   from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
