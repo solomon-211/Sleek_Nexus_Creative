@@ -8,8 +8,9 @@
  * motion it becomes a plain horizontal scroll instead (see index.css).
  *
  * `speed` is the seconds one full loop takes; raise it to slow the strip down.
+ * `reverse` makes the strip move left-to-right instead.
  */
-export default function MarqueeGallery({ children, speed = 40, className = '' }) {
+export default function MarqueeGallery({ children, speed = 40, reverse = false, className = '' }) {
   return (
     <div
       className={`marquee-gallery overflow-hidden py-4 ${className}`}
@@ -20,12 +21,12 @@ export default function MarqueeGallery({ children, speed = 40, className = '' })
     >
       <div
         className="marquee-track flex w-max animate-marquee hover:[animation-play-state:paused]"
-        style={{ '--marquee-speed': `${speed}s` }}
+        style={{ '--marquee-speed': `${speed}s`, animationDirection: reverse ? 'reverse' : 'normal' }}
       >
         {/* Each copy carries its own trailing gap (pr-6) so the two halves are
             exactly equal and -50% lands on a seamless repeat. */}
         <div className="flex gap-6 pr-6">{children}</div>
-        <div className="marquee-copy flex gap-6 pr-6" aria-hidden="true">{children}</div>
+        <div className="marquee-copy flex gap-6 pr-6" aria-hidden="true" inert>{children}</div>
       </div>
     </div>
   )

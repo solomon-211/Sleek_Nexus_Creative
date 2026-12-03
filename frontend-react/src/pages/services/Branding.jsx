@@ -6,7 +6,7 @@ import SEO from '../../components/ui/SEO'
 import { pageSeo } from '../../lib/seo-data'
 import { fadeUp } from '../../lib/animations'
 import FaqAccordion from '../../components/ui/FaqAccordion'
-import MarqueeGallery from '../../components/ui/MarqueeGallery'
+import BrandWall from '../../components/ui/BrandWall'
 import Img from '../../components/ui/Img'
 import { brandWork as brandGallery } from '../../lib/work-data'
 import CtaBand from '../../components/ui/CtaBand'
@@ -121,46 +121,19 @@ export default function Branding() {
         </div>
       </section>
 
-      {/* BRAND WORK GALLERY — scrolls on its own */}
-      <section className="py-16 sm:py-24 bg-gray-50">
+      {/* BRAND WORK GALLERY — a moving wall of our work */}
+      <section className="relative overflow-hidden py-16 sm:py-24 bg-dark bg-grid-light">
         <div className="container-page">
-          <div className="text-center mb-8">
+          <div className="text-center mb-12 sm:mb-16">
             <p className="eyebrow">Our Work</p>
-            <h2 className="section-title">Brand Showcase</h2>
-            <p className="section-subtitle">
+            <h2 className="section-title !text-white">Brand Showcase</h2>
+            <p className="section-subtitle !text-white/70">
               Real branding work delivered for real organizations, from full corporate identities
               to campaign materials and merchandise.
             </p>
           </div>
         </div>
-        <MarqueeGallery>
-          {brandGallery.map(({ src, title, category, desc }) => (
-            <div
-              key={title}
-              className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 w-[280px] sm:w-[320px] flex-shrink-0"
-            >
-              <div className="relative overflow-hidden h-56 sm:h-64">
-                <Img
-                  src={src}
-                  alt={title}
-                  sizes="320px"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none select-none"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
-                  <span className="text-[#1B2F3B] text-xs font-bold uppercase tracking-widest bg-primary px-3 py-1 rounded-full">
-                    {category}
-                  </span>
-                </div>
-              </div>
-              <div className="p-5">
-                <span className="text-primary text-xs font-bold uppercase tracking-wider">{category}</span>
-                <h3 className="font-heading font-bold text-dark mt-1 mb-2">{title}</h3>
-                <p className="text-muted text-sm leading-relaxed">{desc}</p>
-              </div>
-            </div>
-          ))}
-        </MarqueeGallery>
+        <BrandWall items={brandGallery} />
       </section>
 
       {/* PROCESS */}
