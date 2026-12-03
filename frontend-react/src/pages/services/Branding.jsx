@@ -121,13 +121,13 @@ export default function Branding() {
         </div>
       </section>
 
-      {/* BRAND WORK GALLERY — a moving wall of our work */}
-      <section className="relative overflow-hidden py-16 sm:py-24 bg-dark bg-grid-light">
+      {/* BRAND WORK GALLERY — moves on its own; click a card for the full image */}
+      <section className="py-16 sm:py-24 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-12 sm:mb-16">
+          <div className="text-center mb-8">
             <p className="eyebrow">Our Work</p>
-            <h2 className="section-title !text-white">Brand Showcase</h2>
-            <p className="section-subtitle !text-white/70">
+            <h2 className="section-title">Brand Showcase</h2>
+            <p className="section-subtitle">
               Real branding work delivered for real organizations, from full corporate identities
               to campaign materials and merchandise.
             </p>

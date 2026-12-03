@@ -6,12 +6,10 @@ import Img from './Img'
 import MarqueeGallery from './MarqueeGallery'
 
 /**
- * BrandWall — the brand showcase as a moving gallery wall.
- *
- * Two slightly tilted rows drift in opposite directions on their own. Hovering
- * a row pauses it; a tile lifts and shows its title. Clicking a tile opens a
- * viewer with the full piece, its story, and previous/next controls (arrow
- * keys and Esc work too).
+ * BrandWall — the brand showcase: one row of work cards that moves across the
+ * page on its own and pauses while hovered. Clicking a card opens a viewer with
+ * the whole image, its story, thumbnails of every piece, and previous/next
+ * controls (arrow keys, swipe and Esc work too).
  *
  * `items` is a list of { src, title, category, desc } (see brandWork in
  * lib/work-data.js).
@@ -23,32 +21,16 @@ export default function BrandWall({ items }) {
     return Number.isInteger(n) && n >= 1 && n <= items.length ? n - 1 : null
   })
 
-  // The second row starts from the other end, so the two rows never line up.
-  const rowTwo = [...items].reverse()
-
   return (
     <>
-      {/* The tilt is on a wider-than-screen band, so its corners stay off screen. */}
-      <div className="-rotate-2 -mx-[5vw] w-[110vw] space-y-6">
-        <MarqueeGallery speed={45}>
-          {items.map((item, i) => (
-            <Tile key={item.title} item={item} index={i} onOpen={() => setOpenIndex(i)} />
-          ))}
-        </MarqueeGallery>
-        <MarqueeGallery speed={55} reverse>
-          {rowTwo.map((item, i) => (
-            <Tile
-              key={item.title}
-              item={item}
-              index={i + 1}
-              onOpen={() => setOpenIndex(items.length - 1 - i)}
-            />
-          ))}
-        </MarqueeGallery>
-      </div>
+      <MarqueeGallery speed={40}>
+        {items.map((item, i) => (
+          <Card key={item.title} item={item} onOpen={() => setOpenIndex(i)} />
+        ))}
+      </MarqueeGallery>
 
-      <p className="mt-10 text-center text-xs font-semibold uppercase tracking-widest text-white/60">
-        Hover to pause · Click any piece to see it up close
+      <p className="mt-6 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted">
+        <i className="fas fa-expand" aria-hidden="true" /> Click any piece to see the full image
       </p>
 
       {/* Portalled to <body>: the page wrapper is animated with transforms, which
@@ -65,52 +47,47 @@ export default function BrandWall({ items }) {
   )
 }
 
-// Studio backdrops the cut-out products sit on, rotated tile to tile so the
-// wall has rhythm. Light enough for black garments, warm enough for white ones.
+// Studio backdrops the cut-out products sit on in the viewer, rotated piece
+// to piece. Light enough for black garments, warm enough for white ones.
 const BACKDROPS = [
   'radial-gradient(circle at 50% 38%, #FFFFFF 0%, #FFE9D6 55%, #FBD3B0 100%)', // warm peach
   'radial-gradient(circle at 50% 38%, #FFFFFF 0%, #E6EEF3 55%, #C9D8E2 100%)', // cool mist
   'radial-gradient(circle at 50% 38%, #FFFFFF 0%, #F3EEE6 55%, #E2D6C4 100%)', // sand
 ]
 
-function Tile({ item, index, onOpen }) {
-  const { src, title, category } = item
+function Card({ item, onOpen }) {
+  const { src, title, category, desc } = item
   return (
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`View ${title}`}
-      style={{ backgroundImage: BACKDROPS[index % BACKDROPS.length] }}
-      className={`group relative flex-shrink-0 w-[200px] sm:w-[240px] aspect-[3/4] ${index % 2 ? 'mt-8' : ''}
-        rounded-[1.75rem] overflow-hidden text-left ring-1 ring-white/20
-        shadow-[0_14px_34px_rgba(0,0,0,0.3)] transition-all duration-500
-        hover:-translate-y-2 hover:shadow-[0_28px_60px_rgba(0,0,0,0.45)]
-        focus-visible:outline focus-visible:outline-4 focus-visible:outline-primary`}
+      aria-label={`View ${title}: full image`}
+      className="group bg-white rounded-2xl overflow-hidden text-left shadow-sm hover:shadow-xl transition-all duration-300 w-[280px] sm:w-[320px] flex-shrink-0
+        focus-visible:outline focus-visible:outline-4 focus-visible:outline-primary"
     >
-      {/* Floor shadow, so the product looks like it stands on the backdrop. */}
-      <span aria-hidden="true" className="absolute bottom-[9%] left-1/2 h-5 w-3/5 -translate-x-1/2 rounded-[50%] bg-black/25 blur-md transition-all duration-500 group-hover:w-1/2 group-hover:bg-black/15" />
-
-      <Img
-        src={src}
-        alt=""
-        sizes="240px"
-        loading="lazy"
-        draggable={false}
-        className="relative h-full w-full object-contain p-2 drop-shadow-[0_14px_14px_rgba(0,0,0,0.22)] transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-[1.08] select-none"
-      />
-
-      <span className="absolute top-3 left-3 rounded-full bg-dark/90 px-3 py-1 text-[0.6rem] font-bold uppercase tracking-widest text-white">
-        {category}
-      </span>
-
-      {/* Title slides up on hover / keyboard focus. */}
-      <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-dark via-dark/85 to-transparent px-4 pb-4 pt-12
-        translate-y-full transition-transform duration-500 group-hover:translate-y-0 group-focus-visible:translate-y-0">
-        <span className="font-heading font-bold text-white leading-tight">{title}</span>
-        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary text-dark">
-          <i className="fas fa-expand text-sm" aria-hidden="true" />
-        </span>
-      </span>
+      <div className="relative overflow-hidden h-56 sm:h-64">
+        <Img
+          src={src}
+          alt=""
+          sizes="320px"
+          loading="lazy"
+          draggable={false}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 select-none"
+        />
+        <div className="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
+          <span className="text-[#1B2F3B] text-xs font-bold uppercase tracking-widest bg-primary px-3 py-1 rounded-full">
+            {category}
+          </span>
+          <span className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-dark">
+            <i className="fas fa-expand" aria-hidden="true" /> View
+          </span>
+        </div>
+      </div>
+      <div className="p-5">
+        <span className="text-primary text-xs font-bold uppercase tracking-wider">{category}</span>
+        <h3 className="font-heading font-bold text-dark mt-1 mb-2">{title}</h3>
+        <p className="text-muted text-sm leading-relaxed">{desc}</p>
+      </div>
     </button>
   )
 }
