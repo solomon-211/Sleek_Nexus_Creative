@@ -25,8 +25,8 @@ export default function MarqueeGallery({ children, speed = 40, reverse = false, 
       >
         {/* Each copy carries its own trailing gap (pr-6) so the two halves are
             exactly equal and -50% lands on a seamless repeat. */}
-        <div className="flex gap-6 pr-6">{children}</div>
-        <div className="marquee-copy flex gap-6 pr-6" aria-hidden="true" inert>{children}</div>
+        <div className="flex items-start gap-6 pr-6">{children}</div>
+        <div className="marquee-copy flex items-start gap-6 pr-6" aria-hidden="true" inert>{children}</div>
       </div>
     </div>
   )
