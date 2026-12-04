@@ -137,6 +137,30 @@
       960
     ]
   },
+  "/images/sncinn-courtyard.jpg": {
+    "w": 1600,
+    "h": 1008,
+    "widths": [
+      128,
+      640,
+      960,
+      1280
+    ]
+  },
+  "/images/sncinn-logo-light.png": {
+    "w": 640,
+    "h": 308,
+    "widths": [
+      128
+    ]
+  },
+  "/images/sncinn-logo.png": {
+    "w": 640,
+    "h": 308,
+    "widths": [
+      128
+    ]
+  },
   "/images/software-dev.jpg": {
     "w": 540,
     "h": 360,

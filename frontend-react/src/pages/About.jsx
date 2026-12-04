@@ -214,7 +214,7 @@ export default function About() {
       </section>
 
       {/* Core Values */}
-      <section className="py-16 sm:py-24">
+      <section className="pattern-soft py-16 sm:py-24 bg-gray-100">
         <div className="container-page">
           <div className="text-center mb-10 sm:mb-14">
             <p className="eyebrow">What We Stand For</p>

@@ -1,4 +1,7 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
+import { readdirSync, rmSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
+import process from 'node:process'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { generateIcons } from './scripts/generate-icons.mjs'
@@ -27,10 +30,37 @@ function iconSubset() {
   }
 }
 
+// SNCInn is not launched yet (see src/lib/sncinn-live.js). Its pages are left
+// out of the build by the code; this also removes its pictures and video from
+// dist/, so nothing of SNCInn is published until VITE_SNCINN_LIVE=true.
+function leaveOutSncinnFiles() {
+  let live = true
+  let outDir = 'dist'
+  return {
+    name: 'leave-out-sncinn-files',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir
+      live = loadEnv(config.mode, process.cwd(), 'VITE_').VITE_SNCINN_LIVE === 'true' || process.env.VITE_SNCINN_LIVE === 'true'
+    },
+    closeBundle() {
+      if (live) return
+      for (const dir of ['', 'images', 'videos']) {
+        const folder = join(outDir, dir)
+        if (!existsSync(folder)) continue
+        for (const name of readdirSync(folder)) {
+          if (name.startsWith('sncinn')) rmSync(join(folder, name), { recursive: true, force: true })
+        }
+      }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     iconSubset(),
+    leaveOutSncinnFiles(),
     react(),
     VitePWA({
       registerType: 'autoUpdate',

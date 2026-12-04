@@ -51,7 +51,7 @@ export default function WebDev() {
       </section>
 
       {/* Process */}
-      <section className="py-16 sm:py-24 bg-gray-50">
+      <section className="pattern-soft py-16 sm:py-24 bg-gray-50">
         <div className="container-page">
           <div className="text-center mb-14">
             <p className="eyebrow">How We Work</p>

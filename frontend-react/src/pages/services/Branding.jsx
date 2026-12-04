@@ -122,7 +122,7 @@ export default function Branding() {
       </section>
 
       {/* BRAND WORK GALLERY — moves on its own; click a card for the full image */}
-      <section className="py-16 sm:py-24 bg-gray-50">
+      <section className="pattern-soft py-16 sm:py-24 bg-gray-50">
         <div className="container-page">
           <div className="text-center mb-8">
             <p className="eyebrow">Our Work</p>

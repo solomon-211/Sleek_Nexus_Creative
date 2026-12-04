@@ -54,3 +54,8 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Old SNCInn build (LocalLinK): everything useful has been moved into sncinn/
+# and frontend-react/src/sncinn. It contains secrets (server/.env) and is
+# about to be deleted, so it must never be committed.
+LocalLinK/

@@ -28,7 +28,7 @@ export default function Work() {
       />
 
       {/* Live products — one navy panel each, mirrored so the page alternates */}
-      <section className="py-16 sm:py-24 bg-gray-50">
+      <section className="pattern-soft py-16 sm:py-24 bg-gray-50">
         <div className="container-page space-y-8 sm:space-y-10">
           <div className="text-center mb-2 sm:mb-4">
             <p className="eyebrow">Live Products</p>

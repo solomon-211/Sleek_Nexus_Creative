@@ -157,7 +157,7 @@ export default function GetStarted() {
                 variants={staggerItem}
                 href={href}
                 {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="card group p-4 sm:p-6 flex flex-col border-2 border-primary/40 hover:border-primary"
+                className="card group p-4 sm:p-6 flex flex-col hover:-translate-y-1"
               >
                 <div className="mb-4 sm:mb-5">
                   <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-dark flex items-center justify-center">
@@ -335,23 +335,27 @@ export default function GetStarted() {
             </motion.aside>
           </div>
 
-          {/* Other ways in — one slim strip */}
-          <div className="mt-12 sm:mt-16 rounded-2xl bg-gray-50 px-6 py-6 sm:px-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-8">
-            <div className="lg:w-56 flex-shrink-0">
-              <p className="font-heading font-black uppercase text-dark leading-tight">Not here to hire us?</p>
-              <p className="text-muted text-xs mt-1">There are other ways to work with SNC.</p>
+          {/* Other ways in: a navy panel so it stands apart from the form,
+              with each kind of partner as its own clickable tile. */}
+          <div className="mt-12 sm:mt-16 rounded-[1.375rem] bg-dark px-6 py-7 sm:px-8 sm:py-8 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8 shadow-[0_24px_60px_rgba(35,61,77,0.30)]">
+            <div className="lg:w-60 flex-shrink-0">
+              <p className="font-heading text-xl font-black uppercase text-white leading-tight">Not here to hire us?</p>
+              <p className="text-white/65 text-sm mt-1.5">There are other ways to work with SNC.</p>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 flex-1">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 flex-1">
               {[
                 { icon: 'fa-building',            label: 'Organizations & NGOs' },
                 { icon: 'fa-hand-holding-dollar', label: 'Investors & Funders' },
                 { icon: 'fa-rocket',              label: 'Startups & Innovators' },
                 { icon: 'fa-graduation-cap',      label: 'Students & Researchers' },
               ].map(({ icon, label }) => (
-                <Link key={label} to="/innovation-hub" className="group flex items-center gap-2.5 text-sm font-semibold text-dark hover:text-primary transition-colors">
-                  <i className={`fas ${icon} text-primary w-4`} />
-                  {label}
-                 
+                <Link key={label} to="/innovation-hub"
+                  className="group flex items-center gap-3 rounded-xl bg-white px-4 py-3.5 text-sm font-bold text-dark shadow-[0_8px_20px_rgba(0,0,0,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#A8420B]">
+                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primary text-white">
+                    <i className={`fas ${icon} text-sm`} />
+                  </span>
+                  <span className="flex-1 leading-tight">{label}</span>
+                  <i className="fas fa-arrow-right text-xs text-dark/40 transition-transform group-hover:translate-x-1 group-hover:text-[#A8420B]" />
                 </Link>
               ))}
             </div>

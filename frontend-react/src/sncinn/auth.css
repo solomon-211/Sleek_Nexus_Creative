@@ -1,0 +1,366 @@
+/* SNCInn sign-in, create account, set-up and launching-soon screens: a
+   frosted-glass card over the courtyard photo. Ported from the first SNCInn
+   build (LocalLinK/client/src/auth.css). */
+/* ── Sign-in / register — clean, centred, Apple-style ── */
+.ap-auth {
+  /* Frosted-glass theme: light text on a blurred, darkened photo */
+  --ap-text: #fff;
+  --ap-muted: rgba(255, 255, 255, .78);
+  --ap-line: rgba(255, 255, 255, .22);
+  --ap-field: rgba(255, 255, 255, .72);
+  --ap-glass: rgba(255, 255, 255, .12);
+  --ap-glass-edge: rgba(255, 255, 255, .32);
+  --ap-orange: #F85B06;
+  --ap-link: #FFB07A;
+  --ap-red: #D40F0F;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding-top: 24px;
+  background:
+    linear-gradient(180deg, rgba(20, 19, 18, .6) 0%, rgba(20, 19, 18, .45) 45%, rgba(20, 19, 18, .72) 100%),
+    url('/images/sncinn-courtyard.jpg') center / cover no-repeat fixed,
+    #262524;
+  color: var(--ap-text);
+  font-family: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ap-main {
+  display: flex;
+  width: calc(100% - 32px);
+  max-width: 480px;
+  margin: auto;
+  padding: 32px 32px 24px;
+  border: 1px solid var(--ap-glass-edge);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .07));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ap-logo-link { display: block; margin-bottom: 16px; }
+.ap-logo { display: block; width: auto; height: 104px; }
+.ap-welcome {
+  margin: 0 0 8px;
+  color: var(--ap-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.ap-title {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .25);
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.125;
+  letter-spacing: -.01em;
+}
+
+.ap-intro {
+  margin: 0 0 22px;
+  color: var(--ap-muted);
+  font-size: 15px;
+  line-height: 1.47;
+}
+
+.ap-form { width: 100%; text-align: left; }
+
+.ap-notice {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ap-notice.error   { border: 1px solid rgba(255, 140, 140, .5); background: rgba(212, 15, 15, .32); color: #fff; }
+.ap-notice.success { border: 1px solid rgba(255, 176, 122, .5); background: rgba(248, 91, 6, .3); color: #fff; }
+
+/* Stacked field group — fields join into one rounded block */
+.ap-group { display: flex; flex-direction: column; }
+
+.ap-field { position: relative; }
+.ap-field + .ap-field { margin-top: -1px; }
+
+.ap-field input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 20px 16px 5px;
+  border: 1px solid var(--ap-glass-edge);
+  border-radius: 0;
+  outline: none;
+  background: var(--ap-glass);
+  color: var(--ap-text);
+  caret-color: var(--ap-orange);
+  font: inherit;
+  font-size: 16px;
+  transition: box-shadow .15s, border-color .15s;
+}
+.ap-field:first-child input { border-radius: 12px 12px 0 0; }
+.ap-field:last-child input  { border-radius: 0 0 12px 12px; }
+.ap-field:only-child input  { border-radius: 12px; }
+
+.ap-field input:focus {
+  position: relative;
+  z-index: 1;
+  border-color: var(--ap-orange);
+  background: rgba(255, 255, 255, .18);
+  box-shadow: 0 0 0 4px rgba(248, 91, 6, .3);
+}
+
+.ap-field label {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 17px;
+  color: var(--ap-field);
+  font-size: 16px;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transform-origin: left top;
+  transition: top .15s, font-size .15s, transform .15s;
+}
+.ap-field input:focus + label,
+.ap-field input:not(:placeholder-shown) + label {
+  top: 7px;
+  font-size: 11px;
+  transform: none;
+}
+
+.ap-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, .35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: ap-spin .7s linear infinite;
+}
+@keyframes ap-spin { to { transform: rotate(360deg); } }
+
+.ap-hint { margin: 10px 2px 0; color: var(--ap-muted); font-size: 13px; }
+
+/* Remember me + Forgot password */
+.ap-options {
+  display: flex;
+  margin-top: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.ap-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ap-text);
+  cursor: pointer;
+  user-select: none;
+}
+.ap-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ap-orange);
+  cursor: pointer;
+}
+.ap-text-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ap-link);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+}
+.ap-text-btn:hover { text-decoration: underline; }
+.ap-text-btn:focus-visible,
+.ap-check input:focus-visible { outline: 2px solid var(--ap-orange); outline-offset: 2px; }
+
+.ap-help {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--ap-glass-edge);
+  border-radius: 12px;
+  background: var(--ap-glass);
+  color: var(--ap-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.ap-help strong { display: block; margin-bottom: 4px; color: var(--ap-text); font-size: 14px; }
+.ap-help p { margin: 0 0 4px; }
+.ap-help p:last-child { margin: 0; }
+.ap-help a { color: var(--ap-link); font-weight: 600; }
+
+.ap-submit {
+  display: flex;
+  width: 100%;
+  height: 50px;
+  margin-top: 18px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ap-orange);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(248, 91, 6, .28);
+  transition: background .15s, box-shadow .15s, transform .1s;
+}
+.ap-submit:hover:not(:disabled) { background: #E04F02; box-shadow: 0 8px 22px rgba(248, 91, 6, .36); }
+.ap-submit:active:not(:disabled) { transform: translateY(1px); }
+.ap-submit:focus-visible { outline: 3px solid rgba(248, 91, 6, .4); outline-offset: 2px; }
+.ap-submit:disabled { opacity: .75; cursor: wait; }
+
+.ap-links {
+  width: 100%;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ap-line);
+  font-size: 14px;
+}
+.ap-links p { margin: 0; color: var(--ap-muted); }
+.ap-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ap-link);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+.ap-links button:hover { text-decoration: underline; }
+
+.ap-footer {
+  margin-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: rgba(255, 255, 255, .7);
+  font-size: 12px;
+}
+.ap-footer-inner {
+  display: flex;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+}
+.ap-footer a { color: var(--ap-link); }
+.ap-footer a:hover { text-decoration: underline; }
+
+/* Register has six fields — compact everything so it fits without scrolling */
+.ap-register .ap-main {
+  padding: 22px 28px 18px;
+  border-color: rgba(255, 255, 255, .46);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .27), rgba(255, 255, 255, .11));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .42);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  backdrop-filter: blur(28px) saturate(1.7);
+}
+.ap-register .ap-logo-link { margin-bottom: 10px; }
+.ap-register .ap-logo { height: 60px; }
+.ap-register .ap-welcome { margin-bottom: 4px; font-size: 10px; }
+.ap-register .ap-title { margin-bottom: 4px; font-size: 23px; }
+.ap-register .ap-intro { margin-bottom: 14px; font-size: 14px; }
+.ap-register .ap-group { gap: 8px; }
+.ap-register .ap-field + .ap-field { margin-top: 0; }
+.ap-register .ap-field input {
+  height: 43px;
+  padding: 16px 14px 3px;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font-size: 15px;
+}
+.ap-register .ap-field:first-child input,
+.ap-register .ap-field:last-child input { border-radius: 11px; }
+.ap-register .ap-field input:focus { background: rgba(255, 255, 255, .23); }
+.ap-register .ap-field label { left: 15px; font-size: 15px; }
+.ap-register .ap-field input:focus + label,
+.ap-register .ap-field input:not(:placeholder-shown) + label { top: 5px; font-size: 10.5px; }
+.ap-register .ap-hint { margin-top: 6px; font-size: 12px; }
+.ap-register .ap-submit { height: 44px; margin-top: 12px; }
+.ap-register .ap-links { margin-top: 12px; padding-top: 10px; }
+.ap-register .ap-help { margin-top: 10px; padding: 9px 12px; }
+.ap-register .ap-help strong { font-size: 13px; }
+
+/* Short laptop screens */
+@media (max-height: 720px) {
+  .ap-auth { padding-top: 14px; }
+  .ap-footer { margin-top: 14px; }
+  .ap-main { padding-top: 24px; padding-bottom: 18px; }
+  .ap-logo { height: 84px; }
+  .ap-register .ap-main { padding-top: 16px; padding-bottom: 14px; }
+  .ap-register .ap-logo { height: 46px; }
+  .ap-register .ap-title { font-size: 21px; }
+  .ap-register .ap-intro { margin-bottom: 10px; }
+  .ap-register .ap-hint { display: none; }
+  .ap-register .ap-welcome { display: none; }
+  .ap-register .ap-field input { height: 40px; padding-top: 14px; }
+  .ap-register .ap-field input:focus + label,
+  .ap-register .ap-field input:not(:placeholder-shown) + label { top: 3px; }
+}
+
+/* iOS ignores fixed backgrounds; fall back to scroll there */
+@supports (-webkit-touch-callout: none) {
+  .ap-auth { background-attachment: scroll; }
+}
+
+@media (max-width: 520px) {
+  .ap-auth { padding-top: 16px; }
+  .ap-main { padding: 24px 18px 20px; border-radius: 20px; }
+  .ap-logo { height: 88px; }
+  .ap-title { font-size: 25px; }
+  .ap-intro { margin-bottom: 18px; }
+  .ap-register .ap-main { padding: 18px 16px 14px; }
+  .ap-footer-inner { flex-direction: column; align-items: center; text-align: center; }
+}
+
+/* Keep browser autofill from painting fields solid yellow/white on the glass */
+.ap-field input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  box-shadow: 0 0 0 1000px rgba(60, 50, 44, .85) inset;
+  transition: background-color 9999s;
+}
+
+/* Browsers without backdrop-filter: fall back to a solid dark card */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ap-main { background: rgba(38, 37, 36, .92); }
+}
+
+
+/* Extra pieces used by SNCInn's screens */
+.ap-main { gap: 0; }
+.ap-choice {
+  display: flex; width: 100%; align-items: flex-start; gap: 14px; margin-top: 10px; padding: 16px;
+  border: 1px solid var(--ap-glass-edge); border-radius: 14px; background: var(--ap-glass); color: var(--ap-text);
+  text-align: left; cursor: pointer; transition: background .15s, border-color .15s;
+}
+.ap-choice:hover { border-color: var(--ap-orange); background: rgba(255, 255, 255, .18); }
+.ap-choice-icon { display: flex; width: 42px; height: 42px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 12px; background: var(--ap-orange); color: #fff; }
+.ap-choice strong { display: block; font-size: 15px; }
+.ap-choice span.ap-choice-sub { display: block; margin-top: 2px; color: var(--ap-muted); font-size: 13px; line-height: 1.4; }
+.ap-secondary {
+  display: flex; width: 100%; height: 46px; margin-top: 10px; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--ap-glass-edge); border-radius: 12px; background: var(--ap-glass); color: #fff;
+  font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.ap-secondary:hover { background: rgba(255, 255, 255, .2); }
+.ap-row { display: flex; gap: 10px; }
+.ap-row > * { flex: 1; }

@@ -5,7 +5,6 @@ import { sncinnSeo } from '../../lib/seo-data'
 import { fadeUp, fadeLeft, fadeRight, staggerContainer, staggerItem } from '../../lib/animations'
 import PageHeader from '../../components/ui/PageHeader'
 import CtaBand from '../../components/ui/CtaBand'
-import { SNCINN_URL } from '../../lib/work-data'
 
 const FEATURES = [
   { icon: 'fa-calendar-check',       title: 'Room & Booking Management',   desc: 'Live room calendar, walk-in and online bookings, and transactional double-booking prevention across all room types.' },
@@ -69,6 +68,14 @@ export default function SNCInn() {
         label="Product · Hospitality"
         title="SNCInn"
         desc="A multi-tenant, offline-capable hotel management platform — rooms, bookings, billing, guest requests, and manager control in one place. Built for South Sudan's hotels."
+        actions={<>
+          <Link to="/sncinn/demo" className="btn-primary inline-flex items-center gap-2">
+            <i className="fas fa-play text-xs" /> Explore the demo
+          </Link>
+          <Link to="/sncinn" className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-dark">
+            Visit the SNCInn website <i className="fas fa-arrow-right text-xs" />
+          </Link>
+        </>}
       />
 
       {/* ── Stats bar ── */}
@@ -85,6 +92,62 @@ export default function SNCInn() {
               </motion.div>
             ))}
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── See it in action: the demo ── */}
+      <section className="py-16 sm:py-24">
+        <div className="container-page">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <motion.div variants={fadeLeft} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <img src="/images/sncinn-logo.png" alt="SNCInn — Hotel Management System" width="640" height="308" className="w-64 max-w-full mb-8" />
+              <p className="eyebrow">See It in Action</p>
+              <h2 className="section-title">Explore the dashboard yourself</h2>
+              <p className="text-muted leading-relaxed mb-6">
+                Open a sample hotel in Juba and use SNCInn the way a hotel team does: check a guest in,
+                add dinner to their bill, take payment in SSP, watch a guest request arrive from a room's
+                QR code, and see the cleaning list update when someone checks out. No sign-up needed.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link to="/sncinn/demo" className="btn-primary inline-flex items-center gap-2">
+                  <i className="fas fa-play text-xs" /> Explore the demo
+                </Link>
+                <Link to="/sncinn/login" className="inline-flex items-center gap-2 rounded-lg border border-gray-300 px-6 py-3 font-semibold text-dark transition-colors hover:border-dark">
+                  <i className="fas fa-right-to-bracket text-xs" /> Staff log in
+                </Link>
+              </div>
+            </motion.div>
+
+            <motion.div variants={fadeRight} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <div className="card p-3 sm:p-4 shadow-[0_24px_60px_rgba(35,61,77,0.18)]">
+                <div className="rounded-xl bg-dark p-4 text-white">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-black">SNCInn <span className="font-normal text-white/50">· Nile Breeze Hotel</span></span>
+                    <span className="flex items-center gap-2 text-xs text-white/60"><span className="w-2 h-2 rounded-full bg-emerald-400" /> Online</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {[['Occupancy', '69%'], ['In house', '9 guests'], ['Paid today', '$1,240'], ['Requests', '3 open']].map(([l, v]) => (
+                      <div key={l} className="rounded-lg bg-white/[0.08] p-3">
+                        <div className="text-[0.65rem] uppercase tracking-widest text-white/50">{l}</div>
+                        <div className="text-lg font-black">{v}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {[
+                    ['fa-right-to-bracket', 'Check in Achol Garang · Room 202', 'text-sky-600'],
+                    ['fa-bell', 'Room 301 asked for fresh towels · 4 min ago', 'text-primary'],
+                    ['fa-broom', 'Room 107 needs cleaning after check-out', 'text-amber-600'],
+                  ].map(([icon, text, color]) => (
+                    <li key={text} className="flex items-center gap-3 rounded-lg border border-gray-100 px-3 py-2.5">
+                      <i className={`fas ${icon} ${color} w-4`} /> <span className="text-dark">{text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -195,12 +258,12 @@ export default function SNCInn() {
       </section>
 
       {/* ── Pricing ── */}
-      <section className="py-16 sm:py-24">
+      <section id="pricing" className="py-16 sm:py-24">
         <div className="container-page">
           <motion.div className="text-center mb-10 sm:mb-14" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
             <p className="eyebrow">Pricing</p>
             <h2 className="section-title">Simple, transparent pricing</h2>
-            <p className="section-subtitle">Start with a free pilot. No setup fees for the first 3 hotels.</p>
+            <p className="section-subtitle">Start with a free pilot. One month free for our first pilot hotel.</p>
           </motion.div>
 
           <motion.div
@@ -238,6 +301,12 @@ export default function SNCInn() {
                 >
                   {price === 'Custom' ? 'Contact Us' : 'Get Started'}
                 </Link>
+                <Link
+                  to={`/sncinn/demo?plan=${name.toLowerCase()}`}
+                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold text-dark transition-colors hover:bg-gray-50"
+                >
+                  <i className="fas fa-play text-[0.65rem] text-primary" /> Try the {name} demo
+                </Link>
               </motion.div>
             ))}
           </motion.div>
@@ -254,7 +323,7 @@ export default function SNCInn() {
             {[
               { icon: 'fa-code',        title: 'Built by SNC',         desc: 'SNCInn is designed and maintained by Sleek Nexus Creative — the same team behind EduPortal and HealthHub Bridge.', to: '/about',       cta: 'About us' },
               { icon: 'fa-mobile-alt',  title: 'Flutter App Coming',   desc: 'A Flutter staff app for housekeeping, maintenance, and manager alerts is in development for Phase 2.', to: '/services/mobile-apps', cta: 'Mobile apps' },
-              { icon: 'fa-paper-plane', title: 'Pilot Your Hotel',     desc: 'We onboard the first 3 hotels free. Tell us about your property and we\'ll be in touch within 24 hours.', to: '/contact',     cta: 'Apply for pilot' },
+              { icon: 'fa-paper-plane', title: 'Pilot Your Hotel',     desc: 'Our first pilot hotel gets one month free. Tell us about your property and we\'ll be in touch within 24 hours.', to: '/contact',     cta: 'Apply for pilot' },
             ].map(({ icon, title, desc, to, cta }) => (
               <motion.div key={title} variants={staggerItem} className="card p-6">
                 <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
@@ -274,9 +343,9 @@ export default function SNCInn() {
       <CtaBand
         label="Free Pilot Available"
         title="Ready to modernise your hotel?"
-        desc="Join the pilot programme — free for the first 3 months. We visit, set up, and train your team."
+        desc="Join the pilot programme — one month free for our first pilot hotel. We visit, set up, and train your team."
         primary={{ to: '/contact', label: 'Apply for Pilot' }}
-        secondary={{ to: '/work', label: 'See Our Work' }}
+        secondary={{ to: '/sncinn/demo', label: 'Explore the Demo' }}
       />
     </>
   )

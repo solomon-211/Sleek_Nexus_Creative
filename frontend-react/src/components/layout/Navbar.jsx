@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import Img from '../ui/Img'
 import SearchDialog from './SearchDialog'
+import { SNCINN_LIVE } from '../../lib/sncinn-live'
 
 // ── Nav data ──────────────────────────────────────────────────────────────────
 const navLinks = [
@@ -18,8 +19,11 @@ const navLinks = [
       { icon: 'fa-laptop-code',  label: 'IT Consulting',   to: '/services/consulting' },
     ],
   },
-  // Work's products dropdown (SNCInn) is off for now; add `products: [...]` back to show it.
-  { label: 'Work',    to: '/work' },
+  { label: 'Work', to: '/work' },
+  // SNCInn, our hotel management product: a plain link to its own website.
+  // keepCase: shown as "SNCInn", not upper-cased like the other menu items.
+  // Shown only once SNCInn is launched (lib/sncinn-live.js).
+  ...(SNCINN_LIVE ? [{ label: 'SNCInn', to: '/sncinn', keepCase: true }] : []),
   { label: 'Contact', to: '/contact' },
   { label: 'Hub',     to: '/innovation-hub', highlight: true },
 ]
@@ -46,57 +50,6 @@ function DropdownMenu({ items }) {
         </li>
       ))}
     </motion.ul>
-  )
-}
-
-// ── Products dropdown — rich card per product ─────────────────────────────────
-function ProductsDropdown({ items, parentTo }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: -6 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -6 }}
-      transition={{ duration: 0.16 }}
-      className="absolute top-[calc(100%+10px)] left-0 bg-white rounded-xl shadow-[0_12px_40px_rgba(0,0,0,0.25)] w-[340px] p-3 z-50"
-    >
-      <Link
-        to={parentTo}
-        className="flex items-center justify-between px-3 py-2 mb-1 text-xs font-bold uppercase tracking-widest text-muted hover:text-primary transition-colors rounded-lg hover:bg-primary/[0.05]"
-      >
-        All Work <i className="fas fa-arrow-right text-[0.6rem]" />
-      </Link>
-      <div className="h-px bg-gray-100 mb-2" />
-      {items.map(({ badge, sector, icon, title, desc, body, to: pto }) => (
-        <div key={pto} className="rounded-xl border border-gray-100 overflow-hidden">
-          <div className="flex items-center gap-3 bg-dark px-4 py-3">
-            <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
-              <i className={`fas ${icon} text-primary text-sm`} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="text-white font-bold text-sm">{title}</span>
-                {badge && (
-                  <span className="text-[0.6rem] font-bold uppercase tracking-widest bg-primary/20 text-primary px-2 py-0.5 rounded-full">
-                    {badge}
-                  </span>
-                )}
-              </div>
-              <div className="text-white/50 text-xs uppercase tracking-widest">{sector}</div>
-            </div>
-          </div>
-          <div className="px-4 py-3">
-            <p className="text-xs font-semibold text-dark mb-1">{desc}</p>
-            <p className="text-xs text-muted leading-relaxed mb-3">{body}</p>
-            <Link
-              to={pto}
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary hover:gap-2.5 transition-all"
-            >
-              Learn More <i className="fas fa-arrow-right text-[0.6rem]" />
-            </Link>
-          </div>
-        </div>
-      ))}
-    </motion.div>
   )
 }
 
@@ -143,12 +96,10 @@ export default function Navbar() {
   return (
     <nav
       ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-[9999] transition-all duration-300 bg-dark ${
+      className={`fixed top-0 left-0 right-0 z-[9999] transition-all duration-300 bg-[#13232D] ${
         scrolled ? 'shadow-[0_4px_24px_rgba(0,0,0,0.25)]' : ''
       }`}
     >
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-primary/40" />
-
       <div className="container-page">
         <div className="flex items-center justify-between h-[72px] gap-4">
 
@@ -169,11 +120,11 @@ export default function Navbar() {
 
           {/* Desktop nav */}
           <ul className="hidden lg:flex items-center gap-0.5 ml-auto mr-3">
-            {navLinks.map(({ label, to, dropdown, products, highlight }) => (
+            {navLinks.map(({ label, to, dropdown, highlight, keepCase }) => (
               <li
                 key={to}
                 className={`relative${highlight ? ' ml-3' : ''}`}
-                onMouseEnter={() => (dropdown || products) && setOpenDropdown(label)}
+                onMouseEnter={() => dropdown && setOpenDropdown(label)}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
                 {highlight ? (
@@ -189,9 +140,9 @@ export default function Navbar() {
                   >
                     {label}
                   </NavLink>
-                ) : dropdown || products ? (
+                ) : dropdown ? (
                   <button
-                    className={`flex items-center gap-1 text-sm font-medium uppercase px-3 py-2 rounded-lg transition-all duration-200 whitespace-nowrap ${
+                    className={`flex items-center gap-1 text-sm font-medium ${keepCase ? 'normal-case' : 'uppercase'} px-3 py-2 rounded-lg transition-all duration-200 whitespace-nowrap ${
                       openDropdown === label
                         ? 'text-white bg-white/[0.12] shadow-[inset_0_-2px_0_0_#FE7F2D]'
                         : 'text-white/80 hover:text-white hover:bg-white/[0.08]'
@@ -202,12 +153,11 @@ export default function Navbar() {
                     <i className={`fas fa-chevron-down text-[0.6rem] ml-0.5 transition-transform duration-200 ${openDropdown === label ? 'rotate-180' : ''}`} />
                   </button>
                 ) : (
-                  <NavLink to={to} className={linkClass} end={to === '/'}>{label}</NavLink>
+                  <NavLink to={to} className={(st) => linkClass(st).replace('uppercase', keepCase ? 'normal-case' : 'uppercase')} end={to === '/'}>{label}</NavLink>
                 )}
 
                 <AnimatePresence>
                   {dropdown && openDropdown === label && <DropdownMenu items={dropdown} />}
-                  {products && openDropdown === label && <ProductsDropdown items={products} parentTo={to} />}
                 </AnimatePresence>
               </li>
             ))}
@@ -276,15 +226,15 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
             style={{ zIndex: 9998 }}
-            className="lg:hidden relative border-t border-white/10 bg-dark shadow-[0_16px_40px_rgba(0,0,0,0.2)] max-h-[calc(100vh-72px)] overflow-y-auto"
+            className="lg:hidden relative border-t border-white/10 bg-[#13232D] shadow-[0_16px_40px_rgba(0,0,0,0.2)] max-h-[calc(100vh-72px)] overflow-y-auto"
           >
             <ul className="py-2">
-              {navLinks.map(({ label, to, dropdown, products, highlight }) => (
+              {navLinks.map(({ label, to, dropdown, highlight, keepCase }) => (
                 <li key={to}>
                   {dropdown ? (
                     <>
                       <button
-                        className="w-full flex items-center justify-between px-6 py-3.5 text-base font-medium uppercase border-b border-white/[0.06] text-white/80 hover:text-white hover:bg-white/[0.05] transition-colors"
+                        className={`w-full flex items-center justify-between px-6 py-3.5 text-base font-medium ${keepCase ? 'normal-case' : 'uppercase'} border-b border-white/[0.06] text-white/80 hover:text-white hover:bg-white/[0.05] transition-colors`}
                         onClick={() => setMobileOpen(mobileOpen === label ? null : label)}
                       >
                         {label}
@@ -313,59 +263,6 @@ export default function Navbar() {
                         )}
                       </AnimatePresence>
                     </>
-                  ) : products ? (
-                    <>
-                      <button
-                        className="w-full flex items-center justify-between px-6 py-3.5 text-base font-medium uppercase border-b border-white/[0.06] text-white/80 hover:text-white hover:bg-white/[0.05] transition-colors"
-                        onClick={() => setMobileOpen(mobileOpen === label ? null : label)}
-                      >
-                        {label}
-                        <i className={`fas fa-chevron-down text-accent text-xs transition-transform duration-200 ${mobileOpen === label ? 'rotate-180' : ''}`} />
-                      </button>
-                      <AnimatePresence>
-                        {mobileOpen === label && (
-                          <motion.div
-                            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                            transition={{ duration: 0.15 }}
-                            className="bg-white/5 border-b border-white/[0.06]"
-                          >
-                            <Link
-                              to={to}
-                              onClick={() => setMenuOpen(false)}
-                              className="flex items-center justify-between px-6 py-3 text-xs font-bold uppercase tracking-widest text-white/50 hover:text-primary transition-colors"
-                            >
-                              All Work <i className="fas fa-arrow-right text-[0.6rem]" />
-                            </Link>
-                            {products.map(({ badge, sector, icon, title, body, to: pto }) => (
-                              <div key={pto} className="mx-4 mb-4 rounded-xl border border-white/10 overflow-hidden">
-                                <div className="flex items-center gap-3 bg-white/10 px-4 py-3">
-                                  <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
-                                    <i className={`fas ${icon} text-primary text-xs`} />
-                                  </div>
-                                  <div>
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-white font-bold text-sm">{title}</span>
-                                      {badge && <span className="text-[0.6rem] font-bold uppercase bg-primary/20 text-primary px-2 py-0.5 rounded-full">{badge}</span>}
-                                    </div>
-                                    <div className="text-white/40 text-xs uppercase tracking-widest">{sector}</div>
-                                  </div>
-                                </div>
-                                <div className="px-4 py-3">
-                                  <p className="text-white/60 text-xs leading-relaxed mb-3">{body}</p>
-                                  <Link
-                                    to={pto}
-                                    onClick={() => setMenuOpen(false)}
-                                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary"
-                                  >
-                                    Learn More <i className="fas fa-arrow-right text-[0.6rem]" />
-                                  </Link>
-                                </div>
-                              </div>
-                            ))}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </>
                   ) : highlight ? (
                     <NavLink
                       to={to}
@@ -388,7 +285,7 @@ export default function Navbar() {
                       end={to === '/'}
                       onClick={() => setMenuOpen(false)}
                       className={({ isActive }) =>
-                        `block w-full px-6 py-3.5 text-base font-medium uppercase border-b border-white/[0.06] transition-colors ${
+                        `block w-full px-6 py-3.5 text-base font-medium ${keepCase ? 'normal-case' : 'uppercase'} border-b border-white/[0.06] transition-colors ${
                           isActive
                             ? 'text-white bg-white/[0.08] border-l-[3px] border-l-primary pl-[calc(1.5rem-3px)]'
                             : 'text-white/75 hover:text-white hover:bg-white/[0.05]'

@@ -6,6 +6,7 @@ import { pageVariants } from './lib/animations'
 import Layout from './components/layout/Layout'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import PageLoader from './components/ui/PageLoader'
+import { SNCINN_LIVE } from './lib/sncinn-live'
 
 // Home loads eagerly — it's the landing page and should paint instantly.
 import Home from './pages/Home'
@@ -28,7 +29,15 @@ const UIUX       = lazy(() => import('./pages/services/UIUX'))
 const Branding   = lazy(() => import('./pages/services/Branding'))
 const Consulting = lazy(() => import('./pages/services/Consulting'))
 
-// Product pages: SNCInn (./pages/products/SNCInn) is off the site for now.
+// Product pages
+// Off in the deployed site until SNCInn launches (see lib/sncinn-live.js).
+// The check is written out here, not via SNCINN_LIVE, so the build can see it
+// is false and leave SNCInn's code out of the published files entirely.
+const SNCInn     = (import.meta.env.DEV || import.meta.env.VITE_SNCINN_LIVE === 'true') ? lazy(() => import('./pages/products/SNCInn')) : null
+
+// The SNCInn hotel app (demo, staff login, the app itself) under /sncinn: its
+// own chunk, rendered without the website's navbar and footer, like /admin.
+const SncinnApp  = (import.meta.env.DEV || import.meta.env.VITE_SNCINN_LIVE === 'true') ? lazy(() => import('./sncinn/SncinnApp')) : null
 
 // Team-only leads dashboard: its own chunk (with the Supabase library), and
 // rendered without the public site's navbar, footer and contact bar.
@@ -38,6 +47,11 @@ function SiteOrAdmin() {
   const { pathname } = useLocation()
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     return <Suspense fallback={<PageLoader />}><Admin /></Suspense>
+  }
+  // SNCInn is only in the build once it is launched (lib/sncinn-live.js);
+  // until then its addresses fall through to the website's "page not found".
+  if (SNCINN_LIVE && (pathname === '/sncinn' || pathname.startsWith('/sncinn/'))) {
+    return <Suspense fallback={<PageLoader />}><SncinnApp /></Suspense>
   }
   return (
     <Layout>
@@ -87,7 +101,7 @@ function AnimatedRoutes() {
                   <Route path="/services/consulting" element={<PageWrapper><Consulting /></PageWrapper>} />
 
                   {/* Product pages */}
-                  <Route path="/products/sncinn" element={<Navigate to="/work" replace />} />
+                  <Route path="/products/sncinn" element={SNCINN_LIVE ? <PageWrapper><SNCInn /></PageWrapper> : <Navigate to="/work" replace />} />
 
                   {/* Redirects for removed pages */}
                   <Route path="/about/our-story"        element={<Navigate to="/about" replace />} />

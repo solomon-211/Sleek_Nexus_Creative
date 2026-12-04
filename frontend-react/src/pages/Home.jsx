@@ -125,21 +125,22 @@ export default function Home() {
       </section>
 
       {/* ── Orbital Stats ── */}
-      <section className="py-12 sm:py-16 bg-gray-50 border-b border-gray-100 overflow-hidden">
+      <section className="pattern-soft py-12 sm:py-16 bg-gray-50 border-b border-gray-100 overflow-hidden">
         <div className="container-page">
           <motion.div
             className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center"
             variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true }}
           >
             {counters.map(({ icon, value, suffix, label }) => (
-              <motion.div key={label} variants={scaleIn} className="relative group flex flex-col items-center">
-                <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors duration-300">
+              // Each number in its own card, like the SNCInn website's numbers.
+              <motion.div key={label} variants={scaleIn} className="card group flex flex-col items-center p-6 hover:-translate-y-1">
+                <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-3">
                   <i className={`fas ${icon} text-primary text-xl`} />
                 </div>
                 <strong className="block text-3xl sm:text-4xl font-heading font-black text-dark mb-1">
                   {value}{suffix}
                 </strong>
-                <span className="text-muted text-xs sm:text-sm">{label}</span>
+                <span className="mt-1 text-xs font-bold uppercase tracking-widest text-[#A8420B]">{label}</span>
               </motion.div>
             ))}
           </motion.div>
@@ -147,7 +148,7 @@ export default function Home() {
       </section>
 
       {/* ── Bento Services Grid ── */}
-      <section className="py-16 sm:py-24 bg-gray-100">
+      <section className="pattern-soft py-16 sm:py-24 bg-gray-100">
         <div className="container-page">
           <motion.div className="text-center mb-10 sm:mb-14" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
             <p className="eyebrow">What We Do</p>
@@ -372,7 +373,7 @@ export default function Home() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {testimonials.map(({ photo, name, role, text }) => (
-              <figure key={name} className="bg-white rounded-xl p-6 sm:p-7 h-full flex flex-col border-t-4 border-primary">
+              <figure key={name} className="card p-6 sm:p-7 h-full flex flex-col hover:-translate-y-1">
                 <blockquote className="text-dark-soft leading-relaxed mb-6 flex-1">“{text}”</blockquote>
                 <figcaption className="flex items-center gap-3">
                   {photo ? (
@@ -393,8 +394,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-16 sm:py-24">
+      {/* Why Choose Us (on grey, so the white cards stand out) */}
+      <section className="pattern-soft py-16 sm:py-24 bg-gray-100">
         <div className="container-page">
           <div className="text-center mb-10 sm:mb-14">
             <p className="eyebrow">Why SNC</p>

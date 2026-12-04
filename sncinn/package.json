@@ -1,0 +1,12 @@
+{
+  "name": "sncinn-db",
+  "private": true,
+  "type": "module",
+  "description": "SNCInn database schema and its tests. The app itself lives in frontend-react/src/sncinn.",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  }
+}
