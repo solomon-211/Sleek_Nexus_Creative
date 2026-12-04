@@ -43,7 +43,10 @@ const legal = [
   { label: 'Terms',   to: '/terms' },
 ]
 
-const headingClass = 'text-xs font-bold uppercase tracking-widest text-white/70 mb-5'
+// Column titles in brand orange, a step larger, so they read apart from the links under them.
+// Each sits in a row as tall as the logo (h-11), so the titles and the
+// "Sleek Nexus Creative" name line up on one straight line.
+const headingClass = 'h-11 flex items-center text-sm font-black uppercase tracking-widest text-primary mb-4'
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
@@ -52,7 +55,7 @@ export default function Footer() {
   const { pathname } = useLocation()
 
   return (
-    <footer className="bg-dark text-white" aria-label="Site footer">
+    <footer className="bg-[#13232D] text-white" aria-label="Site footer">
       <FooterBand />
 
       <div className="container-page pt-14 pb-8">
@@ -66,9 +69,9 @@ export default function Footer() {
                 alt=""
                 sizes="44px"
                 loading="lazy"
-                className="h-11 w-auto object-contain"
+                className="-ml-1 h-11 w-auto object-contain"
               />
-              <span className="font-heading font-extrabold text-base whitespace-nowrap text-white">
+              <span className="font-heading font-black text-lg uppercase tracking-wide whitespace-nowrap text-primary">
                 Sleek Nexus Creative
               </span>
             </Link>
@@ -76,7 +79,7 @@ export default function Footer() {
             {/* The company's slogan: the one line a funder or partner should
                 remember. */}
             <div className="max-w-sm">
-              <p className="font-heading font-black text-white text-2xl leading-tight" style={{ letterSpacing: '-0.01em' }}>
+              <p className="font-heading font-bold text-white text-base leading-snug" style={{ letterSpacing: '-0.01em' }}>
                 <span className="block">Where the network ends,</span>
                 <span className="block text-primary">our work begins.</span>
               </p>

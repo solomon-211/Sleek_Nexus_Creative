@@ -272,3 +272,8 @@
     background-size: 18px 18px;
   }
 }
+
+/* Img renders <picture class="contents"> so the <img> lays out as if alone.
+   Its <source> must not count as a box either, or a flex row's gap is added
+   before the picture (the footer logo sat 12px right of the text below it). */
+picture.contents > source { display: none; }
