@@ -125,7 +125,7 @@ export default function Home() {
       </section>
 
       {/* ── Orbital Stats ── */}
-      <section className="pattern-soft py-12 sm:py-16 bg-gray-50 border-b border-gray-100 overflow-hidden">
+      <section className="pattern-clear py-12 sm:py-16 bg-gray-50 border-b border-gray-100 overflow-hidden">
         <div className="container-page">
           <motion.div
             className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center"
@@ -148,7 +148,7 @@ export default function Home() {
       </section>
 
       {/* ── Bento Services Grid ── */}
-      <section className="pattern-soft py-16 sm:py-24 bg-gray-100">
+      <section className="py-16 sm:py-24 bg-gray-100">
         <div className="container-page">
           <motion.div className="text-center mb-10 sm:mb-14" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
             <p className="eyebrow">What We Do</p>

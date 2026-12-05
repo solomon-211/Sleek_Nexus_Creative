@@ -266,6 +266,11 @@
     background-image: radial-gradient(#D5DBE2 1px, transparent 1.2px);
     background-size: 26px 26px;
   }
+  /* Same idea, clearly visible: used on the home page's stats strip. */
+  .pattern-clear {
+    background-image: radial-gradient(#BEC7D1 1.5px, transparent 1.7px);
+    background-size: 20px 20px;
+  }
   .pattern-dark {
     background-color: #1B3140;
     background-image: radial-gradient(#25404F 1.2px, transparent 1.4px);
