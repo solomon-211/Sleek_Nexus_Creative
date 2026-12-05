@@ -22,7 +22,8 @@ const DIST_DIR = join(__dirname, '..', 'dist')
 const TEMPLATE_PATH = join(DIST_DIR, 'index.html')
 
 const BASE_URL = 'https://sleeknexuscreative.com'
-const DEFAULT_IMAGE = `${BASE_URL}/images/snc-logo.png`
+// The branded 1200x630 link-preview card (scripts/generate-share-cards.mjs).
+const DEFAULT_IMAGE = `${BASE_URL}/images/share/home.jpg`
 const SITE_NAME = 'Sleek Nexus Creative'
 
 const START_MARKER = '<!-- SEO:PAGE:START'
@@ -73,7 +74,7 @@ function buildHeadBlock(seo) {
     `    <meta property="og:url" content="${escapeAttr(url)}" />`,
     `    <meta property="og:image" content="${escapeAttr(image)}" />`,
     `    <meta property="og:image:width" content="${seo.imageWidth || 1200}" />`,
-    `    <meta property="og:image:height" content="${seo.imageHeight || 1200}" />`,
+    `    <meta property="og:image:height" content="${seo.imageHeight || 630}" />`,
     `    <meta property="og:image:alt" content="${escapeAttr(alt)}" />`,
     `    <meta property="og:locale" content="en_US" />`,
     '',

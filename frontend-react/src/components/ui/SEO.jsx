@@ -1,7 +1,8 @@
 import { Helmet } from 'react-helmet-async'
 
 const BASE_URL = 'https://sleeknexuscreative.com'
-const DEFAULT_IMAGE = `${BASE_URL}/images/snc-logo.png`
+// The branded 1200x630 link-preview card (scripts/generate-share-cards.mjs).
+const DEFAULT_IMAGE = `${BASE_URL}/images/share/home.jpg`
 const SITE_NAME = 'Sleek Nexus Creative'
 
 /**
@@ -10,7 +11,7 @@ const SITE_NAME = 'Sleek Nexus Creative'
  * @param {string}  canonical      - path e.g. "/about"
  * @param {string}  image          - absolute OG image URL
  * @param {string}  imageAlt
- * @param {number}  imageWidth     - actual pixel width of `image` (defaults to the 1200x1200 logo)
+ * @param {number}  imageWidth     - actual pixel width of `image` (defaults to the 1200x630 share card)
  * @param {number}  imageHeight    - actual pixel height of `image`
  * @param {string}  type           - "website" | "article"
  * @param {string}  keywords
@@ -25,7 +26,7 @@ export default function SEO({
   image = DEFAULT_IMAGE,
   imageAlt,
   imageWidth = 1200,
-  imageHeight = 1200,
+  imageHeight = 630,
   type = 'website',
   keywords,
   breadcrumbs,
