@@ -44,7 +44,8 @@ function jsonLdScript(obj) {
 }
 
 function buildHeadBlock(seo) {
-  const fullTitle = seo.title ? `${seo.title} | ${SITE_NAME}` : `${SITE_NAME} — Technology & Innovation for South Sudan`
+  // A title that already names the site (the home page's) is used as it is.
+  const fullTitle = seo.title ? (seo.title.includes(SITE_NAME) ? seo.title : `${seo.title} | ${SITE_NAME}`) : `${SITE_NAME} — Technology & Innovation for South Sudan`
   const url = seo.canonical ? `${BASE_URL}${seo.canonical}` : BASE_URL
   const image = seo.image || DEFAULT_IMAGE
   const alt = seo.imageAlt || seo.title || SITE_NAME

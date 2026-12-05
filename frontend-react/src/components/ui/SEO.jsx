@@ -33,7 +33,8 @@ export default function SEO({
   faq,
   schema,
 }) {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Technology & Innovation for South Sudan`
+  // A title that already names the site (the home page's) is used as it is.
+  const fullTitle = title ? (title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`) : `${SITE_NAME} — Technology & Innovation for South Sudan`
   const url = canonical ? `${BASE_URL}${canonical}` : BASE_URL
   const alt = imageAlt || title || SITE_NAME
 
