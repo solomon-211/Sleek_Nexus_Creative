@@ -52,7 +52,7 @@ export default function Home() {
       <SEO {...pageSeo['/']} />
 
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-dark">
+      <section className="relative overflow-hidden bg-dark">
         {/* Static background photo — swap HERO_IMAGE (top of this file) to change it */}
         <Img
           src={HERO_IMAGE}
@@ -67,7 +67,7 @@ export default function Home() {
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-dark via-dark/85 to-dark/50" />
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-dark/80 via-transparent to-dark/30" />
 
-        <div className="relative container-page py-20 sm:py-24 w-full">
+        <div className="relative container-page py-12 sm:py-16 lg:py-24">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <motion.div variants={fadeUp} initial="hidden" animate="show" transition={{ duration: 0.8 }}>
               <p className="hero-eyebrow">Based in Juba, South Sudan</p>
@@ -86,7 +86,7 @@ export default function Home() {
               <p className="text-white/75 text-base sm:text-lg leading-relaxed mb-7 sm:mb-8">
                 Bring us the problem slowing your organization down: paper records, customers you can't reach online, systems that fail when the network drops. We'll design, build, and launch the website, app, or platform that fixes it, train your team to run it, and stay with you after launch.
               </p>
-              <div className="flex flex-wrap gap-3 mb-8 sm:mb-12">
+              <div className="flex flex-wrap gap-3">
                 <MagneticButton>
                   <Link to="/contact" className="btn-primary text-base px-7 py-3.5">Start Your Project</Link>
                 </MagneticButton>
@@ -128,7 +128,7 @@ export default function Home() {
       <section className="pattern-clear py-12 sm:py-16 bg-gray-50 border-b border-gray-100 overflow-hidden">
         <div className="container-page">
           <motion.div
-            className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center"
+            className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center"
             variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true }}
           >
             {counters.map(({ icon, value, suffix, label }) => (
@@ -157,7 +157,7 @@ export default function Home() {
           </motion.div>
 
           {/* Bento asymmetric grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-[220px] gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-[minmax(13.75rem,auto)] gap-4">
 
             {/* Large feature cell — spans 2 cols + 2 rows */}
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{once:true}} transition={{duration:0.5}}
@@ -169,7 +169,7 @@ export default function Home() {
                 aria-hidden="true"
                 sizes="(min-width: 1024px) 66vw, 100vw"
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="absolute inset-0 w-full h-full object-cover object-top origin-top transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/80 to-dark/40" />
               <div className="relative h-full flex flex-col justify-between p-6 sm:p-8">
@@ -177,7 +177,7 @@ export default function Home() {
                   <i className="fas fa-code text-primary text-2xl" />
                 </div>
                 <div>
-                  <h3 className="font-heading font-black text-white text-3xl sm:text-5xl uppercase leading-none mb-3" style={{ letterSpacing: '-0.02em' }}>Software<br/>Development</h3>
+                  <h3 className="font-heading font-black text-white text-2xl min-[360px]:text-3xl lg:text-5xl uppercase leading-none mb-3" style={{ letterSpacing: '-0.02em' }}>Software<br/>Development</h3>
                   <p className="text-white/60 text-sm leading-relaxed mb-5 max-w-sm">Systems shaped around how your organization actually works.</p>
                   <RevealLink to="/services#software-dev" className="inline-flex items-center gap-2 text-accent font-bold text-sm hover:gap-3 transition-all">
                     Explore
@@ -220,12 +220,12 @@ export default function Home() {
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{once:true}} transition={{duration:0.5,delay:0.3}}
               className="bento-cell sm:col-span-2 lg:col-span-2 relative overflow-hidden group cursor-pointer">
               <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-primary/5" />
-              <div className="relative h-full flex items-center gap-8 p-6">
+              <div className="relative h-full flex flex-col items-start justify-center md:flex-row md:items-center md:justify-start gap-4 md:gap-8 p-6">
                 <div className="w-14 h-14 rounded-2xl bg-dark flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-laptop-code text-accent text-xl" />
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-heading font-black text-dark text-2xl uppercase leading-tight mb-1">IT Consulting &amp; Digital Transformation</h3>
+                <div className="flex-1 min-w-0 max-w-full">
+                  <h3 className="font-heading font-black text-dark text-xl min-[360px]:text-2xl uppercase leading-tight mb-1">IT Consulting &amp; Digital Transformation</h3>
                   <p className="text-muted text-sm">Clear advice on what to build, what to buy, and what to leave alone.</p>
                 </div>
                 <RevealLink to="/services#consulting" className="flex-shrink-0 inline-flex items-center rounded-full bg-primary/10 hover:bg-primary px-5 py-2.5 text-sm font-semibold text-[#A8420B] hover:text-[#1B2F3B] transition-colors">

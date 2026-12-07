@@ -48,7 +48,7 @@ export default function Calendar() {
       ) : (
         <Card padded={false}>
           <div className="overflow-x-auto">
-            <div className="grid min-w-[900px]" style={{ gridTemplateColumns: `140px repeat(${DAYS}, minmax(52px, 1fr))` }}>
+            <div className="grid min-w-[56rem]" style={{ gridTemplateColumns: `8.75rem repeat(${DAYS}, minmax(3.25rem, 1fr))` }}>
               <div className="sticky left-0 z-10 border-b border-r border-gray-200 bg-white px-3 py-2 text-xs font-semibold uppercase text-gray-500">Room</div>
               {days.map((d) => (
                 <div key={d} className={`border-b border-gray-200 px-1 py-2 text-center text-xs font-semibold ${d === today ? 'bg-primary/10 text-dark' : 'text-gray-500'}`}>{shortDay(d)}</div>

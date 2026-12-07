@@ -5,9 +5,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  Check, Lock, Play, Sparkles, CalendarRange, LogIn, Users, Receipt, Banknote, QrCode, BellRing, Building2,
+  Check, Lock, Sparkles, CalendarRange, LogIn, Users, Receipt, Banknote, QrCode, BellRing, Building2,
   ClipboardList, Wrench, BarChart3, History, ShieldCheck, WifiOff, Download, Briefcase, LineChart, Headphones, GraduationCap, Plug, Hotel,
-} from 'lucide-react'
+} from '../icons'
 import { PLANS } from '../lib/plans'
 
 const TIERS = ['small', 'medium', 'large']
@@ -128,9 +128,6 @@ export default function PlanExplorer() {
               </div>
               <div className="grid gap-2 bg-white/[0.04] p-5">
                 <Link to="/sncinn/contact" className="btn-primary w-full">{tier === 'large' ? 'Contact Us' : 'Get Started'}</Link>
-                <Link to={`/sncinn/demo?plan=${tier}`} className="flex h-11 items-center justify-center gap-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10">
-                  <Play size={13} fill="currentColor" className="text-primary" aria-hidden="true" /> Try {p.name} in the demo
-                </Link>
               </div>
             </motion.div>
           </AnimatePresence>
@@ -161,7 +158,7 @@ export default function PlanExplorer() {
                       return (
                         <motion.div key={f.title} layout transition={{ duration: 0.25 }}
                           className={`relative flex gap-4 rounded-2xl border p-5 transition-colors ${on ? 'border-gray-200 bg-white' : 'border-dashed border-gray-300 bg-gray-50/70'} ${isNew(f) ? 'ring-2 ring-primary/50' : ''}`}>
-                          <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl ${on ? 'bg-dark text-primary' : 'bg-gray-200 text-gray-400'}`}><Icon size={20} aria-hidden="true" /></span>
+                          <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[28%] ${on ? 'bg-primary text-white shadow-[0_6px_14px_-6px_rgba(254,127,45,0.55)]' : 'bg-gray-200 text-gray-400'}`}><Icon size={20} aria-hidden="true" /></span>
                           <div className="min-w-0">
                             <p className="flex flex-wrap items-center gap-2 font-semibold text-dark">
                               <span className={on ? '' : 'text-gray-500'}>{f.title}</span>

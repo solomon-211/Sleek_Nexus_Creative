@@ -38,11 +38,8 @@ export default function LaunchingSoon({ door = 'manager' }) {
   }
 
   return (
-    <AuthFrame
-      eyebrow={DOORS[door].label.toUpperCase()}
-      title={DOORS[door].title}
-      intro={`${DOORS[door].blurb} Hotel accounts open with our pilot; until then, try the demo hotel with an account below.`}
-      footer={<p><Link to="/sncinn/login" className="font-semibold text-[#FFB07A] hover:underline">Other sign-ins</Link> · Want SNCInn for your hotel? <Link to="/sncinn/contact" className="font-semibold text-[#FFB07A] hover:underline">Request Access</Link></p>}
+    <AuthFrame door={door} title="Welcome back" intro={DOORS[door].blurb}
+      footer={<p>Want SNCInn for your hotel? <Link to="/sncinn/contact" className="font-semibold text-[#A8420B] hover:underline">Request access</Link></p>}
     >
       <form ref={formRef} className="ap-form" onSubmit={submit}>
         {error && <div className="ap-notice error" role="alert">{error}</div>}
@@ -55,25 +52,26 @@ export default function LaunchingSoon({ door = 'manager' }) {
         </button>
       </form>
 
-      <div className="ap-help w-full text-left">
-        <strong>Demo accounts · password <code className="rounded bg-white/15 px-1.5 py-0.5 font-mono text-white">{DEMO_PASSWORD}</code></strong>
+      <details className="ap-help">
+        <summary><i className="fas fa-flask" aria-hidden="true" /> Use a demo account <i className="fas fa-chevron-down text-xs" aria-hidden="true" /></summary>
+        <p className="mt-3">Hotel accounts open with our pilot. Until then, tap an account to fill in the form (password <code className="font-mono font-semibold text-dark">{DEMO_PASSWORD}</code>).</p>
         {['small', 'medium', 'large'].map((plan) => (
           <div key={plan} className="mt-3">
-            <p className="px-2.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-white/60">{DEMO_PLAN_NAMES[plan]} · {accessFor(plan).summary}</p>
-            <ul className="mt-1 grid gap-0.5">
+            <p className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-gray-600">{DEMO_PLAN_NAMES[plan]} · {accessFor(plan).summary}</p>
+            <ul className="mt-1.5 grid gap-1.5">
               {DEMO_ACCOUNTS.filter((a) => a.plan === plan && a.door === door).map((a) => (
                 <li key={a.email}>
                   <button type="button" onClick={() => fill(a.email)}
-                    className="flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-white/10">
-                    <span className="truncate font-mono text-[0.8rem] text-white">{a.email}</span>
-                    <span className="flex-shrink-0 text-xs font-semibold text-[#FFB07A]">{a.role === 'tenant' ? 'Guest' : roleLabel(a.role, a.plan)}</span>
+                    className="flex w-full items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2 text-left transition-colors hover:border-primary">
+                    <span className="truncate font-mono text-[0.8rem] text-dark">{a.email}</span>
+                    <span className="flex-shrink-0 text-xs font-semibold text-[#A8420B]">{a.role === 'tenant' ? 'Guest' : roleLabel(a.role, a.plan)}</span>
                   </button>
                 </li>
               ))}
             </ul>
           </div>
         ))}
-      </div>
+      </details>
     </AuthFrame>
   )
 }

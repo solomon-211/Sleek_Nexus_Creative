@@ -147,7 +147,7 @@ export default function InnovationHub() {
           sizes="100vw"
           loading="eager"
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+          className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
         />
         {/* Navy wash: strongest behind the text, lighter on the right */}
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-dark via-dark/85 to-dark/50" />
@@ -215,7 +215,7 @@ export default function InnovationHub() {
                     <h3 className="text-white font-heading font-bold text-base leading-tight">{title}</h3>
                   </div>
                 </div>
-                <div className="p-5 bg-white flex-1 min-h-[110px]">
+                <div className="p-5 bg-white flex-1 min-h-[6.875rem]">
                   <p className="text-dark-soft text-sm leading-relaxed">{desc}</p>
                 </div>
               </motion.div>
@@ -250,7 +250,7 @@ export default function InnovationHub() {
                     <h3 className="text-white font-heading font-bold text-base leading-tight">{title}</h3>
                   </div>
                 </div>
-                <div className="p-5 bg-white flex-1 min-h-[110px]">
+                <div className="p-5 bg-white flex-1 min-h-[6.875rem]">
                   <p className="text-muted text-sm leading-relaxed">{desc}</p>
                 </div>
               </motion.div>
@@ -321,7 +321,7 @@ export default function InnovationHub() {
             </motion.div>
             <motion.div
               variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ delay: 0.15 }}
-              className="relative hidden lg:block h-[440px]"
+              className="relative hidden lg:block h-[27.5rem]"
             >
               <GlobeAccent className="absolute inset-0" />
             </motion.div>

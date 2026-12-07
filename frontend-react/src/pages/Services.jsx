@@ -83,7 +83,7 @@ export default function Services() {
       />
 
       {/* Sticky anchor nav */}
-      <div className="sticky top-[72px] z-20 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+      <div className="site-subnav sticky top-[4.5rem] z-20 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
         <div className="container-page">
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-2">
             {navItems.map(({ id, icon, label }) => (
@@ -163,7 +163,7 @@ export default function Services() {
                 <Link to="/contact" className="btn-primary">Request a Quote</Link>
               </motion.div>
               <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.75, delay: 0.25 }} className={idx % 2 !== 0 ? 'lg:order-1' : ''}>
-                <Img src={img} alt={title} className="rounded-2xl shadow-xl w-full object-cover h-80 lg:h-[420px]" loading="lazy" />
+                <Img src={img} alt={title} className="rounded-2xl shadow-xl w-full object-cover aspect-[4/3]" loading="lazy" />
               </motion.div>
             </div>
           </div>

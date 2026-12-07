@@ -4,7 +4,7 @@
 // they asked for. Each booking opens its own page.
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from '../icons'
 import { useSession } from '../lib/session'
 import { useQuery } from '../lib/offline'
 import { read, write, useAction } from '../lib/api'
@@ -28,7 +28,7 @@ export default function GuestDetail() {
 
   if (guest.loading || stays.loading) return <Loading />
   const g = guest.data
-  if (!g) return <Card><Empty title="Guest not found"><Link to="/sncinn/app/guests" className="font-semibold text-[#B34D0B]">Back to guests</Link></Empty></Card>
+  if (!g) return <Card><Empty title="Guest not found"><Link to="/sncinn/app/guests" className="font-semibold text-[#A8420B]">Back to guests</Link></Empty></Card>
 
   const rate = Number(hotel.exchange_rate)
   const today = isoDate()
@@ -127,8 +127,8 @@ export default function GuestDetail() {
           </div>
           <dl className="space-y-2.5 text-sm">
             {[
-              ['Phone', g.phone && <a href={`tel:${g.phone}`} className="font-semibold text-[#B34D0B]">{g.phone}</a>],
-              ['Email', g.email && <a href={`mailto:${g.email}`} className="font-semibold text-[#B34D0B]">{g.email}</a>],
+              ['Phone', g.phone && <a href={`tel:${g.phone}`} className="font-semibold text-[#A8420B]">{g.phone}</a>],
+              ['Email', g.email && <a href={`mailto:${g.email}`} className="font-semibold text-[#A8420B]">{g.email}</a>],
               ['Nationality', g.nationality],
               ['ID', g.id_type ? `${ID_TYPES[g.id_type]} ${g.id_number ?? ''}` : null],
               ['Notes', g.notes],
@@ -146,7 +146,7 @@ export default function GuestDetail() {
                 const s = svc(r.service_id)
                 return (
                   <li key={r.id} className="flex flex-wrap items-start gap-3 py-3 text-sm">
-                    <span className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary/15 text-[#B34D0B]"><i className={`fas ${REQUEST_KINDS[r.kind]?.icon} text-xs`} aria-hidden="true" /></span>
+                    <span className="mt-0.5 icon-tile h-9 w-9"><i className={`fas ${REQUEST_KINDS[r.kind]?.icon} text-xs`} aria-hidden="true" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="font-semibold">Room {roomOf(r.booking_id)} · {s ? `${s.name} × ${r.quantity ?? 1}` : REQUEST_KINDS[r.kind]?.label}</span>
                       <span className="block text-xs text-gray-500">{r.note ? `“${r.note}” · ` : ''}{ago(r.created_at)}{s?.price_usd ? ` · ${usd(s.price_usd * (r.quantity ?? 1))}` : ''}</span>

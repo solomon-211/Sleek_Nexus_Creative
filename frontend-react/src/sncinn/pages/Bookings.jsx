@@ -57,7 +57,7 @@ export default function Bookings() {
                 <td className="px-5 py-3.5">
                   <Link to={`/sncinn/app/bookings/${b.id}`} className="flex items-center gap-3">
                     <Avatar name={b.guests?.full_name} size="sm" />
-                    <span><span className="block font-semibold text-dark hover:text-[#B34D0B]">{b.guests?.full_name}</span>{b.company && <span className="block text-xs text-gray-500">{b.company}</span>}</span>
+                    <span><span className="block font-semibold text-dark hover:text-[#A8420B]">{b.guests?.full_name}</span>{b.company && <span className="block text-xs text-gray-500">{b.company}</span>}</span>
                   </Link>
                 </td>
                 <td className="px-5 py-3.5 font-semibold">{b.rooms?.number}</td>

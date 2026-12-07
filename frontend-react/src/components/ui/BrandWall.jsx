@@ -62,7 +62,7 @@ function Card({ item, onOpen }) {
       type="button"
       onClick={onOpen}
       aria-label={`View ${title}: full image`}
-      className="group bg-white rounded-2xl overflow-hidden text-left shadow-sm hover:shadow-xl transition-all duration-300 w-[280px] sm:w-[320px] flex-shrink-0
+      className="group bg-white rounded-2xl overflow-hidden text-left shadow-sm hover:shadow-xl transition-all duration-300 w-[17.5rem] sm:w-[20rem] flex-shrink-0
         focus-visible:outline focus-visible:outline-4 focus-visible:outline-primary"
     >
       <div className="relative overflow-hidden h-56 sm:h-64">
@@ -120,14 +120,14 @@ function Viewer({ items, index, onChange, onClose }) {
       role="dialog" aria-modal="true" aria-label={item.title}
     >
       <motion.div
-        className="relative grid max-h-[94vh] w-full max-w-5xl overflow-y-auto overflow-x-hidden rounded-3xl bg-dark shadow-2xl md:grid-cols-[1.25fr_1fr] md:overflow-hidden"
+        className="relative grid max-h-[94vh] w-full max-w-5xl overflow-y-auto overflow-x-hidden rounded-3xl bg-dark shadow-2xl md:grid-cols-[1.25fr_1fr]"
         initial={{ scale: 0.92, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 10 }}
         transition={{ type: 'spring', stiffness: 260, damping: 26 }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* The piece, on its studio backdrop. Swipe left/right on touch screens. */}
         <div
-          className="relative h-[52vh] overflow-hidden transition-[background-image] duration-500 md:h-[min(640px,88vh)]"
+          className="relative h-[52vh] overflow-hidden transition-[background-image] duration-500 md:h-[min(40rem,88vh)]"
           style={{ backgroundImage: BACKDROPS[index % BACKDROPS.length] }}
         >
           <span aria-hidden="true" className="absolute bottom-[7%] left-1/2 h-8 w-1/2 -translate-x-1/2 rounded-[50%] bg-black/25 blur-xl" />

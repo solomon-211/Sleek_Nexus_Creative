@@ -51,7 +51,7 @@ export default function Requests() {
           <ul className="divide-y divide-gray-100">
             {open.filter((r) => view === 'open' || (view === 'orders' ? r.service_id : r.escalated)).map((r) => (
               <li key={r.id} className={`flex flex-wrap items-center gap-4 px-5 py-4 ${r.escalated ? 'bg-red-50/60' : ''}`}>
-                <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full ${r.escalated ? 'bg-red-100 text-red-600' : 'bg-primary/15 text-primary'}`}>
+                <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center ${r.escalated ? 'icon-tile icon-tile-red' : 'icon-tile'}`}>
                   <i className={`fas ${REQUEST_KINDS[r.kind]?.icon}`} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">

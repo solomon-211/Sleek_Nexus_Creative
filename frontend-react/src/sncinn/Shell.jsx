@@ -1,16 +1,15 @@
 // The signed-in frame of the two staff portals, the owner's (/sncinn/owner)
 // and the manager's (/sncinn/app): grouped navigation (by role and plan) with live counts, a
 // top bar (search, alerts, quick actions), connection/sync status, live
-// alerts when a guest sends a request, and, in the demo, the demo bar.
+// alerts when a guest sends a request.
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, CalendarRange, BookOpenCheck, Users, BellRing, Sparkles, Wrench, DoorOpen,
   BarChart3, ShieldCheck, Settings, LogOut, Search, Plus, Menu, Hotel, CloudOff, RefreshCw,
-  TriangleAlert, FlaskConical, RotateCcw, X, Bell, Download, ClipboardList, PanelLeftClose, PanelLeftOpen, Lock, CircleCheck, ConciergeBell, KeyRound, Clock3, Globe, BadgeCheck,
-} from 'lucide-react'
+  TriangleAlert, X, Bell, Download, ClipboardList, PanelLeftClose, PanelLeftOpen, Lock, CircleCheck, ConciergeBell, KeyRound, Clock3, Globe, BadgeCheck,
+} from './icons'
 import { supabase, isDemo } from './lib/client'
-import { exitDemo, resetDemo, DEMO_PLAN_NAMES } from './lib/demo'
 import { useSession } from './lib/session'
 import { signOutHere, LAST_ACTIVE_KEY } from './lib/auth'
 import { GROUPS, READ, DOORS, menuFor, canRead, SECURITY } from './lib/access'
@@ -114,11 +113,11 @@ function IdleGuard() {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0f1d26]/60 p-4 backdrop-blur-[2px]" role="alertdialog" aria-modal="true" aria-labelledby="idle-title">
       <div className="w-full max-w-sm rounded-2xl bg-white p-6 text-dark shadow-2xl">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/15 text-[#B34D0B]"><Clock3 size={20} aria-hidden="true" /></span>
-        <h2 id="idle-title" className="mt-3 font-heading text-lg font-black">Still there?</h2>
+        <span className="flex h-11 w-11 items-center justify-center rounded-[28%] bg-primary text-white"><Clock3 size={20} aria-hidden="true" /></span>
+        <h2 id="idle-title" className="mt-3 font-heading text-lg font-black uppercase">Still there?</h2>
         <p className="mt-1 text-sm text-gray-600">For safety, SNCInn signs out after {SECURITY.idleMinutes} minutes without activity. Signing out in <strong>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</strong>.</p>
-        <div className="mt-5 flex gap-2">
-          <button type="button" onClick={stay} autoFocus className="flex-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-dark hover:bg-[#ff8f45]">Stay signed in</button>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <button type="button" onClick={stay} autoFocus className="btn-primary flex-1 px-4 py-2.5 text-sm">Stay signed in</button>
           <button type="button" onClick={() => signOut()} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-100">Sign out</button>
         </div>
       </div>
@@ -148,39 +147,6 @@ function SyncStatus() {
   return null // all saved and online: nothing to say
 }
 
-// Demo only: what this is, and the three accounts, each behind its own sign-in.
-export function DemoBar() {
-  const { hotel } = useSession()
-  return (
-    <div className="border-b border-[#e86d1c] bg-gradient-to-r from-primary to-[#ff9a52] px-4 py-4 text-dark sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-dark text-primary shadow-sm">
-            <FlaskConical size={20} aria-hidden="true" />
-          </span>
-          <div>
-            <p className="font-heading text-base font-black leading-tight">You're exploring the SNCInn demo{hotel ? ` · ${DEMO_PLAN_NAMES[hotel.plan] ?? 'Custom'} plan` : ''}</p>
-            <p className="text-sm text-dark/75">
-              Three separate accounts, each with its own sign-in:{' '}
-              {Object.values(DOORS).map((d, i) => (
-                <span key={d.key}>{i > 0 && ' · '}<a href={d.login} className="font-semibold underline underline-offset-2 hover:text-dark">{d.title}</a></span>
-              ))}
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <button type="button" onClick={resetDemo} className="flex h-10 items-center gap-1.5 rounded-xl px-3.5 text-sm font-semibold hover:bg-white/40" title="Start the demo again">
-            <RotateCcw size={16} aria-hidden="true" /> Reset
-          </button>
-          <button type="button" onClick={exitDemo} className="flex h-10 items-center gap-1.5 rounded-xl bg-dark px-4 text-sm font-semibold text-white hover:bg-[#1a2e3a]">
-            <X size={16} aria-hidden="true" /> Exit demo
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
   const { role, has, access } = useSession()
   const leave = useLeave()
@@ -189,7 +155,7 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
   // person running the hotel sees only what they use.
   const solo = access.accounts === 1
   return (
-    <div className="flex h-full flex-col bg-[#1B3140] text-white">
+    <div className="flex h-full flex-col bg-[#13232D] text-white">
       <div className="h-5" />
 
       <nav className={`flex-1 space-y-5 overflow-y-auto pb-4 ${collapsed ? 'px-2' : 'px-3'}`} aria-label="SNCInn">
@@ -202,7 +168,7 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
             <div key={group}>
               {collapsed
                 ? <div className="mx-3 mb-2 border-t border-white/10" aria-hidden="true" />
-                : <p className="mb-1.5 px-3 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-white/35">{group}</p>}
+                : <p className="mb-1.5 px-3 text-[0.65rem] font-bold uppercase tracking-widest text-white/50">{group}</p>}
               <ul className="space-y-0.5">
                 {items.map((n) => {
                   const Icon = n.icon
@@ -212,15 +178,15 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
                   return (
                     <li key={n.to}>
                       <NavLink to={n.to} end={n.end} onClick={onNavigate} title={collapsed ? label : undefined}
-                        className={({ isActive }) => `group relative flex items-center rounded-xl py-2.5 text-sm font-medium transition-all ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.12] text-white' : 'text-white/65 hover:bg-white/[0.06] hover:text-white'}`}>
+                        className={({ isActive }) => `group relative flex items-center rounded-lg py-2.5 text-sm uppercase transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.08] font-semibold text-primary' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}`}>
                         {({ isActive }) => (
                           <>
                             {isActive && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary" aria-hidden="true" />}
-                            <Icon size={collapsed ? 20 : 18} strokeWidth={isActive ? 2.2 : 1.8} className={isActive ? 'text-primary' : 'text-white/55 group-hover:text-white/80'} aria-hidden="true" />
+                            <Icon size={collapsed ? 20 : 18} className={isActive ? 'text-primary' : 'text-white/60 group-hover:text-white'} aria-hidden="true" />
                             {collapsed ? (
                               <>
                                 <span className="sr-only">{label}</span>
-                                {count > 0 && <span className="absolute right-2 top-1.5 h-2 w-2 rounded-full bg-primary ring-2 ring-[#1B3140]" aria-hidden="true" />}
+                                {count > 0 && <span className="absolute right-2 top-1.5 h-2 w-2 rounded-full bg-primary ring-2 ring-[#13232D]" aria-hidden="true" />}
                               </>
                             ) : (
                               <>
@@ -247,13 +213,13 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
         {!collapsed && <SyncStatus />}
         {onToggle && (
           <button type="button" onClick={onToggle} title={collapsed ? 'Expand menu' : 'Collapse menu'}
-            className={`flex w-full items-center rounded-xl py-2.5 text-sm font-medium text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
+            className={`flex w-full items-center rounded-lg py-2.5 text-sm font-medium uppercase text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
             {collapsed ? <PanelLeftOpen size={19} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
             {collapsed ? <span className="sr-only">Expand menu</span> : 'Collapse menu'}
           </button>
         )}
         <button type="button" onClick={leave} title={collapsed ? (isDemo ? 'Exit demo' : 'Log out') : undefined}
-          className={`flex w-full items-center rounded-xl py-2.5 text-sm font-semibold text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200 ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
+          className={`flex w-full items-center rounded-lg py-2.5 text-sm font-semibold uppercase text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200 ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
           <LogOut size={collapsed ? 19 : 18} aria-hidden="true" />
           {collapsed ? <span className="sr-only">{isDemo ? 'Exit demo' : 'Log out'}</span> : (isDemo ? 'Exit demo' : 'Log out')}
         </button>
@@ -312,12 +278,12 @@ function ProfileMenu({ portal }) {
             <div className="min-w-0">
               <p className="truncate font-bold">{name}</p>
               <p className="truncate text-xs text-gray-500">{user?.email}</p>
-              <p className="mt-1 text-xs"><span className="rounded-full bg-primary/15 px-2 py-0.5 font-semibold text-[#B34D0B]">{roleName(role)}</span> <span className="text-gray-500">· {hotel?.name}</span></p>
+              <p className="mt-1 text-xs"><span className="rounded-full bg-primary/15 px-2 py-0.5 font-semibold text-[#A8420B]">{roleName(role)}</span> <span className="text-gray-500">· {hotel?.name}</span></p>
             </div>
           </div>
           {active.length > 1 && (
             <div className="border-b border-gray-100 p-1.5">
-              <p className="px-3 pb-1 pt-2 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-gray-400">Switch property</p>
+              <p className="px-3 pb-1 pt-2 text-[0.65rem] font-bold uppercase tracking-widest text-gray-400">Switch property</p>
               {active.map((m) => (
                 <button key={m.hotel_id} type="button" role="menuitemradio" aria-checked={m.hotel_id === hotel?.id}
                   onClick={() => { setHotelId(m.hotel_id); setOpen(false) }}
@@ -370,7 +336,7 @@ function TopBar({ portal, onMenu, openRequests, rooms, collapsed }) {
   }, [])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 flex h-[4.5rem] items-center border-b border-black/10 bg-dark text-white shadow-[0_2px_12px_rgba(0,0,0,0.12)]">
+    <header className="site-nav fixed inset-x-0 top-0 z-40 flex h-[4.5rem] items-center bg-[#13232D] text-white shadow-[0_2px_12px_rgba(0,0,0,0.12)]">
       {/* Brand card, above the sidebar */}
       <div className={`flex h-full items-center px-3 transition-[width] duration-200 lg:flex-shrink-0 lg:border-r lg:border-white/10 ${collapsed ? 'lg:w-20 lg:px-3' : 'lg:w-[17rem] lg:px-4'}`}>
         <button type="button" onClick={onMenu} className="mr-1 flex h-10 w-10 items-center justify-center rounded-xl hover:bg-white/10 lg:hidden" aria-label="Open menu">
@@ -379,7 +345,7 @@ function TopBar({ portal, onMenu, openRequests, rooms, collapsed }) {
         <Link to={DOORS[portal].home} title="SNCInn" className={`flex min-w-0 items-center gap-2.5 transition-colors sm:gap-3 lg:flex-1 lg:rounded-2xl lg:border lg:border-white/15 lg:bg-white/[0.08] lg:py-2 lg:pl-2 lg:pr-4 lg:hover:bg-white/[0.12] ${collapsed ? 'lg:justify-center lg:border-0 lg:bg-transparent lg:p-0 lg:hover:bg-transparent' : ''}`}>
           {collapsed ? (
             <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-white shadow-sm">
-              <Hotel size={19} strokeWidth={2.2} className="text-primary" aria-hidden="true" />
+              <Hotel size={19} className="text-primary" aria-hidden="true" />
             </span>
           ) : (
             <span className="flex h-10 flex-shrink-0 items-center rounded-xl bg-white px-2 shadow-sm">
@@ -399,7 +365,7 @@ function TopBar({ portal, onMenu, openRequests, rooms, collapsed }) {
             onSubmit={(e) => { e.preventDefault(); navigate(`/sncinn/app/guests?q=${encodeURIComponent(term.trim())}`) }}>
             <Search size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
             <input ref={searchRef} value={term} onChange={(e) => setTerm(e.target.value)} type="search" placeholder="Search guests by name, phone or ID…" aria-label="Search guests"
-              className="h-11 w-full rounded-xl border-0 bg-white pl-11 pr-20 text-sm text-dark shadow-sm placeholder:text-gray-400 focus:ring-2 focus:ring-primary" />
+              className="h-11 w-full rounded-lg border-0 bg-white pl-11 pr-20 text-sm text-dark shadow-sm placeholder:text-gray-400 focus:ring-2 focus:ring-primary" />
             <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-gray-200 bg-gray-50 px-2 py-0.5 font-mono text-[0.7rem] text-gray-500">Ctrl K</kbd>
           </form>
         ) : <div className="hidden flex-1 md:block" />}
@@ -413,14 +379,14 @@ function TopBar({ portal, onMenu, openRequests, rooms, collapsed }) {
           )}
           {desk && (
             <Link to="/sncinn/app/bookings/new"
-              className="hidden h-11 items-center gap-2 rounded-xl bg-primary px-3.5 text-sm font-bold text-dark shadow-sm transition-colors hover:bg-[#ff8f45] sm:flex sm:px-4">
-              <Plus size={17} strokeWidth={2.4} aria-hidden="true" /> <span className="hidden lg:inline">New booking</span>
+              className="btn-primary h-11 whitespace-nowrap px-4 py-0 text-sm uppercase max-sm:!hidden">
+              <Plus size={17} aria-hidden="true" /> <span className="hidden lg:inline">New booking</span>
             </Link>
           )}
 
           {portal === 'manager' && <div className="relative" ref={bellRef}>
             <button type="button" onClick={() => setBellOpen(!bellOpen)} aria-expanded={bellOpen}
-              className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 transition-colors hover:bg-white/20" aria-label={`Guest requests: ${openRequests.length} open`}>
+              className="relative flex h-11 w-11 items-center justify-center rounded-lg bg-white/[0.08] transition-colors hover:bg-white/[0.14]" aria-label={`Guest requests: ${openRequests.length} open`}>
               <Bell size={19} aria-hidden="true" />
               {openRequests.length > 0 && (
                 <span className="absolute -right-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-primary px-1 text-[0.65rem] font-bold text-dark ring-2 ring-dark">{openRequests.length}</span>
@@ -438,7 +404,7 @@ function TopBar({ portal, onMenu, openRequests, rooms, collapsed }) {
                   <ul className="max-h-80 divide-y divide-gray-100 overflow-y-auto">
                     {openRequests.slice(0, 6).map((r) => (
                       <li key={r.id} className="flex items-start gap-3 px-4 py-3">
-                        <span className={`mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${r.escalated ? 'bg-red-100 text-red-600' : 'bg-primary/15 text-[#B34D0B]'}`}>
+                        <span className={`mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-[28%] ${r.escalated ? 'bg-red-600 text-white' : 'bg-primary text-white'}`}>
                           <i className={`fas ${REQUEST_KINDS[r.kind]?.icon} text-xs`} aria-hidden="true" />
                         </span>
                         <span className="min-w-0 flex-1 text-sm">
@@ -449,7 +415,7 @@ function TopBar({ portal, onMenu, openRequests, rooms, collapsed }) {
                     ))}
                   </ul>
                 )}
-                <Link to="/sncinn/app/requests" onClick={() => setBellOpen(false)} className="block border-t border-gray-100 px-4 py-3 text-center text-sm font-semibold text-[#B34D0B] hover:bg-gray-50">
+                <Link to="/sncinn/app/requests" onClick={() => setBellOpen(false)} className="block border-t border-gray-100 px-4 py-3 text-center text-sm font-semibold text-[#A8420B] hover:bg-gray-50">
                   Open all requests
                 </Link>
               </div>
@@ -496,10 +462,9 @@ export default function Shell({ portal = 'manager' }) {
         </div>
       )}
 
-      {isDemo && <DemoBar />}
       <IdleGuard />
 
-      <main key={location.pathname} className="mx-auto max-w-[88rem] px-4 py-7 sm:px-6 lg:px-8 lg:py-9 motion-safe:animate-[fade-in-up_0.35s_ease]">
+      <main key={location.pathname} className="mx-auto max-w-none px-4 py-7 sm:px-6 lg:px-8 lg:py-9 motion-safe:animate-[fade-in-up_0.35s_ease]">
         <Outlet />
       </main>
 

@@ -16,6 +16,7 @@ import { Helmet } from 'react-helmet-async'
 import { isConfigured, isDemo, startDemo, supabase } from './lib/client'
 import { SessionProvider, useSession } from './lib/session'
 import { page, doorOf } from './lib/access'
+import { useBackToSnc } from './lib/back'
 import { startSync } from './lib/offline'
 import { Loading } from './ui'
 import SwitchedOff from './pages/SwitchedOff'
@@ -173,6 +174,7 @@ if (typeof window !== 'undefined') window.addEventListener('pageshow', (e) => { 
 
 export default function SncinnApp() {
   const { pathname } = useLocation()
+  useBackToSnc()
   // Opening /sncinn/demo switches this tab to the sample hotel (idempotent).
   if (pathname === '/sncinn/demo') {
     startDemo()

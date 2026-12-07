@@ -37,7 +37,7 @@ export default function Privacy() {
 
       <section className="py-16 sm:py-24">
         <div className="container-page">
-          <div className="grid lg:grid-cols-[280px_1fr] gap-12">
+          <div className="grid lg:grid-cols-[17.5rem_1fr] gap-12">
 
             {/* Sticky sidebar */}
             <aside className="hidden lg:block">

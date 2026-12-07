@@ -4,7 +4,7 @@
 // breakdowns live in Reports.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, LogIn, LogOut } from 'lucide-react'
+import { ArrowRight, LogIn, LogOut } from '../icons'
 import { useSession } from '../lib/session'
 import { useQuery } from '../lib/offline'
 import { read } from '../lib/api'
@@ -63,11 +63,12 @@ export default function Dashboard() {
       <QueryState query={rooms} />
 
       {/* ── Welcome ── */}
-      <section className="relative mb-6 overflow-hidden rounded-3xl bg-dark px-6 py-5 text-white shadow-[0_12px_32px_rgba(35,61,77,0.25)] sm:px-8">
+      <section className="relative mb-6 overflow-hidden rounded-[1.375rem] bg-dark px-6 py-5 text-white shadow-[0_12px_32px_rgba(35,61,77,0.25)] sm:px-8">
+        <div className="pointer-events-none absolute inset-0 bg-motif opacity-[0.06]" aria-hidden="true" />
         <div className="relative flex flex-wrap items-center justify-between gap-6">
           <div>
-            <p className="text-sm font-semibold text-primary">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-            <h1 className="mt-1 font-heading text-3xl font-black tracking-tight sm:text-4xl">{greeting}{firstName ? `, ${firstName}` : ''}</h1>
+            <p className="text-sm font-bold uppercase tracking-widest text-primary">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+            <h1 className="mt-1 font-heading text-3xl font-black uppercase tracking-tight sm:text-4xl">{greeting}{firstName ? `, ${firstName}` : ''}</h1>
             <p className="mt-1.5 text-sm text-white/60">{hotel.name}</p>
           </div>
           <OccupancyRing pct={occupancy} occupied={occupied} sellable={sellable} />
@@ -122,14 +123,14 @@ export default function Dashboard() {
 
         {/* ── Guest requests ── */}
         <Card className="xl:col-span-2" padded={false} title="Guest requests" subtitle="From guests' accounts and the room QR codes"
-          actions={<Link to="/sncinn/app/requests" className="text-sm font-semibold text-[#B34D0B] hover:underline">All</Link>}>
+          actions={<Link to="/sncinn/app/requests" className="text-sm font-semibold text-[#A8420B] hover:underline">All</Link>}>
           {open.length === 0 ? <Empty icon="fa-bell" title="All caught up">New requests appear here instantly.</Empty> : (
             <ul className="divide-y divide-gray-100 p-2">
               {queue.slice(0, 5).map((r) => {
                 const room = roomList.find((x) => x.id === r.room_id)
                 return (
                   <li key={r.id} className="flex items-center gap-3 rounded-xl px-3 py-3">
-                    <span className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl ${r.escalated ? 'bg-red-50 text-red-600' : 'bg-primary/10 text-[#B34D0B]'}`}>
+                    <span className={`flex h-10 w-10 flex-shrink-0 items-center justify-center ${r.escalated ? 'icon-tile icon-tile-red' : 'icon-tile'}`}>
                       <i className={`fas ${REQUEST_KINDS[r.kind]?.icon}`} aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -146,7 +147,7 @@ export default function Dashboard() {
 
         {/* ── Room board ── */}
         <Card className="xl:col-span-5" title="Room board" subtitle="Every room, live. Tap one to change its status."
-          actions={<Link to="/sncinn/app/rooms" className="text-sm font-semibold text-[#B34D0B] hover:underline">Manage rooms</Link>}>
+          actions={<Link to="/sncinn/app/rooms" className="text-sm font-semibold text-[#A8420B] hover:underline">Manage rooms</Link>}>
           <RoomBoard rooms={roomList} />
         </Card>
 
@@ -159,15 +160,15 @@ function OccupancyRing({ pct, occupied, sellable }) {
   const r = 52
   const c = 2 * Math.PI * r
   return (
-    <div className="flex items-center gap-5">
-      <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label={`Occupancy tonight ${pct}%`}>
+    <div className="flex flex-wrap items-center gap-5">
+      <svg className="h-32 w-32 flex-shrink-0" viewBox="0 0 140 140" role="img" aria-label={`Occupancy tonight ${pct}%`}>
         <circle cx="70" cy="70" r={r} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="12" />
         <circle cx="70" cy="70" r={r} fill="none" stroke="#FE7F2D" strokeWidth="12" strokeLinecap="round"
           strokeDasharray={`${(pct / 100) * c} ${c}`} transform="rotate(-90 70 70)" className="transition-all duration-1000" />
-        <text x="70" y="70" textAnchor="middle" dominantBaseline="central" className="fill-white font-heading text-[1.9rem] font-black">{pct}%</text>
+        <text x="70" y="70" textAnchor="middle" dominantBaseline="central" className="fill-white font-heading font-black" fontSize="30">{pct}%</text>
       </svg>
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/50">Occupancy</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-white/50">Occupancy</p>
         <p className="mt-1 font-heading text-xl font-black">{occupied} of {sellable}</p>
         <p className="text-sm text-white/60">rooms occupied now</p>
       </div>

@@ -28,10 +28,10 @@ function SearchPanel({ onClose }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[10001] flex items-start justify-center px-4 pt-[12vh]"
+      className="site-search fixed inset-0 z-[10001] flex items-start justify-center px-4 pt-[12vh] pb-3 overflow-y-auto"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}
     >
-      <div className="absolute inset-0 bg-dark/70" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 bg-dark/70" onClick={onClose} aria-hidden="true" />
 
       <div role="dialog" aria-modal="true" aria-label="Search the site" className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden">
         <div className="flex items-center gap-3 px-5 border-b border-gray-200">
@@ -41,7 +41,7 @@ function SearchPanel({ onClose }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search the site…"
-            className="flex-1 py-4 text-base text-dark placeholder:text-gray-400 bg-transparent border-0 focus:ring-0 focus:outline-none"
+            className="flex-1 min-w-0 py-4 text-base text-dark placeholder:text-gray-400 bg-transparent border-0 focus:ring-0 focus:outline-none"
           />
           <button type="button" onClick={onClose} aria-label="Close search" className="text-gray-400 hover:text-dark">
             <i className="fas fa-xmark" />

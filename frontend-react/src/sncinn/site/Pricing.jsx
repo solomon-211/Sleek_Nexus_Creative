@@ -1,9 +1,9 @@
-// Plans, what each includes, and a demo of each.
+// Plans and what each includes.
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import PageHeader from '../../components/ui/PageHeader'
 import CtaBand from '../../components/ui/CtaBand'
-import { Check, Play } from 'lucide-react'
+import { Check } from '../icons'
 import { PLANS } from '../lib/plans'
 import PlanExplorer from './PlanExplorer'
 
@@ -28,7 +28,7 @@ export default function Pricing() {
         tone="dark"
         label="Pricing"
         title="Simple, Transparent Pricing"
-        desc="Every plan includes the full front desk. Pick the size of your hotel, and try any plan in the demo first."
+        desc="Every plan includes the full front desk. Pick the size of your hotel."
       />
 
       <section className="pattern  py-16 sm:py-24">
@@ -46,9 +46,6 @@ export default function Pricing() {
                 </ul>
                 <Link to="/sncinn/contact" className={`mt-8 w-full ${p.popular ? 'btn-primary' : 'btn-secondary'}`}>
                   {k === 'large' ? 'Contact Us' : 'Get Started'}
-                </Link>
-                <Link to={`/sncinn/demo?plan=${k}`} className="mt-3 flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold text-dark hover:bg-gray-50">
-                  <Play size={13} fill="currentColor" className="text-primary" aria-hidden="true" /> Try the {p.name} demo
                 </Link>
               </div>
             )
@@ -83,7 +80,7 @@ export default function Pricing() {
         title="Start With a Free Month"
         desc="Our first pilot hotel gets every feature free for one month. We visit, set up, and train your team."
         primary={{ to: '/sncinn/contact', label: 'Request Access' }}
-        secondary={{ to: '/sncinn/demo', label: 'Explore the Demo' }}
+        secondary={{ to: '/sncinn/features', label: 'See the Features' }}
       />
     </>
   )

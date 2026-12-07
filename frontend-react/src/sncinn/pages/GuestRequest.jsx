@@ -4,7 +4,7 @@
 // works on any phone.
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { BedDouble, CalendarDays, Phone, Clock3, CircleCheck, Loader2, Send, ArrowLeft, Receipt } from 'lucide-react'
+import { BedDouble, CalendarDays, Phone, Clock3, CircleCheck, Loader2, Send, ArrowLeft, Receipt } from '../icons'
 import { supabase, isDemo } from '../lib/client'
 import { REQUEST_KINDS, usd, ssp, day, ago, nightsBetween, isoDate } from '../lib/format'
 
@@ -52,7 +52,7 @@ export default function GuestRequest() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F5F6F8] p-6">
         <div className="max-w-sm rounded-3xl bg-white p-8 text-center shadow-sm">
-          <h1 className="font-heading text-xl font-black text-dark">This code is not active</h1>
+          <h1 className="font-heading text-xl font-black uppercase text-dark">This code is not active</h1>
           <p className="mt-2 text-gray-600">{error ?? 'Please call reception for help.'}</p>
         </div>
       </div>
@@ -80,8 +80,8 @@ export default function GuestRequest() {
       {/* Welcome */}
       <header className="relative overflow-hidden bg-dark px-5 pb-16 pt-8 text-white">
         <div className="relative mx-auto max-w-xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{hotel.name}</p>
-          <h1 className="mt-2 font-heading text-3xl font-black tracking-tight">{stay ? `Welcome, ${stay.first_name}` : `Room ${room.number}`}</h1>
+          <p className="text-xs font-bold uppercase tracking-widest text-primary">{hotel.name}</p>
+          <h1 className="mt-2 font-heading text-3xl font-black uppercase tracking-tight">{stay ? `Welcome, ${stay.first_name}` : `Room ${room.number}`}</h1>
           <p className="mt-1 text-white/70">{stay ? 'We hope you are enjoying your stay. Anything you need, ask here.' : 'Need something? Ask here and the team will come to you.'}</p>
           <div className="mt-5 flex flex-wrap gap-2 text-sm">
             <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5"><BedDouble size={15} aria-hidden="true" /> Room {room.number} · {room.type}</span>
@@ -92,15 +92,15 @@ export default function GuestRequest() {
 
       <main className="relative mx-auto -mt-10 max-w-xl space-y-4 px-4">
         {stay && (
-          <section className="grid grid-cols-3 divide-x divide-gray-100 rounded-2xl bg-white shadow-[0_8px_24px_rgba(16,24,40,0.08)]">
+          <section className="grid grid-cols-3 divide-x divide-gray-100 card-still">
             <div className="p-4 text-center"><p className="font-heading text-2xl font-black text-dark">{left}</p><p className="text-xs text-gray-500">night{left === 1 ? '' : 's'} left</p></div>
             <div className="p-4 text-center"><p className="font-heading text-2xl font-black text-dark">{hotel.checkout_time?.slice(0, 5)}</p><p className="text-xs text-gray-500">check-out time</p></div>
             <div className="p-4 text-center"><p className="font-heading text-2xl font-black text-dark">{stay.nights}</p><p className="text-xs text-gray-500">night stay</p></div>
           </section>
         )}
 
-        <section className="rounded-2xl bg-white p-5 shadow-sm">
-          <h2 className="font-heading text-lg font-black text-dark">How can we help?</h2>
+        <section className="card-still p-5">
+          <h2 className="font-heading text-lg font-black uppercase text-dark">How can we help?</h2>
           {sent && (
             <div className="mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800" role="status">
               <CircleCheck size={18} aria-hidden="true" /> Request sent. The team has been alerted.
@@ -110,7 +110,7 @@ export default function GuestRequest() {
             {Object.entries(REQUEST_KINDS).map(([k, { label, icon }]) => (
               <button key={k} type="button" onClick={() => { setKind(k); setSent(false) }} aria-pressed={kind === k}
                 className={`flex flex-col items-center gap-2 rounded-2xl border-2 p-4 text-sm font-semibold transition-all ${kind === k ? 'border-primary bg-primary/10 text-dark' : 'border-gray-100 bg-gray-50 text-gray-700 hover:border-gray-200'}`}>
-                <span className={`flex h-11 w-11 items-center justify-center rounded-full ${kind === k ? 'bg-primary text-dark' : 'bg-white text-gray-500 shadow-sm'}`}>
+                <span className={`icon-tile h-11 w-11`}>
                   <i className={`fas ${icon}`} aria-hidden="true" />
                 </span>
                 {label}
@@ -137,7 +137,7 @@ export default function GuestRequest() {
               </label>
               {error && <p className="mt-3 text-sm text-red-600" role="alert">{error}</p>}
               <button type="button" disabled={busy} onClick={send}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-bold text-dark disabled:opacity-50">
+                className="mt-4 btn-primary w-full disabled:opacity-50">
                 {busy ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Send size={17} aria-hidden="true" />} {busy ? 'Sending…' : 'Send request'}
               </button>
             </>
@@ -145,12 +145,12 @@ export default function GuestRequest() {
         </section>
 
         {requests.length > 0 && (
-          <section className="rounded-2xl bg-white p-5 shadow-sm">
-            <h2 className="font-heading text-lg font-black text-dark">Your requests</h2>
+          <section className="card-still p-5">
+            <h2 className="font-heading text-lg font-black uppercase text-dark">Your requests</h2>
             <ul className="mt-3 divide-y divide-gray-100">
               {requests.map((r) => (
                 <li key={r.created_at} className="flex items-center gap-3 py-3">
-                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500"><i className={`fas ${REQUEST_KINDS[r.kind]?.icon} text-sm`} aria-hidden="true" /></span>
+                  <span className="icon-tile h-9 w-9"><i className={`fas ${REQUEST_KINDS[r.kind]?.icon} text-sm`} aria-hidden="true" /></span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-dark">{REQUEST_KINDS[r.kind]?.label}</p>
                     <p className="truncate text-xs text-gray-500">{r.note ? `“${r.note}” · ` : ''}{ago(r.created_at)}</p>
@@ -163,8 +163,8 @@ export default function GuestRequest() {
         )}
 
         {stay && (
-          <section className="rounded-2xl bg-white p-5 shadow-sm">
-            <h2 className="flex items-center gap-2 font-heading text-lg font-black text-dark"><Receipt size={19} aria-hidden="true" /> Your bill</h2>
+          <section className="card-still p-5">
+            <h2 className="flex items-center gap-2 font-heading text-lg font-black uppercase text-dark"><Receipt size={19} aria-hidden="true" /> Your bill</h2>
             <dl className="mt-3 space-y-2 text-sm">
               <div className="flex justify-between"><dt className="text-gray-600">Room, {stay.nights} night{stay.nights === 1 ? '' : 's'}</dt><dd className="font-semibold">{usd(Number(stay.total_usd) - extrasTotal)}</dd></div>
               {stay.extras.map((e, i) => (
@@ -183,7 +183,7 @@ export default function GuestRequest() {
           </section>
         )}
 
-        <section className="flex items-center justify-between gap-3 rounded-2xl bg-white p-5 shadow-sm">
+        <section className="flex items-center justify-between gap-3 card-still p-5">
           <div>
             <p className="font-semibold text-dark">Reception</p>
             <p className="flex items-center gap-1.5 text-sm text-gray-500"><Clock3 size={14} aria-hidden="true" /> Open 24 hours</p>

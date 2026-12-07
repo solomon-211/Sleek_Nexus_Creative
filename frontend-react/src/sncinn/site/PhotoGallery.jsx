@@ -2,7 +2,7 @@
 // full-screen viewer with captions, arrow keys and Esc.
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ChevronLeft, ChevronRight, X, Camera } from 'lucide-react'
+import { ChevronLeft, ChevronRight, X, Camera } from '../icons'
 
 export default function PhotoGallery({ photos, hotelName, demo }) {
   const [open, setOpen] = useState(null)

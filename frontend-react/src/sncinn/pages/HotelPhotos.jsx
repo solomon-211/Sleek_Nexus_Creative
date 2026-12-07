@@ -34,7 +34,7 @@ export default function HotelPhotos() {
     <Card title="Photos" subtitle="Rooms, the compound, the restaurant: what guests see on your SNCInn page. The first photo is the cover."
       actions={<>
         {dirty && <Button size="sm" onClick={save.run} disabled={save.busy}>Save captions & order</Button>}
-        <label className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-dark ${!online || upload.busy ? 'pointer-events-none opacity-50' : 'hover:bg-[#ff8f45]'}`}>
+        <label className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-semibold text-dark ${!online || upload.busy ? 'pointer-events-none opacity-50' : 'hover:bg-dark hover:text-white'}`}>
           <i className="fas fa-camera text-[0.7rem]" aria-hidden="true" /> {upload.busy ? 'Uploading…' : 'Add photos'}
           <input type="file" accept="image/*" multiple className="sr-only" disabled={!online || upload.busy}
             onChange={(e) => { const files = [...e.target.files]; e.target.value = ''; if (files.length) upload.run(files) }} />
@@ -47,7 +47,7 @@ export default function HotelPhotos() {
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {photos.map((p, i) => (
-            <li key={p.url} className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_8px_24px_rgba(16,24,40,0.08)]">
+            <li key={p.url} className="overflow-hidden card-still">
               <div className="relative">
                 <img src={p.url} alt={p.caption || `Photo ${i + 1}`} className="aspect-[4/3] w-full object-cover" />
                 {i === 0 && <span className="absolute left-3 top-3 rounded-full bg-primary px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wider text-dark">Cover</span>}

@@ -1,14 +1,14 @@
 // The SNCInn website's home page, built with the same components and
 // motion as the Sleek Nexus Creative site: what SNCInn is, who it is for,
-// the hotels using it, and the ways in (demo, pilot, staff log in).
+// the hotels using it, and the ways in (pilot, staff log in).
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
-  Play, ArrowRight, WifiOff, Banknote, Clock3, Crown, ConciergeBell, UserRound, Check, Search, Hotel, CalendarCheck, BellRing, QrCode,
+  ArrowRight, WifiOff, Banknote, Clock3, Crown, ConciergeBell, UserRound, Check, Search, Hotel, CalendarCheck, BellRing, QrCode,
   ShieldCheck, Coins, Sparkles, LayoutDashboard, GraduationCap, LogIn, LogOut, Globe, Moon,
-} from 'lucide-react'
+} from '../icons'
 import { fadeUp, fadeRight, staggerContainer, staggerItem, revealUp } from '../../lib/animations'
 import Img from '../../components/ui/Img'
 import MagneticButton from '../../components/ui/MagneticButton'
@@ -73,7 +73,7 @@ export default function Home() {
       </Helmet>
 
       {/* ── Hero ── */}
-      <section className="relative flex min-h-[calc(100vh-72px)] flex-col overflow-hidden bg-dark">
+      <section className="relative overflow-hidden bg-dark">
         {/* The courtyard photo drifts slowly closer, behind a dark wash so the words stay readable. */}
         <motion.div className="pointer-events-none absolute inset-0" initial={{ scale: 1.14 }} animate={{ scale: 1 }} transition={{ duration: 14, ease: 'easeOut' }}>
           <Img src="/images/sncinn-courtyard.jpg" alt="" aria-hidden="true" sizes="100vw" loading="eager" fetchPriority="high"
@@ -82,8 +82,8 @@ export default function Home() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-dark/45" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark via-transparent to-dark/40" />
 
-        <div className="container-page relative flex w-full flex-1 items-center py-16 sm:py-20">
-          <div className="grid w-full items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
+        <div className="container-page relative py-10 sm:py-14 lg:py-20">
+          <div className="grid w-full items-center gap-12 sm:gap-16 lg:grid-cols-2 lg:gap-12">
             <motion.div variants={fadeUp} initial="hidden" animate="show">
               {/* Live badge: tells the visitor at a glance this is real and local. */}
               <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 py-1.5 pl-2 pr-4 text-xs font-bold uppercase tracking-widest text-white backdrop-blur">
@@ -113,7 +113,7 @@ export default function Home() {
               </p>
               <div className="mb-9 flex flex-wrap gap-3">
                 <MagneticButton>
-                  <Link to="/sncinn/demo" className="btn-primary px-7 py-3.5 text-base shadow-[0_14px_34px_rgba(254,127,45,0.35)]"><Play size={15} fill="currentColor" aria-hidden="true" /> Explore the Live Demo</Link>
+                  <Link to="/sncinn/contact" className="btn-primary px-7 py-3.5 text-base shadow-[0_14px_34px_rgba(254,127,45,0.35)]">Start Your Free Pilot</Link>
                 </MagneticButton>
                 <MagneticButton>
                   <Link to="/sncinn/hotels" className="btn-secondary border-white px-7 py-3.5 text-base text-white hover:bg-white hover:text-primary"><Search size={16} aria-hidden="true" /> Find a Hotel</Link>
@@ -122,7 +122,7 @@ export default function Home() {
               <HeroProof hotels={hotels} />
             </motion.div>
 
-            <motion.aside variants={fadeRight} initial="hidden" animate="show" transition={{ delay: 0.3 }}>
+            <motion.aside className="[@media(max-height:420px)]:hidden sm:pb-6 lg:pb-0" variants={fadeRight} initial="hidden" animate="show" transition={{ delay: 0.3 }}>
               <DashboardPreview />
             </motion.aside>
           </div>
@@ -156,7 +156,7 @@ export default function Home() {
               const Icon = g.items[0].icon
               return (
                 <TiltCard key={g.id} variants={staggerItem} className="card group flex flex-col p-7 sm:p-8">
-                  <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-dark text-primary shadow-[0_10px_24px_rgba(35,61,77,0.25)]"><Icon size={24} aria-hidden="true" /></span>
+                  <span className="icon-tile mb-5 h-14 w-14"><Icon size={24} aria-hidden="true" /></span>
                   <h3 className="font-heading text-xl font-black uppercase tracking-tight text-dark">{g.title}</h3>
                   <p className="mt-2 text-muted">{g.blurb}</p>
                   <ul className="mt-5 space-y-2 text-sm text-dark-soft">
@@ -212,7 +212,7 @@ export default function Home() {
             {AUDIENCES.map(({ icon: Icon, title, points }, i) => (
               <motion.div key={title} variants={staggerItem}
                 className={`rounded-[1.375rem] p-8 ${i === 0 ? 'bg-primary text-dark' : 'border border-white/10 bg-white/[0.05]'}`}>
-                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${i === 0 ? 'bg-dark text-primary' : 'bg-primary/15 text-primary'}`}><Icon size={22} aria-hidden="true" /></span>
+                <span className={"icon-tile h-12 w-12"}><Icon size={22} aria-hidden="true" /></span>
                 <h3 className="mt-5 font-heading text-xl font-black uppercase">{title}</h3>
                 <ul className="mt-4 space-y-3">
                   {points.map((p) => (
@@ -239,7 +239,7 @@ export default function Home() {
             {WHY.map(({ icon: Icon, title, desc }) => (
               <motion.div key={title} variants={staggerItem}
                 className="group rounded-[1.375rem] border border-gray-200 bg-white p-7 shadow-[0_10px_30px_rgba(16,24,40,0.10)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(16,24,40,0.16)]">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-[#A8420B] transition-colors group-hover:bg-primary group-hover:text-dark"><Icon size={22} aria-hidden="true" /></span>
+                <span className="icon-tile h-12 w-12"><Icon size={22} aria-hidden="true" /></span>
                 <h3 className="mt-5 font-heading text-lg font-black uppercase text-dark">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{desc}</p>
               </motion.div>
@@ -279,7 +279,7 @@ export default function Home() {
             {STEPS.map(({ icon: Icon, title, desc }, i) => (
               <motion.li key={title} variants={staggerItem} className="card relative p-7">
                 <span className="font-heading text-6xl font-black leading-none text-primary/15">0{i + 1}</span>
-                <span className="absolute right-6 top-7 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-dark"><Icon size={21} aria-hidden="true" /></span>
+                <span className="icon-tile absolute right-6 top-7 h-12 w-12"><Icon size={21} aria-hidden="true" /></span>
                 <h3 className="mt-3 font-heading text-lg font-black uppercase text-dark">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{desc}</p>
               </motion.li>
@@ -303,7 +303,7 @@ export default function Home() {
             {DAY.map(({ time, icon: Icon, title, desc, who }, i) => (
               <motion.li key={time} variants={i % 2 ? fadeRight : fadeUp} {...reveal}
                 className={`relative mb-10 pl-16 last:mb-0 md:w-1/2 md:pl-0 ${i % 2 ? 'md:ml-auto md:pl-14' : 'md:pr-14 md:text-right'}`}>
-                <span className={`absolute left-0 top-1 flex h-12 w-12 items-center justify-center rounded-full border-4 border-gray-100 shadow-md md:left-auto ${i % 2 ? 'md:-left-6' : 'md:-right-6'} ${i === DAY.length - 1 ? 'bg-dark text-primary' : 'bg-primary text-dark'}`}>
+                <span className={`absolute left-0 top-1 flex h-12 w-12 items-center justify-center rounded-full border-4 border-gray-100 shadow-md ${i % 2 ? 'md:-left-6' : 'md:left-auto md:-right-6'} ${i === DAY.length - 1 ? 'bg-dark text-white' : 'bg-primary text-white'}`}>
                   <Icon size={19} aria-hidden="true" />
                 </span>
                 <div className="card p-6">
@@ -330,7 +330,7 @@ export default function Home() {
 
           <motion.div className="mt-12 text-center" variants={fadeUp} {...reveal}>
             <MagneticButton>
-              <Link to="/sncinn/demo" className="btn-primary px-7 py-3.5"><Play size={14} fill="currentColor" aria-hidden="true" /> Live This Day in the Demo</Link>
+              <Link to="/sncinn/contact" className="btn-primary px-7 py-3.5">Bring This to Your Hotel</Link>
             </MagneticButton>
           </motion.div>
         </div>
@@ -341,7 +341,7 @@ export default function Home() {
         title="Ready to Run Your Hotel on SNCInn?"
         desc="Start with a free one-month pilot. We come to you, set everything up and train your team."
         primary={{ to: '/sncinn/contact', label: 'Request Access' }}
-        secondary={{ to: '/sncinn/demo', label: 'Explore the Demo' }}
+        secondary={{ to: '/sncinn/pricing', label: 'View Pricing' }}
       />
     </>
   )
@@ -407,7 +407,7 @@ const LIVE_EVENTS = [
   { icon: WifiOff, tone: 'text-dark', title: 'Internet down · still working', body: '4 changes saved, they sync when it returns' },
 ]
 
-// A moving picture of the manager's dashboard for the hero (the real one is in the demo).
+// A moving picture of the manager's dashboard for the hero (the real one is behind the sign-in).
 function DashboardPreview() {
   const still = useReducedMotion()
   const [event, setEvent] = useState(0)
@@ -419,10 +419,8 @@ function DashboardPreview() {
   const live = LIVE_EVENTS[event]
 
   return (
-    <div className="relative mx-auto max-w-[620px] lg:[perspective:1600px]">
-      <motion.div className="rounded-[1.375rem] border border-white/20 bg-white/10 p-3 shadow-[0_50px_100px_rgba(0,0,0,0.5)] backdrop-blur"
-        initial={{ rotateY: -14, rotateX: 6 }} animate={{ rotateY: -6, rotateX: 2 }} whileHover={{ rotateY: 0, rotateX: 0 }}
-        transition={{ type: 'spring', stiffness: 60, damping: 16 }} style={{ transformStyle: 'preserve-3d' }}>
+    <div className="relative mx-auto max-w-[44rem] lg:mr-0">
+      <div className="rounded-[1.375rem] border border-white/20 bg-white/10 p-3 shadow-[0_50px_100px_rgba(0,0,0,0.5)] backdrop-blur">
         <div className="overflow-hidden rounded-2xl bg-[#F5F6F8] text-dark">
           <div className="flex items-center justify-between bg-dark px-4 py-3 text-white">
             <span className="flex items-center gap-2">
@@ -468,7 +466,7 @@ function DashboardPreview() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* A new thing happening at the hotel every few seconds. */}
       <div className="absolute -bottom-8 -left-6 hidden w-72 sm:block" aria-live="off">
@@ -482,10 +480,9 @@ function DashboardPreview() {
         </AnimatePresence>
       </div>
 
-      {/* Exchange rate tag, floating gently at the top corner. */}
+      {/* Exchange rate tag, at the top corner. */}
       <motion.div className="absolute -top-12 right-10 hidden rounded-2xl bg-primary px-4 py-2.5 text-dark shadow-[0_18px_40px_rgba(0,0,0,0.3)] sm:block"
-        initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: [0, -6, 0] }}
-        transition={{ opacity: { delay: 1.6 }, y: { delay: 1.6, duration: 4, repeat: Infinity, ease: 'easeInOut' } }}>
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
         <p className="text-[0.6rem] font-bold uppercase tracking-widest text-dark/70">Today's rate</p>
         <p className="font-heading text-sm font-black">$1 = 4,500 SSP</p>
       </motion.div>

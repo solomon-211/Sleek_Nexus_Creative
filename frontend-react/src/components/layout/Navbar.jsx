@@ -36,7 +36,7 @@ function DropdownMenu({ items }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.16 }}
-      className="absolute top-[calc(100%+10px)] left-0 bg-white rounded-xl shadow-[0_12px_40px_rgba(0,0,0,0.25)] min-w-[220px] py-2 z-50 list-none"
+      className="absolute top-[calc(100%+10px)] left-0 bg-white rounded-xl shadow-[0_12px_40px_rgba(0,0,0,0.25)] min-w-[13.75rem] py-2 z-50 list-none"
     >
       {items.map(({ icon, label, to }) => (
         <li key={to}>
@@ -87,7 +87,7 @@ export default function Navbar() {
   }, [])
 
   const linkClass = ({ isActive }) =>
-    `text-sm font-medium uppercase px-3 py-2 rounded-lg transition-all duration-200 whitespace-nowrap ${
+    `text-sm font-medium uppercase px-2 xl:px-3 py-2 rounded-lg transition duration-200 whitespace-nowrap ${
       isActive
         ? 'text-primary font-semibold'
         : 'text-white/80 hover:text-white hover:bg-white/[0.08]'
@@ -96,34 +96,34 @@ export default function Navbar() {
   return (
     <nav
       ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-[9999] transition-all duration-300 bg-[#13232D] ${
+      className={`site-nav fixed top-0 left-0 right-0 z-[9999] transition duration-300 bg-[#13232D] ${
         scrolled ? 'shadow-[0_4px_24px_rgba(0,0,0,0.25)]' : ''
       }`}
     >
-      <div className="container-page">
-        <div className="flex items-center justify-between h-[72px] gap-4">
+      <div className="container-page lg:max-xl:px-6">
+        <div className="flex items-center justify-between h-[4.5rem] gap-2 min-[360px]:gap-4 lg:gap-3 xl:gap-6">
 
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 flex-shrink-0 group" aria-label="Sleek Nexus Creative Home">
+          <Link to="/" className="flex items-center gap-2 min-[360px]:gap-3 min-w-0 min-[360px]:flex-shrink-0 group" aria-label="Sleek Nexus Creative Home">
             <Img
               src="/images/snc-logo.png"
               alt=""
               sizes="46px"
-              className="h-[46px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-[2.875rem] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
             <span className="flex flex-col leading-none">
-              <span className="text-[0.8rem] sm:text-[0.95rem] font-extrabold font-heading uppercase whitespace-nowrap">
+              <span className="text-[0.7rem] min-[360px]:text-[0.8rem] sm:text-[0.95rem] font-extrabold font-heading uppercase min-[360px]:whitespace-nowrap">
                 <span className="text-[#FF8A3D]">Sleek Nexus Creative</span>
               </span>
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <ul className="hidden lg:flex items-center gap-0.5 ml-auto mr-3">
+          <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-3 ml-auto">
             {navLinks.map(({ label, to, dropdown, highlight, keepCase }) => (
               <li
                 key={to}
-                className={`relative${highlight ? ' ml-3' : ''}`}
+                className={`relative${highlight ? ' ml-2 xl:ml-3' : ''}`}
                 onMouseEnter={() => dropdown && setOpenDropdown(label)}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
@@ -131,7 +131,7 @@ export default function Navbar() {
                   <NavLink
                     to={to}
                     className={({ isActive }) =>
-                      `flex items-center gap-1.5 text-sm font-bold uppercase px-3 py-1.5 rounded-lg transition-all duration-200 whitespace-nowrap border ${
+                      `flex items-center gap-1.5 text-sm font-bold uppercase px-3 py-1.5 rounded-lg transition duration-200 whitespace-nowrap border ${
                         isActive
                           ? 'bg-accent text-white border-accent'
                           : 'text-accent border-accent/50 hover:bg-accent hover:text-white hover:border-accent'
@@ -142,7 +142,7 @@ export default function Navbar() {
                   </NavLink>
                 ) : dropdown ? (
                   <button
-                    className={`flex items-center gap-1 text-sm font-medium ${keepCase ? 'normal-case' : 'uppercase'} px-3 py-2 rounded-lg transition-all duration-200 whitespace-nowrap ${
+                    className={`flex items-center gap-1 text-sm font-medium ${keepCase ? 'normal-case' : 'uppercase'} px-2 xl:px-3 py-2 rounded-lg transition duration-200 whitespace-nowrap ${
                       openDropdown === label
                         ? 'text-white bg-white/[0.12] shadow-[inset_0_-2px_0_0_#FE7F2D]'
                         : 'text-white/80 hover:text-white hover:bg-white/[0.08]'
@@ -164,17 +164,17 @@ export default function Navbar() {
           </ul>
 
           {/* Search + Get Started */}
-          <div className="hidden lg:flex items-center gap-2 flex-shrink-0">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-4 flex-shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search the site"
-              className="flex items-center gap-2 h-10 px-3 rounded-lg bg-white/[0.08] text-white/70 hover:text-white hover:bg-white/[0.14] transition-all"
+              className="flex items-center gap-2 h-10 px-3 rounded-lg bg-white/[0.08] text-white/70 hover:text-white hover:bg-white/[0.14] transition"
             >
               <i className="fas fa-magnifying-glass text-sm" />
               <span className="text-sm hidden xl:inline">Search</span>
             </button>
-            <Link to="/get-started" className="btn-primary text-sm uppercase">
+            <Link to="/get-started" className="btn-primary text-sm uppercase whitespace-nowrap px-4 xl:px-6">
               Get Started
             </Link>
           </div>
@@ -184,7 +184,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Search the site"
-            className="lg:hidden ml-auto w-11 h-11 rounded-[10px] border-[1.5px] bg-white/10 border-white/20 text-white flex items-center justify-center touch-manipulation"
+            className="lg:hidden ml-auto flex-shrink-0 w-11 h-11 rounded-[10px] border-[1.5px] bg-white/10 border-white/20 text-white flex items-center justify-center touch-manipulation"
           >
             <i className="fas fa-magnifying-glass" />
           </button>
@@ -192,16 +192,16 @@ export default function Navbar() {
           {/* Hamburger */}
           <button
             type="button"
-            className={`lg:hidden flex flex-col items-center justify-center gap-[5px] w-11 h-11 rounded-[10px] border-[1.5px] transition-all duration-200 cursor-pointer touch-manipulation ${
+            className={`lg:hidden flex flex-col items-center justify-center gap-[0.3125rem] flex-shrink-0 w-11 h-11 rounded-[10px] border-[1.5px] transition duration-200 cursor-pointer touch-manipulation ${
               menuOpen ? 'bg-primary border-primary' : 'bg-white/10 border-white/20'
             }`}
             onClick={() => setMenuOpen(o => !o)}
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
           >
-            <span className={`w-[22px] h-[2.5px] rounded-sm transition-all duration-300 ${menuOpen ? 'bg-white rotate-45 translate-y-[7px]' : 'bg-white'}`} />
-            <span className={`w-[22px] h-[2.5px] rounded-sm transition-all duration-300 ${menuOpen ? 'bg-white opacity-0 scale-x-0' : 'bg-white'}`} />
-            <span className={`w-[22px] h-[2.5px] rounded-sm transition-all duration-300 ${menuOpen ? 'bg-white -rotate-45 -translate-y-[7px]' : 'bg-white'}`} />
+            <span className={`w-[1.375rem] h-[2.5px] rounded-sm transition duration-300 ${menuOpen ? 'bg-white rotate-45 translate-y-[0.4375rem]' : 'bg-white'}`} />
+            <span className={`w-[1.375rem] h-[2.5px] rounded-sm transition duration-300 ${menuOpen ? 'bg-white opacity-0 scale-x-0' : 'bg-white'}`} />
+            <span className={`w-[1.375rem] h-[2.5px] rounded-sm transition duration-300 ${menuOpen ? 'bg-white -rotate-45 -translate-y-[0.4375rem]' : 'bg-white'}`} />
           </button>
         </div>
       </div>
@@ -213,7 +213,7 @@ export default function Navbar() {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="lg:hidden fixed inset-0 bg-dark/60"
-            style={{ top: '72px', zIndex: 9997 }}
+            style={{ top: '4.5rem', zIndex: 9997 }}
             onClick={() => setMenuOpen(false)}
           />
         )}
@@ -226,7 +226,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
             style={{ zIndex: 9998 }}
-            className="lg:hidden relative border-t border-white/10 bg-[#13232D] shadow-[0_16px_40px_rgba(0,0,0,0.2)] max-h-[calc(100vh-72px)] overflow-y-auto"
+            className="site-nav-menu lg:hidden relative border-t border-white/10 bg-[#13232D] shadow-[0_16px_40px_rgba(0,0,0,0.2)] max-h-[calc(100vh-4.5rem)] overflow-y-auto"
           >
             <ul className="py-2">
               {navLinks.map(({ label, to, dropdown, highlight, keepCase }) => (

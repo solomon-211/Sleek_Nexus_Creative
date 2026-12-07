@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import PageHeader from '../../components/ui/PageHeader'
-import { Search, Loader2 } from 'lucide-react'
+import { Search, Loader2 } from '../icons'
 import { HotelCard, YourHotelCard } from './content'
 import { useHotels } from './data'
 

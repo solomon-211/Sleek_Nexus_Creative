@@ -23,7 +23,7 @@ const FAQ = [
   { q: 'Is there a free trial?', a: 'Yes. Our first pilot hotel uses SNCInn free for one month, with every feature included.' },
   { q: 'Do my staff need new devices?', a: 'No. SNCInn runs in the browser on the phones, tablets and computers you already have.' },
   { q: 'What happens when the internet goes down?', a: 'Reception keeps working. Bookings, check-ins and payments are saved on the device and sent automatically when the connection returns.' },
-  { q: 'Can I see it before I decide?', a: 'Yes. Explore the demo hotel any time with no sign-up, or ask for a guided demo for your team.' },
+  { q: 'Can I see it before I decide?', a: 'Yes. Ask for a guided demo and we will show your team the whole system.' },
 ]
 
 const field = 'w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30'
@@ -191,9 +191,9 @@ export default function Contact() {
       </section>
 
       <CtaBand
-        title="See SNCInn Before You Decide"
-        desc="Open the demo hotel: check a guest in, take a payment in SSP, assign work and watch a guest request arrive."
-        primary={{ to: '/sncinn/demo', label: 'Explore the Demo' }}
+        title="See What SNCInn Does for Your Hotel"
+        desc="Front desk, bills in USD and SSP, guest requests, cleaning and reports, all in one place."
+        primary={{ to: '/sncinn/features', label: 'See the Features' }}
         secondary={{ to: '/sncinn/pricing', label: 'View Pricing' }}
       />
     </>

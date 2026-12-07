@@ -44,7 +44,7 @@ export default function Staff() {
       <Card title="Invite your manager" className="mb-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm text-gray-600">Ask them to open <strong>{window.location.host}/sncinn/manager/login</strong>, create an account, and enter:</p>
+            <p className="text-sm text-gray-600 break-all sm:break-normal">Ask them to open <strong>{window.location.host}/sncinn/manager/login</strong>, create an account, and enter:</p>
             <p className="mt-3 inline-block rounded-xl bg-dark px-5 py-3 font-mono text-2xl font-bold tracking-[0.3em] text-white">{joinCode}</p>
           </div>
           <div className="flex gap-2">
@@ -106,7 +106,7 @@ function MemberRow({ m, hotel, act, roleOptions, roleName, pending, self, canTou
       ) : self || !canTouch ? (
         <Badge tone={m.role === 'owner' ? 'orange' : 'blue'}>{roleName(m.role)}</Badge>
       ) : (
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="w-40"><Select value={m.role} onChange={(e) => act.run(() => write.setMemberRole(hotel.id, m.user_id, e.target.value))} options={roleOptions} aria-label={`Role for ${m.full_name}`} /></div>
           <Button size="sm" variant="ghost" icon={off ? 'fa-toggle-off' : 'fa-toggle-on'} disabled={act.busy} title={off ? 'Switch access back on' : 'Switch access off'}
             onClick={() => (off || window.confirm(`Switch off ${m.full_name}'s access? They are locked out at once, on every device, until you switch it back on.`))

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { MapPin, Phone, Mail, Clock3, Users, Check, Loader2, CircleCheck, ArrowLeft, LayoutDashboard, BedDouble, Images } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock3, Users, Check, Loader2, CircleCheck, ArrowLeft, BedDouble, Images } from '../icons'
 import PhotoGallery from './PhotoGallery'
 import { publicClient, isConfigured } from '../lib/client'
 import { isoDate, addDays, nightsBetween, usd, ssp, day, SERVICE_CATEGORIES } from '../lib/format'
@@ -26,7 +26,7 @@ export default function HotelPage() {
       <div className="mx-auto max-w-xl px-4 py-32 text-center">
         <h1 className="font-heading text-3xl font-black text-dark">Hotel not found</h1>
         <p className="mt-3 text-gray-600">It may no longer be listed on SNCInn.</p>
-        <Link to="/sncinn/hotels" className="mt-6 inline-block font-bold text-[#B34D0B]">See all hotels →</Link>
+        <Link to="/sncinn/hotels" className="mt-6 inline-block font-bold text-[#A8420B]">See all hotels →</Link>
       </div>
     )
   }
@@ -130,7 +130,7 @@ export default function HotelPage() {
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {hotel.services.map((x) => (
                   <li key={x.name} className="flex items-start gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_8px_24px_rgba(16,24,40,0.08)]">
-                    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary/15 text-[#B34D0B]"><i className={`fas ${SERVICE_CATEGORIES[x.category]?.icon ?? 'fa-concierge-bell'}`} aria-hidden="true" /></span>
+                    <span className="icon-tile h-10 w-10"><i className={`fas ${SERVICE_CATEGORIES[x.category]?.icon ?? 'fa-concierge-bell'}`} aria-hidden="true" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-bold text-dark">{x.name}</span>
                       {x.description && <span className="block text-sm text-gray-600">{x.description}</span>}
@@ -155,11 +155,6 @@ export default function HotelPage() {
                 <Link to={`/sncinn/stay/link?ref=${done.ref}`} className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-5 py-3 text-sm font-bold text-dark hover:bg-gray-50">
                   Follow your stay in a guest account
                 </Link>
-                {isDemoHotel && (
-                  <Link to="/sncinn/demo" className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-dark px-5 py-3.5 font-bold text-white hover:bg-[#1a2e3a]">
-                    <LayoutDashboard size={17} aria-hidden="true" /> See it arrive in the demo dashboard
-                  </Link>
-                )}
                 <button type="button" onClick={() => setDone(null)} className="mt-3 text-sm font-semibold text-gray-500 hover:text-dark">Make another request</button>
               </div>
             ) : (
@@ -195,7 +190,7 @@ export default function HotelPage() {
                   <span className="text-right"><span className="block font-heading text-lg font-black text-dark">{usd(nights * Number(type.rate_usd))}</span><span className="text-xs text-gray-500">{ssp(nights * Number(type.rate_usd) * rate)}</span></span>
                 </div>
                 {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
-                <button type="submit" disabled={busy || !nights} className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-bold text-dark shadow-[0_8px_20px_rgba(254,127,45,0.3)] hover:bg-[#ff8f45] disabled:opacity-50">
+                <button type="submit" disabled={busy || !nights} className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-bold text-dark shadow-[0_8px_20px_rgba(254,127,45,0.3)] hover:bg-dark hover:text-white disabled:opacity-50">
                   {busy && <Loader2 size={17} className="animate-spin" aria-hidden="true" />} Send booking request
                 </button>
               </form>

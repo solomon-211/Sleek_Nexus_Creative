@@ -85,7 +85,7 @@ export default function Branding() {
               <Img
                 src="/images/rise-leadership-academy.png"
                 alt="Rise Leadership Academy Logo"
-                className="rounded-2xl shadow-xl w-full h-[420px] object-cover"
+                className="rounded-2xl shadow-xl w-full h-[26.25rem] object-cover"
                 loading="lazy"
               />
             </motion.div>

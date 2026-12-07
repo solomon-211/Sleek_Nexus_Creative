@@ -37,6 +37,11 @@ export const DOORS = {
     blurb: 'Book a room, see your stay and bill, and order the hotel\'s services, with replies from the hotel.' },
 }
 
+// The kind of account last signed in with on this browser.
+const DOOR_KEY = 'sncinn-door'
+export const rememberDoor = (door) => { try { localStorage.setItem(DOOR_KEY, door) } catch { /* not remembered */ } }
+export const lastDoor = () => { try { const d = localStorage.getItem(DOOR_KEY); return DOORS[d] ? d : 'owner' } catch { return 'owner' } }
+
 /** The door a page address belongs to (for signing out back to the right one). */
 export function doorOf(pathname = '') {
   if (pathname.startsWith('/sncinn/owner')) return DOORS.owner
@@ -53,15 +58,15 @@ export const PAGES = [
   // The owner's portal: tracking the hotel, not running the desk.
   { key: 'overview', portal: 'owner', path: '/sncinn/owner', end: true, group: 'Business', label: 'Overview', roles: ['owner'], tables: ['rooms', 'bookings', 'payments', 'service_requests', 'memberships'] },
   { key: 'ownerReports', portal: 'owner', path: '/sncinn/owner/reports', group: 'Business', label: 'Revenue & reports', roles: ['owner'], tables: ['bookings', 'payments', 'audit_log'] },
-  { key: 'ownerRequests', portal: 'owner', path: '/sncinn/owner/requests', group: 'Guests', label: 'Requests & orders', roles: ['owner'], count: 'requests', tables: ['service_requests', 'rooms'] },
+  { key: 'ownerRequests', portal: 'owner', path: '/sncinn/owner/requests', group: 'Business', label: 'Requests & orders', roles: ['owner'], count: 'requests', tables: ['service_requests', 'rooms'] },
   { key: 'ownerRooms', portal: 'owner', path: '/sncinn/owner/rooms', group: 'Your hotel', label: 'Rooms & rates', roles: ['owner'], tables: ['rooms', 'room_types'] },
   { key: 'ownerServices', portal: 'owner', path: '/sncinn/owner/services', group: 'Your hotel', label: 'Services & prices', roles: ['owner'], tables: ['hotel_services'] },
   { key: 'ownerListing', portal: 'owner', path: '/sncinn/owner/listing', group: 'Your hotel', label: 'Hotel & website', roles: ['owner'], tables: ['hotels'] },
-  { key: 'ownerTeam', portal: 'owner', path: '/sncinn/owner/team', group: 'Account', label: 'Your manager', roles: ['owner'], team: true, tables: ['memberships'] },
-  { key: 'ownerSecurity', portal: 'owner', path: '/sncinn/owner/security', group: 'Account', label: 'Sign-in & security', roles: ['owner'], tables: [] },
+  { key: 'ownerTeam', portal: 'owner', path: '/sncinn/owner/team', group: 'Team & account', label: 'Your manager', roles: ['owner'], team: true, tables: ['memberships'] },
+  { key: 'ownerSecurity', portal: 'owner', path: '/sncinn/owner/security', group: 'Team & account', label: 'Sign-in & security', roles: ['owner'], tables: [] },
 
   // The manager's portal: the whole hotel, day to day.
-  { key: 'dashboard', portal: 'manager', path: '/sncinn/app', end: true, group: 'Front desk', label: 'Dashboard', roles: ['manager'], tables: ['rooms', 'bookings', 'payments', 'service_requests'] },
+  { key: 'dashboard', portal: 'manager', path: '/sncinn/app', end: true, group: 'Overview', label: 'Dashboard', roles: ['manager'], tables: ['rooms', 'bookings', 'payments', 'service_requests'] },
   { key: 'calendar', portal: 'manager', path: '/sncinn/app/calendar', group: 'Front desk', label: 'Room calendar', roles: ['manager'], tables: ['rooms', 'bookings'] },
   { key: 'bookings', portal: 'manager', path: '/sncinn/app/bookings', group: 'Front desk', label: 'Bookings', roles: ['manager'], tables: ['bookings', 'guests'] },
   { key: 'newBooking', portal: 'manager', path: '/sncinn/app/bookings/new', menu: false, label: 'New booking', roles: ['manager'], tables: ['rooms', 'guests', 'bookings'] },
@@ -71,15 +76,15 @@ export const PAGES = [
   { key: 'guest', portal: 'manager', path: '/sncinn/app/guests/:id', menu: false, label: 'Guest', roles: ['manager'], tables: ['guests', 'bookings', 'booking_folios', 'service_requests', 'hotel_services'] },
 
   // One inbox for everything guests send: requests, service orders, replies.
-  { key: 'requests', portal: 'manager', path: '/sncinn/app/requests', group: 'Guest services', label: 'Requests & orders', roles: ['manager'], count: 'requests', tables: ['service_requests', 'rooms', 'hotel_services'] },
-  { key: 'services', portal: 'manager', path: '/sncinn/app/services', group: 'Guest services', label: 'Services & prices', roles: ['manager'], tables: ['hotel_services'] },
+  { key: 'requests', portal: 'manager', path: '/sncinn/app/requests', group: 'Front desk', label: 'Requests & orders', roles: ['manager'], count: 'requests', tables: ['service_requests', 'rooms', 'hotel_services'] },
 
-  { key: 'housekeeping', portal: 'manager', path: '/sncinn/app/housekeeping', group: 'Rooms & upkeep', label: 'Cleaning', roles: ['manager'], feature: 'housekeeping', count: 'tasks', tables: ['housekeeping_tasks', 'rooms'] },
-  { key: 'maintenance', portal: 'manager', path: '/sncinn/app/maintenance', group: 'Rooms & upkeep', label: 'Repairs & upkeep', roles: ['manager'], feature: 'maintenance', tables: ['maintenance_logs', 'maintenance_schedules', 'rooms'] },
-  { key: 'rooms', portal: 'manager', path: '/sncinn/app/rooms', group: 'Rooms & upkeep', label: 'Rooms', roles: ['manager'], tables: ['rooms'] },
+  { key: 'rooms', portal: 'manager', path: '/sncinn/app/rooms', group: 'Rooms', label: 'Rooms', roles: ['manager'], tables: ['rooms'] },
+  { key: 'housekeeping', portal: 'manager', path: '/sncinn/app/housekeeping', group: 'Rooms', label: 'Cleaning', roles: ['manager'], feature: 'housekeeping', count: 'tasks', tables: ['housekeeping_tasks', 'rooms'] },
+  { key: 'maintenance', portal: 'manager', path: '/sncinn/app/maintenance', group: 'Rooms', label: 'Repairs & upkeep', roles: ['manager'], feature: 'maintenance', tables: ['maintenance_logs', 'maintenance_schedules', 'rooms'] },
 
-  { key: 'reports', portal: 'manager', path: '/sncinn/app/reports', group: 'Hotel', label: 'Daily reports', roles: ['manager'], tables: ['bookings', 'payments', 'audit_log'] },
-  { key: 'settings', portal: 'manager', path: '/sncinn/app/settings', group: 'Hotel', label: 'Hotel settings', roles: ['manager'], tables: ['hotels'] },
+  { key: 'reports', portal: 'manager', path: '/sncinn/app/reports', group: 'Management', label: 'Daily reports', roles: ['manager'], tables: ['bookings', 'payments', 'audit_log'] },
+  { key: 'services', portal: 'manager', path: '/sncinn/app/services', group: 'Management', label: 'Services & prices', roles: ['manager'], tables: ['hotel_services'] },
+  { key: 'settings', portal: 'manager', path: '/sncinn/app/settings', group: 'Management', label: 'Hotel settings', roles: ['manager'], tables: ['hotels'] },
 
   // The manager's own: sign-in security and this device's unsent changes.
   { key: 'security', portal: 'manager', path: '/sncinn/app/security', menu: false, label: 'Sign-in & security', roles: ['manager'], tables: [] },
@@ -87,8 +92,10 @@ export const PAGES = [
 ]
 
 export const GROUPS = {
-  owner: ['Business', 'Guests', 'Your hotel', 'Account'],
-  manager: ['Front desk', 'Guest services', 'Rooms & upkeep', 'Hotel'],
+  owner: ['Business', 'Your hotel', 'Team & account'],
+  // The manager's, in the order of the day: how things stand, the desk, the
+  // rooms, then what is looked at or changed now and then.
+  manager: ['Overview', 'Front desk', 'Rooms', 'Management'],
 }
 
 // The guest's own account: their stays, at every hotel that linked them.
@@ -96,8 +103,8 @@ export const TENANT_PAGES = [
   { key: 'stay', path: '/sncinn/stay', end: true, group: 'My stay', label: 'Overview' },
   { key: 'order', path: '/sncinn/stay/services', group: 'My stay', label: 'Services & requests', count: 'replies' },
   { key: 'bill', path: '/sncinn/stay/bill', group: 'My stay', label: 'My bill' },
-  { key: 'book', path: '/sncinn/stay/book', group: 'Bookings', label: 'Book a stay' },
   { key: 'myBookings', path: '/sncinn/stay/bookings', group: 'Bookings', label: 'My bookings', count: 'upcoming' },
+  { key: 'book', path: '/sncinn/stay/book', group: 'Bookings', label: 'Book a stay' },
   { key: 'profile', path: '/sncinn/stay/account', group: 'Account', label: 'Profile & security' },
 ]
 export const TENANT_GROUPS = ['My stay', 'Bookings', 'Account']

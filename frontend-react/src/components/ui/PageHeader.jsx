@@ -67,7 +67,7 @@ export default function PageHeader({ label, title, desc, breadcrumb, actions, co
         >
           {/* Breadcrumb */}
           {breadcrumb?.length > 0 && (
-            <nav className={`flex items-center justify-center gap-2 text-xs mb-4 ${dark ? 'text-white/60' : 'text-muted'}`} aria-label="Breadcrumb">
+            <nav className={`flex flex-wrap items-center justify-center gap-2 text-xs mb-4 ${dark ? 'text-white/60' : 'text-muted'}`} aria-label="Breadcrumb">
               <Link to="/" className="hover:text-primary transition-colors">Home</Link>
               {breadcrumb.map(({ label: bl, to }, i) => (
                 <span key={bl} className="flex items-center gap-2">
@@ -88,7 +88,7 @@ export default function PageHeader({ label, title, desc, breadcrumb, actions, co
           {/* Title */}
           <motion.h1
             className={`font-heading font-black uppercase leading-[0.95] mb-0 ${dark ? 'text-white' : 'text-dark'}`}
-            style={{ fontSize: 'clamp(2.5rem, 5.5vw, 3.5rem)', letterSpacing: '-0.02em' }}
+            style={{ fontSize: 'clamp(min(2.5rem, 10vw), 5.5vw, 3.5rem)', letterSpacing: '-0.02em' }}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}

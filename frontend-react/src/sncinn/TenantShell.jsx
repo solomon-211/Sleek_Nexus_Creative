@@ -8,12 +8,11 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, ConciergeBell, Receipt, CalendarPlus, CalendarDays, UserRound, LogOut, Menu, X,
   PanelLeftClose, PanelLeftOpen, Hotel, KeyRound, ChevronDown,
-} from 'lucide-react'
+} from './icons'
 import { isDemo } from './lib/client'
 import { useSession } from './lib/session'
 import { useTenant } from './lib/tenant'
 import { TENANT_PAGES, TENANT_GROUPS } from './lib/access'
-import { DemoBar } from './Shell'
 import { Avatar, Loading, Notice } from './ui'
 
 const ICONS = { stay: LayoutDashboard, order: ConciergeBell, bill: Receipt, book: CalendarPlus, myBookings: CalendarDays, profile: UserRound }
@@ -28,14 +27,14 @@ export const useStay = () => useContext(TenantContext)
 function Sidebar({ counts, collapsed = false, onToggle, onNavigate }) {
   const { signOut } = useSession()
   return (
-    <div className="flex h-full flex-col bg-[#1B3140] text-white">
+    <div className="flex h-full flex-col bg-[#13232D] text-white">
       <div className="h-5" />
       <nav className={`flex-1 space-y-5 overflow-y-auto pb-4 ${collapsed ? 'px-2' : 'px-3'}`} aria-label="Your account">
         {TENANT_GROUPS.map((g) => (
           <div key={g}>
             {collapsed
               ? <div className="mx-3 mb-2 border-t border-white/10" aria-hidden="true" />
-              : <p className="mb-1.5 px-3 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-white/35">{g}</p>}
+              : <p className="mb-1.5 px-3 text-[0.65rem] font-bold uppercase tracking-widest text-white/50">{g}</p>}
             <ul className="space-y-0.5">
               {TENANT_PAGES.filter((p) => p.group === g).map((p) => {
                 const Icon = ICONS[p.key]
@@ -43,15 +42,15 @@ function Sidebar({ counts, collapsed = false, onToggle, onNavigate }) {
                 return (
                   <li key={p.key}>
                     <NavLink to={p.path} end={p.end} onClick={onNavigate} title={collapsed ? p.label : undefined}
-                      className={({ isActive }) => `group relative flex items-center rounded-xl py-2.5 text-sm font-medium transition-all ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.12] text-white' : 'text-white/65 hover:bg-white/[0.06] hover:text-white'}`}>
+                      className={({ isActive }) => `group relative flex items-center rounded-lg py-2.5 text-sm uppercase transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.08] font-semibold text-primary' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}`}>
                       {({ isActive }) => (
                         <>
                           {isActive && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary" aria-hidden="true" />}
-                          <Icon size={collapsed ? 20 : 18} strokeWidth={isActive ? 2.2 : 1.8} className={isActive ? 'text-primary' : 'text-white/55 group-hover:text-white/80'} aria-hidden="true" />
+                          <Icon size={collapsed ? 20 : 18} className={isActive ? 'text-primary' : 'text-white/60 group-hover:text-white'} aria-hidden="true" />
                           {collapsed ? (
                             <>
                               <span className="sr-only">{p.label}</span>
-                              {count > 0 && <span className="absolute right-2 top-1.5 h-2 w-2 rounded-full bg-primary ring-2 ring-[#1B3140]" aria-hidden="true" />}
+                              {count > 0 && <span className="absolute right-2 top-1.5 h-2 w-2 rounded-full bg-primary ring-2 ring-[#13232D]" aria-hidden="true" />}
                             </>
                           ) : (
                             <>
@@ -72,13 +71,13 @@ function Sidebar({ counts, collapsed = false, onToggle, onNavigate }) {
       <div className={`space-y-1 border-t border-white/10 ${collapsed ? 'p-2' : 'p-3'}`}>
         {onToggle && (
           <button type="button" onClick={onToggle} title={collapsed ? 'Expand menu' : 'Collapse menu'}
-            className={`flex w-full items-center rounded-xl py-2.5 text-sm font-medium text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
+            className={`flex w-full items-center rounded-lg py-2.5 text-sm font-medium uppercase text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
             {collapsed ? <PanelLeftOpen size={19} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
             {collapsed ? <span className="sr-only">Expand menu</span> : 'Collapse menu'}
           </button>
         )}
         <button type="button" onClick={() => signOut()} title={collapsed ? (isDemo ? 'Exit demo' : 'Sign out') : undefined}
-          className={`flex w-full items-center rounded-xl py-2.5 text-sm font-semibold text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200 ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
+          className={`flex w-full items-center rounded-lg py-2.5 text-sm font-semibold uppercase text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200 ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
           <LogOut size={collapsed ? 19 : 18} aria-hidden="true" />
           {collapsed ? <span className="sr-only">{isDemo ? 'Exit demo' : 'Sign out'}</span> : (isDemo ? 'Exit demo' : 'Sign out')}
         </button>
@@ -112,7 +111,7 @@ function ProfileMenu({ name }) {
             <div className="min-w-0">
               <p className="truncate font-bold">{name}</p>
               <p className="truncate text-xs text-gray-500">{user?.email}</p>
-              <p className="mt-1 text-xs"><span className="rounded-full bg-primary/15 px-2 py-0.5 font-semibold text-[#B34D0B]">Guest</span></p>
+              <p className="mt-1 text-xs"><span className="rounded-full bg-primary/15 px-2 py-0.5 font-semibold text-[#A8420B]">Guest</span></p>
             </div>
           </div>
           <div className="p-1.5">
@@ -146,7 +145,7 @@ export default function TenantShell() {
   return (
     <TenantContext.Provider value={data}>
       <div className={`min-h-screen bg-[#F5F6F8] pb-20 pt-[4.5rem] transition-[padding] duration-200 print:bg-white print:p-0 lg:pb-0 ${collapsed ? 'lg:pl-20' : 'lg:pl-[17rem]'}`}>
-        <header className="fixed inset-x-0 top-0 z-40 flex h-[4.5rem] items-center border-b border-black/10 bg-dark text-white shadow-[0_2px_12px_rgba(0,0,0,0.12)] print:hidden">
+        <header className="site-nav fixed inset-x-0 top-0 z-40 flex h-[4.5rem] items-center bg-[#13232D] text-white shadow-[0_2px_12px_rgba(0,0,0,0.12)] print:hidden">
           <div className={`flex h-full items-center px-3 transition-[width] duration-200 lg:flex-shrink-0 lg:border-r lg:border-white/10 ${collapsed ? 'lg:w-20' : 'lg:w-[17rem] lg:px-4'}`}>
             <button type="button" onClick={() => setMenu(true)} className="mr-1 flex h-10 w-10 items-center justify-center rounded-xl hover:bg-white/10 lg:hidden" aria-label="Open menu"><Menu size={20} aria-hidden="true" /></button>
             <Link to="/sncinn/stay" title="SNCInn" className={`flex min-w-0 items-center gap-2.5 lg:flex-1 lg:rounded-2xl lg:border lg:border-white/15 lg:bg-white/[0.08] lg:py-2 lg:pl-2 lg:pr-4 ${collapsed ? 'lg:justify-center lg:border-0 lg:bg-transparent lg:p-0' : ''}`}>
@@ -171,7 +170,7 @@ export default function TenantShell() {
               </label>
             )}
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
-              <Link to="/sncinn/stay/book" className="hidden h-11 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-dark shadow-sm hover:bg-[#ff8f45] sm:flex">
+              <Link to="/sncinn/stay/book" className="btn-primary h-11 whitespace-nowrap px-4 py-0 text-sm uppercase max-sm:!hidden">
                 <CalendarPlus size={17} aria-hidden="true" /> Book a stay
               </Link>
               <ProfileMenu name={name} />
@@ -192,14 +191,13 @@ export default function TenantShell() {
           </div>
         )}
 
-        {isDemo && <div className="print:hidden"><DemoBar /></div>}
-        <main key={location.pathname} className="mx-auto max-w-[88rem] px-4 py-7 sm:px-6 lg:px-8 lg:py-9 print:max-w-none print:p-0 motion-safe:animate-[fade-in-up_0.35s_ease]">
+        <main key={location.pathname} className="mx-auto max-w-none px-4 py-7 sm:px-6 lg:px-8 lg:py-9 print:max-w-none print:p-0 motion-safe:animate-[fade-in-up_0.35s_ease]">
           {data.error && <div className="mb-4"><Notice>{data.error.message}</Notice></div>}
           <Outlet />
         </main>
 
         {/* Phones: the four most-used pages, one tap away. */}
-        <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-white/10 bg-[#1B3140] text-white print:hidden lg:hidden" aria-label="Quick links">
+        <nav className="site-action-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-white/10 bg-[#13232D] text-white print:hidden lg:hidden" aria-label="Quick links">
           {Object.entries(BOTTOM).map(([k, short]) => {
             const p = TENANT_PAGES.find((x) => x.key === k)
             const Icon = ICONS[k]

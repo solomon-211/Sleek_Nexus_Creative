@@ -25,13 +25,13 @@ export default function CtaBand({ label, title, desc, primary, secondary }) {
       {/* Two solid, slanted orange bars on the right, running into the orange
           band below. On phones they shrink to a corner accent so the text keeps
           the full width. */}
-      <div className="absolute bottom-0 right-0 h-40 w-[170px] sm:top-0 sm:h-auto sm:w-[300px] lg:w-[400px] pointer-events-none" aria-hidden="true">
+      <div className="absolute bottom-0 right-0 h-40 w-[10.625rem] sm:top-0 sm:h-auto sm:w-[18.75rem] lg:w-[25rem] pointer-events-none" aria-hidden="true">
         <div className="absolute inset-y-0 right-[46%] w-10 sm:w-20 lg:w-24 bg-primary -skew-x-[18deg] origin-bottom" />
         <div className="absolute inset-y-0 right-[6%] w-14 sm:w-28 lg:w-36 bg-primary -skew-x-[18deg] origin-bottom" />
       </div>
 
       <motion.div
-        className="relative container-page sm:pr-[300px] lg:pr-[400px] pb-32 sm:pb-0"
+        className="relative container-page sm:pr-[18.75rem] lg:pr-[25rem] pb-32 sm:pb-0"
         variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.6 }}
       >
         <div className="max-w-2xl">

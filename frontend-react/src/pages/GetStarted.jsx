@@ -122,7 +122,7 @@ export default function GetStarted() {
           sizes="100vw"
           loading="eager"
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+          className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
         />
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-dark via-dark/85 to-dark/40" />
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-dark/80 via-transparent to-dark/30" />

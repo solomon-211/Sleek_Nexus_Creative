@@ -23,7 +23,7 @@ export default function Layout({ children }) {
         <Navbar />
         <motion.main
           id="main-content"
-          className="flex-1 pt-[72px]"
+          className="flex-1 pt-[4.5rem]"
           variants={pageVariants}
           initial="initial"
           animate="animate"

@@ -61,7 +61,7 @@ function TeamCard({ member }) {
   return (
     <motion.article variants={staggerItem} className="card overflow-hidden flex flex-col">
       {img
-        ? <Img src={img} alt={`${name}, ${roles.join(" and ")}`} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="w-full aspect-square object-cover object-[50%_20%] bg-gray-100" loading="lazy" />
+        ? <Img src={img} alt={`${name}, ${roles.join(" and ")}`} sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw" className="w-full aspect-square object-cover object-[50%_20%] bg-gray-100" loading="lazy" />
         : (
           <div className="w-full aspect-square bg-dark flex items-center justify-center" aria-hidden="true">
             <span className="w-20 h-20 rounded-[28%] bg-primary flex items-center justify-center shadow-[0_10px_24px_-8px_rgba(254,127,45,0.6)]">
@@ -160,7 +160,7 @@ export default function About() {
               <p className="text-muted leading-relaxed">We started as three co-founders working online, with an unshakeable belief that <strong className="text-primary">Africa's youngest nation deserved the best technology.</strong></p>
             </motion.div>
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.75, delay: 0.25 }}>
-              <Img src="/images/company-story.jpg" alt="Sleek Nexus Creative founding story" className="rounded-2xl shadow-xl w-full h-[400px] object-cover" loading="lazy" />
+              <Img src="/images/company-story.jpg" alt="Sleek Nexus Creative founding story" className="rounded-2xl shadow-xl w-full aspect-[4/3] object-cover" loading="lazy" />
             </motion.div>
           </div>
         </div>
@@ -249,7 +249,7 @@ export default function About() {
           </div>
           <motion.div
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
-            variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}
+            variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true }}
           >
             {team.map((member) => <TeamCard key={member.role} member={member} />)}
           </motion.div>

@@ -39,7 +39,7 @@ export default function Features() {
             <motion.div className="grid gap-5 sm:grid-cols-3" variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true }}>
               {g.items.map(({ icon: Icon, title, desc }) => (
                 <motion.div key={title} variants={staggerItem} className="card group p-6 transition-transform duration-300 hover:-translate-y-1">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-dark text-primary"><Icon size={21} aria-hidden="true" /></span>
+                  <span className="icon-tile h-12 w-12"><Icon size={21} aria-hidden="true" /></span>
                   <h3 className="mt-5 font-heading font-black uppercase text-dark">{title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{desc}</p>
                 </motion.div>
@@ -50,11 +50,11 @@ export default function Features() {
       ))}
 
       <CtaBand
-        label="See It Working"
-        title="The Best Way to See It Is to Use It"
-        desc="Open the demo hotel: check a guest in, take a payment in SSP, assign work and watch a guest request arrive."
-        primary={{ to: '/sncinn/demo', label: 'Explore the Demo' }}
-        secondary={{ to: '/sncinn/contact', label: 'Request Access' }}
+        label="Free Pilot Available"
+        title="Put It to Work in Your Hotel"
+        desc="We come to you, set everything up and train your team."
+        primary={{ to: '/sncinn/contact', label: 'Request Access' }}
+        secondary={{ to: '/sncinn/pricing', label: 'View Pricing' }}
       />
     </>
   )

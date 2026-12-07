@@ -32,7 +32,7 @@ export default function Invoice() {
       <article className="mx-auto max-w-3xl bg-white p-8 shadow-sm sm:p-12 print:max-w-none print:p-0 print:shadow-none">
         <header className="flex flex-wrap items-start justify-between gap-6 border-b-4 border-primary pb-6">
           <div>
-            <h1 className="font-heading text-3xl font-black text-dark">{hotel.name}</h1>
+            <h1 className="font-heading text-3xl font-black uppercase text-dark">{hotel.name}</h1>
             <p className="mt-1 whitespace-pre-line text-sm text-gray-600">{[hotel.address, hotel.city, hotel.phone, hotel.email].filter(Boolean).join('\n')}</p>
           </div>
           <div className="text-right">

@@ -12,18 +12,18 @@ import { FEATURES, PLANS, planFor } from './lib/plans'
 // ─── Buttons ─────────────────────────────────────────────────────────────────
 export function Button({ variant = 'primary', size = 'md', icon, children, className = '', ...rest }) {
   const variants = {
-    primary: 'bg-primary text-dark shadow-[0_1px_2px_rgba(0,0,0,0.08),inset_0_-2px_0_rgba(0,0,0,0.08)] hover:bg-[#ff8f45] active:translate-y-px',
-    dark: 'bg-dark text-white shadow-sm hover:bg-[#1a2e3a] active:translate-y-px',
-    outline: 'border border-gray-200 bg-white text-dark shadow-sm hover:border-gray-300 hover:bg-gray-50',
+    primary: 'bg-primary text-[#1B2F3B] shadow-[0_4px_14px_rgba(254,127,45,0.28)] hover:-translate-y-0.5 hover:bg-dark hover:text-white hover:shadow-[0_10px_28px_rgba(35,61,77,0.35)]',
+    dark: 'bg-dark text-white shadow-sm hover:-translate-y-0.5 hover:bg-primary hover:text-[#1B2F3B]',
+    outline: 'border border-[#DCE1E8] bg-white text-dark shadow-sm hover:-translate-y-0.5 hover:border-primary hover:text-[#A8420B]',
     ghost: 'text-gray-700 hover:bg-gray-100 hover:text-dark',
     danger: 'bg-red-600 text-white hover:bg-red-700',
-    soft: 'bg-primary/10 text-[#B34D0B] hover:bg-primary/15',
+    soft: 'bg-primary/10 text-[#A8420B] hover:bg-primary/15',
   }
-  const sizes = { sm: 'h-8 px-3 text-xs gap-1.5', md: 'h-10 px-4 text-sm gap-2', lg: 'h-12 px-5 text-[0.95rem] gap-2' }
+  const sizes = { sm: 'h-8 px-3 text-xs gap-1.5', md: 'h-11 px-5 text-sm gap-2', lg: 'h-12 px-5 text-[0.95rem] gap-2' }
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center whitespace-nowrap rounded-xl font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 touch-manipulation ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center whitespace-nowrap rounded-lg font-semibold transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 touch-manipulation ${variants[variant]} ${sizes[size]} ${className}`}
       {...rest}
     >
       {icon && <i className={`fas ${icon} ${size === 'sm' ? 'text-[0.7rem]' : 'text-[0.8rem]'}`} aria-hidden="true" />}
@@ -34,7 +34,7 @@ export function Button({ variant = 'primary', size = 'md', icon, children, class
 
 // ─── Forms ───────────────────────────────────────────────────────────────────
 const inputClass =
-  'w-full rounded-xl border-gray-200 bg-white px-3.5 py-2.5 text-sm text-dark shadow-sm placeholder:text-gray-400 transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:bg-gray-50 disabled:text-gray-500'
+  'w-full rounded-lg border-[#DCE1E8] bg-white px-3.5 py-2.5 text-sm text-dark shadow-sm placeholder:text-gray-400 transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:bg-gray-50 disabled:text-gray-500'
 
 export function Field({ label, hint, error, children, className = '' }) {
   return (
@@ -76,21 +76,21 @@ export function Segmented({ value, onChange, options, className = '' }) {
 // ─── Surfaces ────────────────────────────────────────────────────────────────
 export function Card({ title, subtitle, icon, actions, children, className = '', padded = true }) {
   return (
-    <section className={`rounded-2xl border border-gray-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_8px_24px_rgba(16,24,40,0.08)] ${className}`}>
+    <section className={`card-still ${className}`}>
       {(title || actions) && (
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-4">
           <div className="flex min-w-0 items-center gap-3">
             {icon && (
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-600">
+              <span className="icon-tile h-9 w-9">
                 <i className={`fas ${icon} text-[0.8rem]`} aria-hidden="true" />
               </span>
             )}
             <div className="min-w-0">
-              {title && <h2 className="truncate font-heading text-[0.95rem] font-bold text-dark">{title}</h2>}
-              {subtitle && <p className="truncate text-xs text-gray-500">{subtitle}</p>}
+              {title && <h2 className="font-heading text-base font-black uppercase tracking-tight text-dark">{title}</h2>}
+              {subtitle && <p className="text-xs text-gray-500">{subtitle}</p>}
             </div>
           </div>
-          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+          {actions && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{actions}</div>}
         </header>
       )}
       <div className={padded ? 'p-5' : ''}>{children}</div>
@@ -133,29 +133,29 @@ export function PageHead({ title, subtitle, eyebrow, actions }) {
   return (
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        {eyebrow && <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.14em] text-primary">{eyebrow}</p>}
-        <h1 className="font-heading text-[1.75rem] font-black leading-tight tracking-tight text-dark">{title}</h1>
-        {subtitle && <p className="mt-1.5 max-w-2xl text-sm text-gray-500">{subtitle}</p>}
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        <h1 className="font-heading text-[clamp(min(1.75rem,9vw),3vw,2.25rem)] font-black uppercase leading-[1.05] tracking-[-0.02em] text-dark">{title}</h1>
+        {subtitle && <p className="mt-2 max-w-2xl text-base text-muted">{subtitle}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{actions}</div>}
     </div>
   )
 }
 
 export function Stat({ label, value, sub, icon, tone = 'navy', progress }) {
   const icons = {
-    navy: 'bg-dark text-white',
-    orange: 'bg-primary text-dark',
-    green: 'bg-emerald-100 text-emerald-700',
-    red: 'bg-red-100 text-red-600',
+    navy: '',
+    orange: '',
+    green: '',
+    red: 'icon-tile-red',
   }
   return (
-    <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_8px_24px_rgba(16,24,40,0.08)]">
+    <div className="card-still h-full p-5">
       <div className="flex items-start justify-between gap-3">
         <p className="text-[0.8rem] font-semibold text-gray-500">{label}</p>
-        {icon && <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${icons[tone]}`}><i className={`fas ${icon} text-[0.8rem]`} aria-hidden="true" /></span>}
+        {icon && <span className={`icon-tile h-11 w-11 ${icons[tone]}`}><i className={`fas ${icon} text-[0.8rem]`} aria-hidden="true" /></span>}
       </div>
-      <p className="mt-1 font-heading text-[1.75rem] font-black leading-none tracking-tight text-dark">{value}</p>
+      <p className="mt-1 break-words font-heading text-[1.75rem] font-black leading-none tracking-tight text-dark">{value}</p>
       {progress !== undefined && (
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-gray-100" role="presentation">
           <div className="h-full rounded-full bg-dark transition-all duration-700" style={{ width: `${Math.min(100, Math.max(0, progress))}%` }} />
@@ -169,10 +169,10 @@ export function Stat({ label, value, sub, icon, tone = 'navy', progress }) {
 export function Empty({ icon = 'fa-inbox', title, children, action }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
-      <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-50 text-lg text-gray-400 ring-1 ring-gray-100">
+      <span className="icon-tile mb-4 h-14 w-14 text-lg">
         <i className={`fas ${icon}`} aria-hidden="true" />
       </span>
-      <p className="font-heading font-bold text-dark">{title}</p>
+      <p className="font-heading font-black uppercase text-dark">{title}</p>
       {children && <div className="mt-1 max-w-sm text-sm text-gray-500">{children}</div>}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -230,7 +230,7 @@ export function Modal({ title, subtitle, onClose, children, wide = false }) {
       >
         <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-gray-100 bg-white/95 px-6 py-5 backdrop-blur">
           <div>
-            <h2 className="font-heading text-lg font-black text-dark">{title}</h2>
+            <h2 className="font-heading text-lg font-black uppercase tracking-tight text-dark">{title}</h2>
             {subtitle && <p className="mt-0.5 text-sm text-gray-500">{subtitle}</p>}
           </div>
           <button type="button" onClick={onClose} className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100 hover:text-dark" aria-label="Close">
@@ -260,7 +260,7 @@ export function Form({ onSubmit, children, busy, error, className = 'space-y-4' 
 export function Table({ head, children, empty }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[600px] text-left text-sm">
+      <table className="w-full min-w-[37.5rem] text-left text-sm">
         <thead>
           <tr className="border-b border-gray-100 bg-gray-50/70 text-[0.7rem] font-bold uppercase tracking-wider text-gray-500">
             {head.map((h) => <th key={h} className="px-5 py-3">{h}</th>)}
@@ -292,7 +292,7 @@ export function Tabs({ tabs, value, onChange, className = '', label = 'View' }) 
         const on = t.value === value
         return (
           <button key={t.value} type="button" role="tab" aria-selected={on} onClick={() => onChange(t.value)}
-            className={`flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-xl border px-2 text-[0.8rem] font-semibold sm:gap-2 sm:px-3 sm:text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+            className={`flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2 text-[0.8rem] font-semibold sm:gap-2 sm:px-3 sm:text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
               on ? 'border-dark bg-dark text-white shadow-[0_4px_12px_rgba(35,61,77,0.25)]' : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-dark'
             }`}>
             {t.icon && <i className={`fas ${t.icon} text-xs ${on ? 'text-primary' : 'text-gray-400'}`} aria-hidden="true" />}
@@ -315,16 +315,16 @@ export function Locked({ feature, compact = false }) {
       <Link to="/sncinn/pricing" className="flex items-center gap-3 rounded-xl border border-dashed border-gray-300 bg-gray-50/70 px-4 py-3 text-sm text-gray-600 transition-colors hover:border-primary hover:bg-primary/5">
         <i className="fas fa-lock text-gray-400" aria-hidden="true" />
         <span className="flex-1"><strong className="text-dark">{FEATURES[feature]}</strong> is included from the {plan.name} plan.</span>
-        <span className="font-semibold text-[#B34D0B]">See plans →</span>
+        <span className="font-semibold text-[#A8420B]">See plans →</span>
       </Link>
     )
   }
   return (
-    <div className="mx-auto max-w-lg rounded-3xl border border-gray-200/80 bg-white p-10 text-center shadow-[0_1px_2px_rgba(16,24,40,0.05),0_8px_24px_rgba(16,24,40,0.08)]">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-xl text-[#B34D0B]"><i className="fas fa-lock" aria-hidden="true" /></span>
-      <h1 className="mt-5 font-heading text-2xl font-black text-dark">{FEATURES[feature]}</h1>
+    <div className="mx-auto max-w-lg card-still p-10 text-center">
+      <span className="icon-tile mx-auto h-14 w-14 text-xl"><i className="fas fa-lock" aria-hidden="true" /></span>
+      <h1 className="mt-5 font-heading text-2xl font-black uppercase text-dark">{FEATURES[feature]}</h1>
       <p className="mt-2 text-gray-600">This is part of the <strong>{plan.name}</strong> plan{plan.price !== 'Custom' ? ` (${plan.price}${plan.period})` : ''}. Upgrade to use it at your hotel.</p>
-      <Link to="/sncinn/pricing" className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-dark hover:bg-[#ff8f45]">Compare plans</Link>
+      <Link to="/sncinn/pricing" className="btn-primary mt-6 text-sm">Compare plans</Link>
     </div>
   )
 }

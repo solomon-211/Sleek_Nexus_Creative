@@ -71,7 +71,7 @@ export default function Footer() {
                 loading="lazy"
                 className="-ml-1 h-11 w-auto object-contain"
               />
-              <span className="font-heading font-black text-lg uppercase tracking-wide whitespace-nowrap text-primary">
+              <span className="font-heading font-black text-lg uppercase tracking-wide min-[360px]:whitespace-nowrap text-primary">
                 Sleek Nexus Creative
               </span>
             </Link>

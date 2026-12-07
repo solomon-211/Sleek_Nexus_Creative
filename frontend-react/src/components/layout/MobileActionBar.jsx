@@ -21,10 +21,10 @@ export default function MobileActionBar() {
 
   return (
     <>
-      <div className="h-16 lg:hidden bg-dark" aria-hidden="true" />
+      <div className="site-action-bar h-16 lg:hidden bg-dark" aria-hidden="true" />
       <nav
         aria-label="Quick contact"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-[9990] bg-dark border-t border-white/10 shadow-[0_-8px_24px_rgba(0,0,0,0.25)] pb-[env(safe-area-inset-bottom)]"
+        className="site-action-bar lg:hidden fixed bottom-0 left-0 right-0 z-[9990] bg-dark border-t border-white/10 shadow-[0_-8px_24px_rgba(0,0,0,0.25)] pb-[env(safe-area-inset-bottom)]"
       >
         <div className="flex">
           <a href={`tel:${PHONE_E164}`} className={`${item} text-white/80 hover:text-white`}>

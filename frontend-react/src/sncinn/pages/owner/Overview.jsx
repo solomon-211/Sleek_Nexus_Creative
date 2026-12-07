@@ -3,7 +3,7 @@
 // guests waiting for an answer, the manager and the services. Running the
 // hotel is the manager's portal; plans and pricing are on the website.
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from '../../icons'
 import { useSession } from '../../lib/session'
 import { useQuery } from '../../lib/offline'
 import { read } from '../../lib/api'
@@ -77,23 +77,23 @@ export default function Overview() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-gray-500">Online bookings come from your page on the SNCInn website. <Link to="/sncinn/owner/listing" className="font-semibold text-[#B34D0B]">Edit your listing</Link></p>
+          <p className="mt-4 text-xs text-gray-500">Online bookings come from your page on the SNCInn website. <Link to="/sncinn/owner/listing" className="font-semibold text-[#A8420B]">Edit your listing</Link></p>
         </Card>
 
         <Card title="Guests waiting">
           <p className="font-heading text-3xl font-black">{open.length}</p>
           <p className="mt-1 text-sm text-gray-500">open requests and orders{unanswered.length ? `, ${unanswered.length} without a reply yet` : ', all answered'}.</p>
-          <Link to="/sncinn/owner/requests" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#B34D0B]">See and reply <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link to="/sncinn/owner/requests" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#A8420B]">See and reply <ArrowRight size={14} aria-hidden="true" /></Link>
         </Card>
 
-        <Card title="Your manager" actions={<Link to="/sncinn/owner/team" className="text-sm font-semibold text-[#B34D0B]">Manage</Link>}>
+        <Card title="Your manager" actions={<Link to="/sncinn/owner/team" className="text-sm font-semibold text-[#A8420B]">Manage</Link>}>
           <ul className="space-y-2 text-sm">
             {members.map((m) => <li key={m.user_id} className="flex justify-between gap-3"><span className="truncate">{m.full_name}</span><span className={`text-gray-500 ${m.active === false ? 'line-through' : ''}`}>{roleName(m.role)}</span></li>)}
           </ul>
-          {waiting > 0 && <p className="mt-3 rounded-xl bg-primary/10 px-3 py-2 text-sm font-semibold text-[#B34D0B]">{waiting} waiting for your approval</p>}
+          {waiting > 0 && <p className="mt-3 rounded-xl bg-primary/10 px-3 py-2 text-sm font-semibold text-[#A8420B]">{waiting} waiting for your approval</p>}
         </Card>
 
-        <Card title="Services you offer" actions={<Link to="/sncinn/owner/services" className="text-sm font-semibold text-[#B34D0B]">Prices</Link>}>
+        <Card title="Services you offer" actions={<Link to="/sncinn/owner/services" className="text-sm font-semibold text-[#A8420B]">Prices</Link>}>
           <p className="font-heading text-3xl font-black">{(services.data ?? []).filter((s) => s.available).length}</p>
           <p className="mt-1 text-sm text-gray-500">on your website and in every guest's account. Delivered orders go on the guest's bill.</p>
         </Card>
@@ -104,7 +104,7 @@ export default function Overview() {
             <div className="flex justify-between"><dt className="text-gray-500">Same days last month</dt><dd className="font-bold">{usd(lastMonth)}</dd></div>
             <div className="flex justify-between"><dt className="text-gray-500">All of last month</dt><dd className="font-bold">{usd(sum(payments.filter((p) => p.created_at.slice(0, 10) < monthStart)))}</dd></div>
           </dl>
-          <Link to="/sncinn/owner/reports" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#B34D0B]">Full reports <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link to="/sncinn/owner/reports" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#A8420B]">Full reports <ArrowRight size={14} aria-hidden="true" /></Link>
         </Card>
       </div>
     </>

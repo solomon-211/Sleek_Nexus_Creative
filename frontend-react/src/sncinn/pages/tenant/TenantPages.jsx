@@ -28,7 +28,7 @@ function NoStay() {
       <div className="grid gap-6 md:grid-cols-2">
         <Card title="Book a stay" icon="fa-calendar-plus">
           <p className="text-sm text-gray-600">Choose a hotel on SNCInn, a room and your dates. The booking goes straight into this account.</p>
-          <Link to="/sncinn/stay/book" className="mt-4 inline-block rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-dark hover:bg-[#ff8f45]">Book a stay</Link>
+          <Link to="/sncinn/stay/book" className="mt-4 inline-block rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-dark hover:bg-dark hover:text-white">Book a stay</Link>
         </Card>
         <Card title="Already booked?" icon="fa-link"><LinkForm /></Card>
       </div>
@@ -87,7 +87,7 @@ export function MyStay() {
               <div><dt className="text-gray-500">Booking</dt><dd className="font-mono font-bold">{stay.reference}</dd></div>
             </dl>
             <div className="flex flex-wrap gap-2 border-t border-gray-100 p-5">
-              <Link to="/sncinn/stay/services" className="rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-dark hover:bg-[#ff8f45]">Order or ask for something</Link>
+              <Link to="/sncinn/stay/services" className="rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-dark hover:bg-dark hover:text-white">Order or ask for something</Link>
               <Link to="/sncinn/stay/bill" className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-bold hover:bg-gray-50">See my bill</Link>
               {h.phone && <a href={`tel:${h.phone}`} className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-bold hover:bg-gray-50"><i className="fas fa-phone mr-2 text-xs" aria-hidden="true" />Call the hotel</a>}
             </div>
@@ -99,21 +99,21 @@ export function MyStay() {
                 <div className="text-sm">
                   <p className="font-bold">{next.hotel.name}</p>
                   <p className="text-gray-500">{day(next.check_in)} – {day(next.check_out)} · {next.nights} night{next.nights === 1 ? '' : 's'}</p>
-                  <Link to="/sncinn/stay/bookings" className="mt-2 inline-block font-semibold text-[#B34D0B]">Manage</Link>
+                  <Link to="/sncinn/stay/bookings" className="mt-2 inline-block font-semibold text-[#A8420B]">Manage</Link>
                 </div>
-              ) : <p className="text-sm text-gray-500">No other stays booked. <Link to="/sncinn/stay/book" className="font-semibold text-[#B34D0B]">Book one</Link></p>}
+              ) : <p className="text-sm text-gray-500">No other stays booked. <Link to="/sncinn/stay/book" className="font-semibold text-[#A8420B]">Book one</Link></p>}
             </Card>
             <Card title="The hotel">
               <ul className="space-y-2 text-sm">
-                {h.phone && <li><a className="font-semibold text-[#B34D0B]" href={`tel:${h.phone}`}><i className="fas fa-phone mr-2" aria-hidden="true" />{h.phone}</a></li>}
-                {h.email && <li><a className="font-semibold text-[#B34D0B]" href={`mailto:${h.email}`}><i className="fas fa-envelope mr-2" aria-hidden="true" />{h.email}</a></li>}
+                {h.phone && <li><a className="font-semibold text-[#A8420B]" href={`tel:${h.phone}`}><i className="fas fa-phone mr-2" aria-hidden="true" />{h.phone}</a></li>}
+                {h.email && <li><a className="font-semibold text-[#A8420B]" href={`mailto:${h.email}`}><i className="fas fa-envelope mr-2" aria-hidden="true" />{h.email}</a></li>}
                 <li className="text-gray-500"><i className="fas fa-clock mr-2" aria-hidden="true" />Check-out by {String(h.checkout_time).slice(0, 5)}</li>
                 <li className="text-gray-500"><i className="fas fa-coins mr-2" aria-hidden="true" />{Math.round(h.exchange_rate).toLocaleString('en-US')} SSP per US dollar</li>
               </ul>
             </Card>
           </div>
 
-          <Card className="lg:col-span-3" title="Latest requests and replies" actions={<Link to="/sncinn/stay/services" className="text-sm font-semibold text-[#B34D0B]">All</Link>}>
+          <Card className="lg:col-span-3" title="Latest requests and replies" actions={<Link to="/sncinn/stay/services" className="text-sm font-semibold text-[#A8420B]">All</Link>}>
             {latest.length === 0 ? <p className="text-sm text-gray-500">Nothing yet. Order a service or ask for anything, and the hotel's reply appears here.</p> : <RequestList list={latest} />}
           </Card>
         </div>
@@ -129,7 +129,7 @@ function RequestList({ list }) {
         const [label, tone] = REQ_STATUS[r.status]
         return (
           <li key={r.id} className="flex items-start gap-3 py-3">
-            <span className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary/15 text-[#B34D0B]"><i className={`fas ${REQUEST_KINDS[r.kind]?.icon} text-xs`} aria-hidden="true" /></span>
+            <span className="mt-0.5 icon-tile h-9 w-9"><i className={`fas ${REQUEST_KINDS[r.kind]?.icon} text-xs`} aria-hidden="true" /></span>
             <span className="min-w-0 flex-1 text-sm">
               <span className="font-semibold">{r.service ? `${r.service} × ${r.quantity}` : REQUEST_KINDS[r.kind]?.label}</span>
               <span className="block text-xs text-gray-500">{r.note ? `“${r.note}” · ` : ''}{ago(r.created_at)}{r.service && r.price_usd ? ` · ${usd(r.price_usd * r.quantity)}` : ''}</span>
@@ -187,15 +187,15 @@ export function ServicesAndRequests() {
         </Card>
       </div>
 
-      <h2 className="mb-4 mt-9 font-heading text-xl font-black">What the hotel offers</h2>
+      <h2 className="mb-4 mt-9 font-heading text-xl font-black uppercase">What the hotel offers</h2>
       {list.length === 0 ? <Card><Empty icon="fa-concierge-bell" title="No services listed">Ask the hotel what they can do for you.</Empty></Card> : (
         <div className="space-y-6">
           {Object.entries(SERVICE_CATEGORIES).filter(([k]) => list.some((x) => x.category === k)).map(([k, c]) => (
             <section key={k}>
-              <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-gray-500"><i className={`fas ${c.icon}`} aria-hidden="true" />{c.label}</p>
+              <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500"><i className={`fas ${c.icon}`} aria-hidden="true" />{c.label}</p>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {list.filter((x) => x.category === k).map((x) => (
-                  <div key={x.id} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_8px_24px_rgba(16,24,40,0.08)]">
+                  <div key={x.id} className="flex flex-col card-still p-5">
                     <div className="flex items-start justify-between gap-3">
                       <p className="font-bold">{x.name}</p>
                       <p className="text-right font-heading text-lg font-black">{x.price_usd == null ? <span className="text-sm text-gray-500">Ask</span> : usd(x.price_usd)}{x.unit && <span className="block text-xs font-medium text-gray-500">{x.unit}</span>}</p>
@@ -392,7 +392,7 @@ export function MyBookings() {
   return (
     <>
       <PageHead eyebrow="Bookings" title="My bookings" subtitle="Every stay on this account, at every SNCInn hotel."
-        actions={<Link to="/sncinn/stay/book" className="rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-dark hover:bg-[#ff8f45]">Book a stay</Link>} />
+        actions={<Link to="/sncinn/stay/book" className="rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-dark hover:bg-dark hover:text-white">Book a stay</Link>} />
       {cancel.error && <div className="mb-4"><Notice>{cancel.error}</Notice></div>}
       <Tabs className="mb-4" label="Bookings" value={view} onChange={setView} tabs={[
         { value: 'upcoming', label: 'Upcoming', count: groups.upcoming.length },
@@ -401,7 +401,7 @@ export function MyBookings() {
       ]} />
       <Card padded={false}>
         {shown.length === 0 ? <Empty title={view === 'upcoming' ? 'Nothing booked ahead' : view === 'now' ? 'Not staying anywhere right now' : 'No past stays yet'}>
-          {view === 'upcoming' && <Link to="/sncinn/stay/book" className="font-semibold text-[#B34D0B]">Book a stay</Link>}
+          {view === 'upcoming' && <Link to="/sncinn/stay/book" className="font-semibold text-[#A8420B]">Book a stay</Link>}
         </Empty> : (
           <ul className="divide-y divide-gray-100">
             {shown.map((s) => (
@@ -420,7 +420,7 @@ export function MyBookings() {
                   <Button size="sm" variant="ghost" className="text-red-600" disabled={cancel.busy}
                     onClick={() => window.confirm(`Cancel your stay at ${s.hotel.name}, ${day(s.check_in)} – ${day(s.check_out)}?`) && cancel.run(s.id)}>Cancel</Button>
                 )}
-                {s.status === 'checked_out' && s.hotel.slug && <Link to="/sncinn/stay/book" className="text-sm font-semibold text-[#B34D0B]">Book again</Link>}
+                {s.status === 'checked_out' && s.hotel.slug && <Link to="/sncinn/stay/book" className="text-sm font-semibold text-[#A8420B]">Book again</Link>}
               </li>
             ))}
           </ul>

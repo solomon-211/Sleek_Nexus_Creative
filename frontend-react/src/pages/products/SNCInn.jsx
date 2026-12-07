@@ -69,8 +69,8 @@ export default function SNCInn() {
         title="SNCInn"
         desc="A multi-tenant, offline-capable hotel management platform — rooms, bookings, billing, guest requests, and manager control in one place. Built for South Sudan's hotels."
         actions={<>
-          <Link to="/sncinn/demo" className="btn-primary inline-flex items-center gap-2">
-            <i className="fas fa-play text-xs" /> Explore the demo
+          <Link to="/sncinn/contact" className="btn-primary inline-flex items-center gap-2">
+            Request Access
           </Link>
           <Link to="/sncinn" className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-dark">
             Visit the SNCInn website <i className="fas fa-arrow-right text-xs" />
@@ -95,22 +95,22 @@ export default function SNCInn() {
         </div>
       </section>
 
-      {/* ── See it in action: the demo ── */}
+      {/* ── See it in action ── */}
       <section className="py-16 sm:py-24">
         <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div variants={fadeLeft} initial="hidden" whileInView="show" viewport={{ once: true }}>
               <img src="/images/sncinn-logo.png" alt="SNCInn — Hotel Management System" width="640" height="308" className="w-64 max-w-full mb-8" />
               <p className="eyebrow">See It in Action</p>
-              <h2 className="section-title">Explore the dashboard yourself</h2>
+              <h2 className="section-title">Your whole hotel, one dashboard</h2>
               <p className="text-muted leading-relaxed mb-6">
-                Open a sample hotel in Juba and use SNCInn the way a hotel team does: check a guest in,
+                Run your hotel the way your team already works: check a guest in,
                 add dinner to their bill, take payment in SSP, watch a guest request arrive from a room's
-                QR code, and see the cleaning list update when someone checks out. No sign-up needed.
+                QR code, and see the cleaning list update when someone checks out.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link to="/sncinn/demo" className="btn-primary inline-flex items-center gap-2">
-                  <i className="fas fa-play text-xs" /> Explore the demo
+                <Link to="/sncinn/contact" className="btn-primary inline-flex items-center gap-2">
+                  Request Access
                 </Link>
                 <Link to="/sncinn/login" className="inline-flex items-center gap-2 rounded-lg border border-gray-300 px-6 py-3 font-semibold text-dark transition-colors hover:border-dark">
                   <i className="fas fa-right-to-bracket text-xs" /> Staff log in
@@ -301,12 +301,6 @@ export default function SNCInn() {
                 >
                   {price === 'Custom' ? 'Contact Us' : 'Get Started'}
                 </Link>
-                <Link
-                  to={`/sncinn/demo?plan=${name.toLowerCase()}`}
-                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold text-dark transition-colors hover:bg-gray-50"
-                >
-                  <i className="fas fa-play text-[0.65rem] text-primary" /> Try the {name} demo
-                </Link>
               </motion.div>
             ))}
           </motion.div>
@@ -345,7 +339,7 @@ export default function SNCInn() {
         title="Ready to modernise your hotel?"
         desc="Join the pilot programme — one month free for our first pilot hotel. We visit, set up, and train your team."
         primary={{ to: '/contact', label: 'Apply for Pilot' }}
-        secondary={{ to: '/sncinn/demo', label: 'Explore the Demo' }}
+        secondary={{ to: '/sncinn', label: 'Visit SNCInn' }}
       />
     </>
   )

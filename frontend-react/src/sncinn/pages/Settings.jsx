@@ -64,7 +64,7 @@ export default function Settings() {
                 <Field label="Amenities" hint="Separate with commas"><Input name="amenities" defaultValue={(hotel.amenities ?? []).join(', ')} placeholder="Free Wi-Fi, 24-hour power, Restaurant" /></Field>
                 <Field label="About the hotel" className="sm:col-span-2"><Textarea name="description" defaultValue={hotel.description ?? ''} /></Field>
               </div>
-              {hotel.listed && hotel.slug && <a href={`/sncinn/hotels/${hotel.slug}`} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-semibold text-[#B34D0B]">View your public page →</a>}
+              {hotel.listed && hotel.slug && <a href={`/sncinn/hotels/${hotel.slug}`} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-semibold text-[#A8420B]">View your public page →</a>}
             </div>
             <Button type="submit" disabled={save.busy}>Save changes</Button>
           </Form>

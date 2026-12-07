@@ -1,7 +1,7 @@
 // Shared pieces of the SNCInn website: section headings and hotel cards.
 // (The feature catalogue and the hotels hook are in ./data.js.)
 import { Link } from 'react-router-dom'
-import { Building2, MapPin, ArrowRight } from 'lucide-react'
+import { Building2, MapPin, ArrowRight } from '../icons'
 import { coverFor } from './data'
 
 export function SectionHead({ eyebrow, title, children, center = true, dark = false }) {
@@ -48,7 +48,7 @@ export function YourHotelCard() {
       <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-primary shadow-sm"><Building2 size={26} aria-hidden="true" /></span>
       <p className="mt-5 font-heading text-xl font-black text-dark">Your hotel here</p>
       <p className="mt-2 max-w-xs text-sm text-gray-600">Request access and get your hotel listed, with online booking requests straight to your calendar.</p>
-      <span className="mt-5 text-sm font-bold text-[#B34D0B]">Request access →</span>
+      <span className="mt-5 text-sm font-bold text-[#A8420B]">Request access →</span>
     </Link>
   )
 }

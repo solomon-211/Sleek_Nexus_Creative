@@ -1,6 +1,6 @@
 /**
  * MarqueeGallery — a horizontal strip that scrolls on its own in an endless loop.
- * Wrap fixed-width items (e.g. `w-[320px] flex-shrink-0`) as children.
+ * Wrap fixed-width items (e.g. `w-[20rem] flex-shrink-0`) as children.
  *
  * The children are rendered twice, side by side, and the track slides left by
  * exactly one copy (-50%), so the loop has no visible jump. It pauses while

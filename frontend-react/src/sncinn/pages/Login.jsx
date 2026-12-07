@@ -20,9 +20,9 @@ import { SECURITY, DOORS, TEAM, safeReturn } from '../lib/access'
 import AuthFrame, { GlassField } from './AuthFrame'
 
 const SIGNIN = {
-  owner: { eyebrow: 'OWNER', title: 'Owner sign-in', intro: 'Your hotel as a business: revenue, rooms and rates, services, your team and your website.' },
-  manager: { eyebrow: 'MANAGER & STAFF', title: 'Manager sign-in', intro: 'Run the hotel today: front desk, guest requests and orders, housekeeping and maintenance.' },
-  tenant: { eyebrow: 'GUEST', title: 'Guest sign-in', intro: 'Your stay, your bill and the hotel\'s services, from your own account.' },
+  owner: { title: 'Welcome back', intro: 'Your hotel as a business: revenue, rooms and rates, services, your team and your website.' },
+  manager: { title: 'Welcome back', intro: 'Run the hotel today: front desk, guest requests and orders, housekeeping and maintenance.' },
+  tenant: { title: 'Welcome back', intro: 'Your stay, your bill and the hotel\'s services, from your own account.' },
 }
 const SIGNUP = {
   owner: { eyebrow: 'REGISTER YOUR HOTEL', title: 'Create an owner account', intro: 'Register your hotel next. You can then invite your manager.' },
@@ -190,10 +190,11 @@ export default function Login({ door = 'manager' }) {
   return (
     <AuthFrame
       {...copy}
+      door={mode === 'signin' || mode === 'signup' ? door : undefined}
       footer={twoStep
         ? <p>Not you? <button type="button" onClick={() => abandon('Signed out.')}>Start again</button></p>
         : mode === 'signin'
-          ? <p>New here? <button type="button" onClick={() => switchTo('signup')}>{door === 'tenant' ? 'Create a guest account' : door === 'owner' ? 'Register your hotel' : 'Create a staff account'}</button> · <Link to="/sncinn/login">Other sign-ins</Link></p>
+          ? <p>New here? <button type="button" onClick={() => switchTo('signup')}>{door === 'tenant' ? 'Create a guest account' : door === 'owner' ? 'Register your hotel' : 'Create a staff account'}</button></p>
           : <p>{mode === 'signup' ? 'Already have an account?' : 'Remembered it?'} <button type="button" onClick={() => switchTo('signin')}>Sign in</button></p>}
     >
       <form className="ap-form" key={mode} onSubmit={submit}>
@@ -236,7 +237,7 @@ export default function Login({ door = 'manager' }) {
           {busy ? <><span className="ap-spinner" aria-hidden="true" /> Please wait…</>
             : { signin: 'Sign in', code: 'Confirm', recovery: 'Use recovery code', signup: 'Create account', reset: 'Send reset link' }[mode]}
         </button>
-        {!twoStep && <Link to="/sncinn/demo" className="ap-secondary">▶ Just looking? Explore the demo</Link>}
+        {!twoStep && <Link to="/sncinn/demo" className="ap-secondary"><i className="fas fa-play text-primary" aria-hidden="true" /> Just looking? Explore the demo</Link>}
       </form>
     </AuthFrame>
   )

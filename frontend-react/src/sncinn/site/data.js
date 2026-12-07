@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import {
   CalendarRange, LogIn, Receipt, BellRing, Sparkles, Wrench, ClipboardList, BarChart3, ShieldCheck, WifiOff,
   QrCode, Building2, FileSpreadsheet, History, Users, Banknote, BedDouble,
-} from 'lucide-react'
+} from '../icons'
 import { publicClient } from '../lib/client'
 
 export const FEATURE_GROUPS = [

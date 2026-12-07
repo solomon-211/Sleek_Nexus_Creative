@@ -111,7 +111,7 @@ export default function NewBooking() {
           </Card>
 
           <Card title="2. Guest" actions={
-            <Tabs className="w-72" label="Guest" value={guestMode} onChange={setGuestMode} tabs={[
+            <Tabs className="w-72 max-w-full" label="Guest" value={guestMode} onChange={setGuestMode} tabs={[
               { value: 'new', label: 'New guest' },
               { value: 'existing', label: 'Returning' },
             ]} />

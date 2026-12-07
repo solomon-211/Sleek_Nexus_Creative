@@ -47,7 +47,7 @@ export default function Rooms() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {list.map((r) => (
             <button key={r.id} type="button" onClick={() => admin && setModal({ kind: 'status', room: r })} disabled={!admin}
-              className="rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              className="card-still p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md">
               <div className="flex items-start justify-between">
                 <span className="font-heading text-2xl font-black">{r.number}</span>
                 {r.floor && <span className="text-xs text-gray-500">Floor {r.floor}</span>}
