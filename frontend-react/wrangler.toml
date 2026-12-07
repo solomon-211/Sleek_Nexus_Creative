@@ -3,5 +3,8 @@ compatibility_date = "2024-01-01"
 
 [assets]
 directory = "./dist"
-html_handling = "none"
-not_found_handling = "single-page-application"
+# Serve /about from dist/about/index.html, so every page has its own title,
+# canonical link and preview card. (With "none", every address got the home page.)
+html_handling = "drop-trailing-slash"
+# Addresses with no file get dist/404.html and a real 404 status.
+not_found_handling = "404-page"

@@ -15,6 +15,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadEnv } from 'vite'
 import { pageSeo } from '../src/lib/seo-data.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -145,7 +146,9 @@ function run() {
   const before = template.slice(0, startIdx)
   const after = template.slice(endIdx + END_MARKER.length)
 
-  const routes = Object.keys(pageSeo)
+  // SNCInn's page is left out until it launches (see src/lib/sncinn-live.js).
+  const sncinnLive = loadEnv('production', join(__dirname, '..'), 'VITE_').VITE_SNCINN_LIVE === 'true'
+  const routes = Object.keys(pageSeo).filter((route) => sncinnLive || route !== '/products/sncinn')
   for (const route of routes) {
     const seo = pageSeo[route]
     const headBlock = buildHeadBlock(seo)
@@ -154,6 +157,17 @@ function run() {
     mkdirSync(dirname(outPath), { recursive: true })
     writeFileSync(outPath, html)
   }
+
+  // The app without any page's SEO tags, and kept out of search results:
+  //   404.html          sent (with a 404 status) for addresses that don't exist;
+  //                     the app still runs, so it shows the Not Found page or
+  //                     forwards an old address
+  //   admin/index.html  the team's dashboard
+  const shell = (title) => (before + `<title>${title}</title>` + after)
+    .replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex" />')
+  writeFileSync(join(DIST_DIR, '404.html'), shell(`Page Not Found | ${SITE_NAME}`))
+  mkdirSync(join(DIST_DIR, 'admin'), { recursive: true })
+  writeFileSync(join(DIST_DIR, 'admin', 'index.html'), shell(`Admin | ${SITE_NAME}`))
 
   // sitemap.xml comes from the same route list, so a page added to
   // seo-data.js is in the sitemap on the next build with no second file to
