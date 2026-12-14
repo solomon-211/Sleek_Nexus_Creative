@@ -132,7 +132,7 @@ function RequestList({ list }) {
             <span className="mt-0.5 icon-tile h-9 w-9"><i className={`fas ${REQUEST_KINDS[r.kind]?.icon} text-xs`} aria-hidden="true" /></span>
             <span className="min-w-0 flex-1 text-sm">
               <span className="font-semibold">{r.service ? `${r.service} × ${r.quantity}` : REQUEST_KINDS[r.kind]?.label}</span>
-              <span className="block text-xs text-gray-500">{r.note ? `“${r.note}” · ` : ''}{ago(r.created_at)}{r.service && r.price_usd ? ` · ${usd(r.price_usd * r.quantity)}` : ''}</span>
+              <span className="block text-xs text-gray-500">{r.note ? `“${r.note}” ·` : ''}{ago(r.created_at)}{r.service && r.price_usd ? ` · ${usd(r.price_usd * r.quantity)}` : ''}</span>
               {r.response && (
                 <span className="mt-1.5 block rounded-lg bg-emerald-50 px-3 py-1.5 text-sm text-emerald-900">
                   <strong>The hotel:</strong> {r.response} <span className="text-xs text-emerald-700">· {ago(r.responded_at)}</span>
@@ -192,7 +192,7 @@ export function ServicesAndRequests() {
         <div className="space-y-6">
           {Object.entries(SERVICE_CATEGORIES).filter(([k]) => list.some((x) => x.category === k)).map(([k, c]) => (
             <section key={k}>
-              <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500"><i className={`fas ${c.icon}`} aria-hidden="true" />{c.label}</p>
+              <p className="mb-2 flex items-center gap-2 text-xs font-bold text-gray-500"><i className={`fas ${c.icon}`} aria-hidden="true" />{c.label}</p>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {list.filter((x) => x.category === k).map((x) => (
                   <div key={x.id} className="flex flex-col card-still p-5">
@@ -269,7 +269,7 @@ export function MyBill() {
               {stay.charges.map((c, i) => <li key={i} className="flex justify-between px-5 py-3"><span>{c.description}{Number(c.quantity) !== 1 ? ` × ${Number(c.quantity)}` : ''} <span className="text-xs text-gray-400">· {day(c.created_at.slice(0, 10))}</span></span><span className="font-semibold">{usd(c.amount_usd)}</span></li>)}
               <li className="flex justify-between bg-gray-50 px-5 py-3 font-bold"><span>Total</span><span>{usd(stay.total_usd)}</span></li>
               {stay.payments.map((p, i) => <li key={`p${i}`} className="flex justify-between px-5 py-3 text-emerald-700"><span>Paid · {METHODS[p.method]} · {day(p.created_at.slice(0, 10))}</span><span className="font-semibold">−{p.currency === 'USD' ? usd(p.amount) : ssp(p.amount)}</span></li>)}
-              <li className="flex justify-between px-5 py-4 text-base font-black"><span>To pay</span><span>{usd(stay.balance_usd)} <span className="text-sm font-semibold text-gray-500">· {ssp(stay.balance_usd * rate)}</span></span></li>
+              <li className="flex justify-between px-5 py-4 text-base font-bold"><span>To pay</span><span>{usd(stay.balance_usd)} <span className="text-sm font-semibold text-gray-500">· {ssp(stay.balance_usd * rate)}</span></span></li>
             </ul>
           </Card>
           <p className="mt-3 text-xs text-gray-500">Pay at the front desk in cash, by mobile money or bank transfer. SSP at {Math.round(rate).toLocaleString('en-US')} per US dollar.</p>
@@ -340,7 +340,7 @@ export function BookStay() {
                       <input type="radio" name="type" checked={type?.id === t.id} onChange={() => setTypeId(t.id)} className="text-primary focus:ring-primary" />
                       <span className="min-w-0 flex-1">
                         <span className="block font-bold">{t.name}</span>
-                        <span className="block text-sm text-gray-500">{t.description ? `${t.description} · ` : ''}sleeps {t.capacity}</span>
+                        <span className="block text-sm text-gray-500">{t.description ? `${t.description} ·` : ''}sleeps {t.capacity}</span>
                       </span>
                       <span className="text-right font-heading font-black">{usd(t.rate_usd)}<span className="block text-xs font-medium text-gray-500">per night</span></span>
                     </label>
@@ -443,7 +443,7 @@ function LinkForm() {
     <Form onSubmit={(f) => act.run(f)} busy={act.busy} error={act.error}>
       {done && <Notice tone="green">Added. Your stay at {done} is now on this account. <Link to="/sncinn/stay" className="font-semibold underline">Open it</Link></Notice>}
       <p className="text-sm text-gray-600">Booked by phone or at the desk? Add it with the 8-character reference from your confirmation or receipt.</p>
-      <Field label="Booking reference"><Input name="reference" required maxLength={8} defaultValue={params.get('ref') ?? ''} placeholder="e.g. 3FA9C21B" className="font-mono uppercase" autoCapitalize="characters" /></Field>
+      <Field label="Booking reference"><Input name="reference" required maxLength={8} defaultValue={params.get('ref') ?? ''} placeholder="e.g. 3FA9C21B" className="font-mono" autoCapitalize="characters" /></Field>
       <Field label="Phone number on the booking"><Input name="phone" type="tel" required placeholder="+211 9…" /></Field>
       <Button type="submit" disabled={act.busy} icon="fa-link">Add this booking</Button>
     </Form>

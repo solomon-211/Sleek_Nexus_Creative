@@ -16,6 +16,7 @@ const PAGE_NAMES = {
   '/services/mobile-apps': 'Mobile Apps',
   '/services/ui-ux': 'UI/UX Design',
   '/services/branding': 'Branding & Design',
+  '/services/print': 'Print & Clothing',
   '/services/consulting': 'IT Consulting',
 }
 const DEVICE_NAMES = { mobile: 'Phone', desktop: 'Computer', tablet: 'Tablet' }
@@ -54,7 +55,7 @@ const scoreTone = (n) => (n == null ? 'text-muted' : n >= 90 ? 'text-green-700' 
 function Tile({ value, label, note }) {
   return (
     <div className="card px-5 py-4">
-      <span className="block font-heading font-black text-dark text-2xl">{value}</span>
+      <span className="block font-heading font-black text-2xl text-dark">{value}</span>
       <span className="block text-muted text-xs font-semibold uppercase tracking-widest mt-0.5">{label}</span>
       {note && <span className="block text-muted text-xs mt-1">{note}</span>}
     </div>
@@ -124,7 +125,7 @@ function DailyChart({ days }) {
           </button>
         ))}
       </div>
-      <div className="flex justify-between text-[0.7rem] text-muted mt-2">
+      <div className="flex justify-between text-xs text-muted mt-2">
         <span>{days[0]?.label}</span>
         <span>{days[days.length - 1]?.label}</span>
       </div>
@@ -232,7 +233,7 @@ export default function Insights() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="bg-gray-50 text-left text-muted text-xs uppercase tracking-wide">
+                  <thead className="bg-gray-50 text-left text-muted text-xs">
                     <tr>
                       <th className="px-5 py-2.5 font-semibold">Website</th>
                       <th className="px-3 py-2.5 font-semibold text-right">Speed</th>
@@ -247,7 +248,7 @@ export default function Insights() {
                       <tr key={`${c.created_at}-${i}`} className="hover:bg-gray-50">
                         <td className="px-5 py-2.5">
                           <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-medium text-dark hover:text-primary">{c.host}</a>
-                          {c.cached && <span className="ml-2 text-[0.65rem] text-muted uppercase tracking-wide">repeat</span>}
+                          {c.cached && <span className="ml-2 text-[0.65rem] uppercase tracking-wide text-muted">repeat</span>}
                         </td>
                         <td className={`px-3 py-2.5 text-right font-semibold tabular-nums ${scoreTone(c.score)}`}>{c.score ?? '–'}</td>
                         <td className="px-3 py-2.5 text-right tabular-nums text-dark">{c.weaknesses ?? '–'}</td>

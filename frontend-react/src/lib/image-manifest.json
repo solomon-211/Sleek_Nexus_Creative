@@ -27,8 +27,16 @@
     ]
   },
   "/images/building-the-future.png": {
-    "w": 800,
-    "h": 1067,
+    "w": 900,
+    "h": 1000,
+    "widths": [
+      128,
+      640
+    ]
+  },
+  "/images/chinkoh-hoodie.png": {
+    "w": 900,
+    "h": 1000,
     "widths": [
       128,
       640
@@ -55,8 +63,8 @@
     ]
   },
   "/images/fresh-identity.png": {
-    "w": 800,
-    "h": 1067,
+    "w": 900,
+    "h": 1000,
     "widths": [
       128,
       640
@@ -70,6 +78,16 @@
       640
     ]
   },
+  "/images/healthhub-screen.jpg": {
+    "w": 1440,
+    "h": 694,
+    "widths": [
+      128,
+      640,
+      960,
+      1280
+    ]
+  },
   "/images/hero-tech.jpg": {
     "w": 1600,
     "h": 1200,
@@ -81,8 +99,24 @@
     ]
   },
   "/images/honoring-excellence.png": {
-    "w": 800,
-    "h": 1067,
+    "w": 900,
+    "h": 1000,
+    "widths": [
+      128,
+      640
+    ]
+  },
+  "/images/independence-heart-hoodie.png": {
+    "w": 900,
+    "h": 1000,
+    "widths": [
+      128,
+      640
+    ]
+  },
+  "/images/independence-hoodie.png": {
+    "w": 900,
+    "h": 1000,
     "widths": [
       128,
       640
@@ -104,19 +138,18 @@
     ]
   },
   "/images/orange-t-shirt.png": {
-    "w": 800,
-    "h": 1067,
+    "w": 900,
+    "h": 1000,
     "widths": [
       128,
       640
     ]
   },
   "/images/rise-leadership-academy.png": {
-    "w": 800,
-    "h": 1067,
+    "w": 640,
+    "h": 640,
     "widths": [
-      128,
-      640
+      128
     ]
   },
   "/images/simon-ariik.jpg": {
@@ -128,6 +161,14 @@
       960
     ]
   },
+  "/images/snc-future-hoodie.png": {
+    "w": 763,
+    "h": 964,
+    "widths": [
+      128,
+      640
+    ]
+  },
   "/images/snc-logo.png": {
     "w": 1200,
     "h": 1200,
@@ -135,6 +176,31 @@
       128,
       640,
       960
+    ]
+  },
+  "/images/snc-mark.png": {
+    "w": 480,
+    "h": 168,
+    "widths": [
+      128
+    ]
+  },
+  "/images/snc-roll-up-banner.jpg": {
+    "w": 700,
+    "h": 1672,
+    "widths": [
+      128,
+      640
+    ]
+  },
+  "/images/snc-social-banner.jpg": {
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      128,
+      640,
+      960,
+      1280
     ]
   },
   "/images/sncinn-courtyard.jpg": {
@@ -211,8 +277,8 @@
     ]
   },
   "/images/white-hoodie-gold-print.png": {
-    "w": 800,
-    "h": 1067,
+    "w": 900,
+    "h": 1000,
     "widths": [
       128,
       640

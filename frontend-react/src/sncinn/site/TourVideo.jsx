@@ -54,7 +54,7 @@ export default function TourVideo({ name = 'sncinn-story', label = 'The SNCInn s
       </video>
       {muted && (
         <button type="button" onClick={unmute}
-          className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 rounded-full bg-primary px-6 py-3.5 text-sm font-black uppercase tracking-wider text-dark shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-transform hover:scale-105">
+          className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-dark shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-transform hover:scale-105">
           <Volume2 size={20} aria-hidden="true" /> Tap for sound
         </button>
       )}

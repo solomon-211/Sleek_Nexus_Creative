@@ -1,9 +1,13 @@
 import { defineConfig, loadEnv } from 'vite'
 import { readdirSync, rmSync, existsSync } from 'node:fs'
+import { createServer } from 'node:net'
 import { join } from 'node:path'
 import process from 'node:process'
+import autoprefixer from 'autoprefixer'
+import tailwindcss from 'tailwindcss'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import tailwindConfig from './tailwind.config.js'
 import { generateIcons } from './scripts/generate-icons.mjs'
 
 // Keeps src/icons.generated.css in step with the `fa-*` classes used in the
@@ -56,11 +60,34 @@ function leaveOutSncinnFiles() {
   }
 }
 
+// "localhost" means two addresses, ::1 and 127.0.0.1, and Vite answers on only
+// one of them. Browsers now and then try the other, are refused, and a page or
+// picture fails to load. This answers on both, still only on this computer.
+function answerOnBothLocalhosts() {
+  const listen = ({ httpServer }) => {
+    httpServer?.once('listening', () => {
+      const { address, port } = httpServer.address()
+      const other = { '::1': '127.0.0.1', '127.0.0.1': '::1' }[address]
+      if (!other) return
+      const second = createServer((socket) => httpServer.emit('connection', socket))
+      second.on('error', () => {}) // that address is taken or switched off
+      second.listen(port, other)
+      httpServer.once('close', () => second.close())
+    })
+  }
+  return { name: 'answer-on-both-localhosts', configureServer: listen, configurePreviewServer: listen }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
+  // Set up here, not in a postcss.config.js: as an import of this file, a change
+  // to tailwind.config.js (fonts, colours) reaches a running dev server. Loaded
+  // separately it stays as it was until the server is restarted by hand.
+  css: { postcss: { plugins: [tailwindcss(tailwindConfig), autoprefixer()] } },
   plugins: [
     iconSubset(),
     leaveOutSncinnFiles(),
+    answerOnBothLocalhosts(),
     react(),
     VitePWA({
       registerType: 'autoUpdate',
@@ -70,7 +97,7 @@ export default defineConfig({
       manifest: {
         name: 'Sleek Nexus Creative',
         short_name: 'SNC',
-        description: 'Technology, innovation, and leadership organisation in Juba, South Sudan.',
+        description: 'Technology, innovation, and leadership organization in Juba, South Sudan.',
         start_url: '/',
         display: 'standalone',
         background_color: '#233D4D',
@@ -83,6 +110,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // No offline copy of the HTML exists (see below), and naming one here
+        // stops the whole service worker from starting.
+        navigateFallback: null,
         // HTML is deliberately excluded: scripts/generate-seo-html.mjs rewrites
         // dist/index.html and creates 12 more per-route index.html files (in
         // subdirectories) *after* `vite build` finishes, so this plugin's

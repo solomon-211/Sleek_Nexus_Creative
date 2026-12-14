@@ -50,7 +50,7 @@ function NotConfigured() {
     <Shell>
       <div className="max-w-lg mx-auto px-6 py-24">
         <div className="card p-8">
-          <h1 className="font-heading font-black uppercase text-dark text-2xl mb-3">Admin not set up yet</h1>
+          <h1 className="font-heading font-black uppercase text-2xl text-dark mb-3">Admin not set up yet</h1>
           <p className="text-muted text-sm leading-relaxed mb-4">
             The dashboard needs two settings: <code className="text-dark">VITE_SUPABASE_URL</code> and{' '}
             <code className="text-dark">VITE_SUPABASE_ANON_KEY</code>. Add them to <code className="text-dark">frontend-react/.env</code> for local use
@@ -85,7 +85,7 @@ function Login() {
           </Link>
           <form onSubmit={submit} className="card p-7 space-y-5">
             <div>
-              <h1 className="font-heading font-black uppercase text-dark text-xl">Team sign in</h1>
+              <h1 className="font-heading font-black uppercase text-xl text-dark">Team sign in</h1>
               <p className="text-muted text-sm mt-1">Leads dashboard</p>
             </div>
             {error && <p role="alert" className="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm">{error}</p>}
@@ -114,7 +114,7 @@ function NotAllowed({ email }) {
     <Shell>
       <div className="max-w-lg mx-auto px-6 py-24">
         <div className="card p-8">
-          <h1 className="font-heading font-black uppercase text-dark text-2xl mb-3">No access</h1>
+          <h1 className="font-heading font-black uppercase text-2xl text-dark mb-3">No access</h1>
           <p className="text-muted text-sm leading-relaxed mb-6">
             <span className="text-dark font-semibold">{email}</span> is signed in but isn't on the admin list. Ask an existing admin to add your account.
           </p>
@@ -149,7 +149,7 @@ function LeadDetail({ lead, onSaved, onClose }) {
       <div className="flex items-start justify-between gap-4 mb-1">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-muted">{FORM_TYPES[lead.form_type] || lead.form_type}</p>
-          <h2 className="font-heading font-black text-dark text-2xl leading-tight mt-1">{lead.name}</h2>
+          <h2 className="font-heading font-black text-2xl leading-tight text-dark mt-1">{lead.name}</h2>
         </div>
         <button onClick={onClose} aria-label="Close" className="lg:hidden text-gray-400 hover:text-dark"><i className="fas fa-xmark text-lg" /></button>
       </div>
@@ -283,7 +283,7 @@ function Dashboard({ session }) {
           {[{ id: 'all', label: 'All leads' }, ...STATUSES].map((s) => (
             <button key={s.id} onClick={() => setStatusFilter(s.id)} aria-pressed={statusFilter === s.id}
               className={`card text-left px-5 py-4 ${statusFilter === s.id ? 'ring-2 ring-primary' : ''}`}>
-              <span className="block font-heading font-black text-dark text-2xl">{counts[s.id] ?? 0}</span>
+              <span className="block font-heading font-black text-2xl text-dark">{counts[s.id] ?? 0}</span>
               <span className="block text-muted text-xs font-semibold uppercase tracking-widest mt-0.5">{s.label}</span>
             </button>
           ))}

@@ -17,7 +17,7 @@ export default function MobileActionBar() {
   const { pathname } = useLocation()
   if (HIDDEN_ON.includes(pathname)) return null
 
-  const item = 'flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-[0.7rem] font-semibold uppercase tracking-wide transition-colors'
+  const item = 'flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-xs font-semibold transition-colors'
 
   return (
     <>
@@ -31,13 +31,13 @@ export default function MobileActionBar() {
             <i className="fas fa-phone text-accent text-base" />
             Call
           </a>
-          <a href={whatsappUrl("Hi Sleek Nexus Creative! I'd like to talk about a project.")} target="_blank" rel="noopener noreferrer" className={`${item} text-white/80 hover:text-white border-x border-white/10`}>
-            <i className="fab fa-whatsapp text-accent text-base" />
+          <a href={whatsappUrl("Hi Sleek Nexus Creative! I'd like to talk about a project.")} target="_blank" rel="noopener noreferrer" className={`${item} bg-[#15803D] text-white`}>
+            <i className="fab fa-whatsapp text-lg leading-none" />
             WhatsApp
           </a>
           <Link to="/get-started" className={`${item} bg-primary text-[#1B2F3B] hover:bg-white hover:text-dark`}>
             <i className="fas fa-paper-plane text-base" />
-            Start a Project
+            Start a project
           </Link>
         </div>
       </nav>

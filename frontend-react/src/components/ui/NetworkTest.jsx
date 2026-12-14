@@ -51,8 +51,8 @@ function ScoreRing({ score, color }) {
         />
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-heading font-black text-dark text-2xl leading-none">{score}</span>
-        <span className="text-muted text-[0.65rem] font-semibold">/ 100</span>
+        <span className="font-heading font-black text-2xl leading-none text-dark">{score}</span>
+        <span className="text-muted text-xs font-semibold">/ 100</span>
       </span>
     </div>
   )
@@ -140,12 +140,12 @@ export default function NetworkTest() {
 
   return (
     <div className="relative bg-white rounded-[1.375rem] p-6 sm:p-7 shadow-[0_20px_60px_rgba(15,23,32,0.35)]">
-      <p className="text-[#A8420B] text-xs font-bold uppercase tracking-widest mb-2">Free Network Test</p>
+      <p className="text-[#A8420B] text-xs font-bold uppercase tracking-widest mb-2">Free network test</p>
 
       <AnimatePresence mode="wait" initial={false}>
         {(state === 'idle' || state === 'error') && (
           <motion.div key="form" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
-            <h2 className="font-heading font-black text-dark text-xl sm:text-2xl leading-tight mb-2">
+            <h2 className="font-heading font-black text-xl sm:text-2xl leading-tight text-dark mb-2">
               How fast is your website on a mobile network?
             </h2>
             <p className="text-muted text-sm mb-5">
@@ -190,7 +190,7 @@ export default function NetworkTest() {
 
         {state === 'loading' && (
           <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-6" aria-live="polite">
-            <p className="font-heading font-bold text-dark text-lg mb-1 truncate">Testing {address.trim()}</p>
+            <p className="font-heading font-bold text-lg text-dark mb-1 truncate">Testing {address.trim()}</p>
             <AnimatePresence mode="wait">
               <motion.p key={step} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="text-muted text-sm mb-5">
                 {PROGRESS[step]}
@@ -230,8 +230,8 @@ export default function NetworkTest() {
                 ['Slow 3G', result.slow3gSeconds, 's'],
               ].map(([label, value, unit]) => (
                 <div key={label} className="rounded-xl bg-gray-50 px-1.5 py-2">
-                  <dt className="text-[0.6rem] text-muted font-semibold uppercase tracking-wide">{label}</dt>
-                  <dd className="font-heading font-black text-dark text-base sm:text-lg leading-tight">{value ?? '–'}{value != null && unit}</dd>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</dt>
+                  <dd className="font-heading font-black text-base sm:text-lg leading-tight text-dark">{value ?? '–'}{value != null && unit}</dd>
                 </div>
               ))}
             </dl>
@@ -253,7 +253,7 @@ export default function NetworkTest() {
                 {AREAS.map(([key, label]) => (
                   <div key={key} className="rounded-xl ring-1 ring-inset ring-gray-200 px-1.5 py-1.5">
                     <p className={`font-heading font-black text-base leading-tight ${areaTone(result.scores[key])}`}>{result.scores[key] ?? '–'}</p>
-                    <p className="text-[0.6rem] text-muted font-semibold uppercase tracking-wide">{label}</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
                   </div>
                 ))}
               </div>
@@ -261,7 +261,7 @@ export default function NetworkTest() {
 
             {result.strengths?.length > 0 && (
               <div className="mb-4">
-                <p className="text-xs font-bold text-dark uppercase tracking-wide mb-1.5">Strengths</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-dark mb-1.5">Strengths</p>
                 <ul className="space-y-1">
                   {result.strengths.slice(0, 4).map((s) => (
                     <li key={s} className="flex items-start gap-2 text-sm text-dark-soft">
@@ -274,7 +274,7 @@ export default function NetworkTest() {
 
             {result.weaknesses?.length > 0 && (
               <div className="mb-5">
-                <p className="text-xs font-bold text-dark uppercase tracking-wide mb-1.5">
+                <p className="text-xs font-bold uppercase tracking-wide text-dark mb-1.5">
                   Weaknesses found <span className="text-primary">({result.weaknesses.length})</span>
                 </p>
                 <ul className="space-y-1.5">

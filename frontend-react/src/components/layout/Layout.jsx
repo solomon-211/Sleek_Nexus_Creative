@@ -3,6 +3,8 @@ import Footer from './Footer'
 import ScrollToTop from '../ui/ScrollToTop'
 import CookieBanner from '../ui/CookieBanner'
 import MobileActionBar from './MobileActionBar'
+import WhatsAppButton from './WhatsAppButton'
+import WelcomeDialog from '../ui/WelcomeDialog'
 import PageViewTracker from './PageViewTracker'
 import { TransitionProvider } from '../ui/TransitionOverlay'
 import { motion } from 'framer-motion'
@@ -23,7 +25,7 @@ export default function Layout({ children }) {
         <Navbar />
         <motion.main
           id="main-content"
-          className="flex-1 pt-[4.5rem]"
+          className="flex-1 pt-[8.25rem] lg:pt-[calc(7.75rem-1px)]"
           variants={pageVariants}
           initial="initial"
           animate="animate"
@@ -33,6 +35,8 @@ export default function Layout({ children }) {
         </motion.main>
         <Footer />
         <MobileActionBar />
+        <WhatsAppButton />
+        <WelcomeDialog />
         <CookieBanner />
       </div>
     </TransitionProvider>

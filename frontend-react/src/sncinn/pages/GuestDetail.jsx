@@ -149,7 +149,7 @@ export default function GuestDetail() {
                     <span className="mt-0.5 icon-tile h-9 w-9"><i className={`fas ${REQUEST_KINDS[r.kind]?.icon} text-xs`} aria-hidden="true" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="font-semibold">Room {roomOf(r.booking_id)} · {s ? `${s.name} × ${r.quantity ?? 1}` : REQUEST_KINDS[r.kind]?.label}</span>
-                      <span className="block text-xs text-gray-500">{r.note ? `“${r.note}” · ` : ''}{ago(r.created_at)}{s?.price_usd ? ` · ${usd(s.price_usd * (r.quantity ?? 1))}` : ''}</span>
+                      <span className="block text-xs text-gray-500">{r.note ? `“${r.note}” ·` : ''}{ago(r.created_at)}{s?.price_usd ? ` · ${usd(s.price_usd * (r.quantity ?? 1))}` : ''}</span>
                       {r.response && <span className="mt-1 block text-xs text-emerald-800">Reply: {r.response}</span>}
                     </span>
                     <Badge tone={r.status === 'done' ? 'green' : r.status === 'open' ? 'orange' : 'blue'}>{r.status === 'done' ? 'Done' : r.status === 'open' ? 'New' : 'On it'}</Badge>

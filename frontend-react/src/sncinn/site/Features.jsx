@@ -29,7 +29,7 @@ export default function Features() {
       />
 
       {FEATURE_GROUPS.map((g, i) => (
-        <section key={g.id} id={g.id} className={`scroll-mt-24 py-16 sm:py-20 ${i % 2 ? 'bg-gray-100' : 'bg-white'}`}>
+        <section key={g.id} id={g.id} className={`scroll-mt-24 py-14 sm:py-20 ${i % 2 ? 'bg-gray-100' : 'bg-white'}`}>
           <div className="container-page grid gap-10 lg:grid-cols-[1fr_2fr] lg:items-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
               <p className="font-heading text-7xl font-black leading-none text-primary/15">0{i + 1}</p>

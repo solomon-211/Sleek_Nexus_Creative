@@ -38,11 +38,11 @@ export default function CookieBanner() {
             <i className="fas fa-shield-alt text-primary text-lg flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-white text-sm font-semibold mb-0.5">We value your privacy</p>
-              <p className="text-gray-400 text-xs leading-relaxed">
+              <p className="text-white/75 text-sm leading-relaxed">
                 With your permission, we use analytics cookies to see which pages are useful and improve the site. Nothing is collected unless you accept.{' '}
                 <Link to="/privacy" className="text-primary hover:underline">Privacy Policy</Link>
                 {' · '}
-                <button onClick={() => setExpanded(e => !e)} aria-expanded={expanded} className="text-primary hover:underline text-xs">
+                <button onClick={() => setExpanded(e => !e)} aria-expanded={expanded} className="text-primary hover:underline">
                   {expanded ? 'Hide details' : 'Cookie details'}
                 </button>
               </p>
@@ -50,11 +50,11 @@ export default function CookieBanner() {
           </div>
           <div className="flex gap-2.5 flex-shrink-0">
             <button onClick={() => choose('declined')}
-              className="text-xs font-semibold text-white/70 hover:text-white hover:border-white/30 px-4 py-2 rounded-lg transition-all">
+              className="text-sm font-semibold text-white/70 hover:text-white hover:border-white/30 px-5 py-2.5 rounded-full transition-all">
               Decline
             </button>
             <button onClick={() => choose('accepted')}
-              className="text-xs font-semibold bg-primary hover:bg-white hover:text-dark text-[#1B2F3B] px-5 py-2 rounded-lg transition-colors shadow-lg">
+              className="text-sm font-semibold bg-primary hover:bg-white hover:text-dark text-[#1B2F3B] px-5 py-2.5 rounded-full transition-colors shadow-lg">
               Accept
             </button>
           </div>
@@ -70,10 +70,10 @@ export default function CookieBanner() {
               <div key={title} className="flex items-start gap-3 bg-white/5 rounded-lg p-3">
                 <i className={`fas ${icon} text-primary text-sm mt-0.5 flex-shrink-0`} />
                 <div>
-                  <p className="text-white text-xs font-semibold mb-0.5">
-                    {title} {always && <span className="text-[0.6rem] bg-primary/20 text-primary px-1.5 py-0.5 rounded-full ml-1">Always on</span>}
+                  <p className="text-white text-sm font-semibold mb-0.5">
+                    {title} {always && <span className="text-xs bg-primary/20 text-primary px-1.5 py-0.5 rounded-full ml-1">Always on</span>}
                   </p>
-                  <p className="text-gray-400 text-xs leading-relaxed">{desc}</p>
+                  <p className="text-white/75 text-sm leading-relaxed">{desc}</p>
                 </div>
               </div>
             ))}

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -11,16 +11,14 @@ import FaqAccordion from '../components/ui/FaqAccordion'
 import AnimatedCheckmark from '../components/ui/AnimatedCheckmark'
 import { sendLead } from '../lib/api'
 import { loadDraft, saveDraft, clearDraft } from '../lib/form-draft'
-import { whatsappUrl, PHONE_DISPLAY, PHONE_E164, EMAIL } from '../lib/site'
+import { whatsappUrl, PHONE_DISPLAY, PHONE_E164, EMAIL, officeHours as hours, officeStatus } from '../lib/site'
+import { findOffer } from '../lib/catalog'
 import { packages } from '../lib/packages-data'
 import Img from '../components/ui/Img'
 import CtaBand from '../components/ui/CtaBand'
 
 const DRAFT_KEY = 'project_brief'
 
-// Hero background photo (a file in public/images). After adding a new one,
-// run `npm run images` so phones get a smaller WebP version.
-const GS_HERO_IMAGE = '/images/web-mobile-apps.jpg'
 const EMPTY_BRIEF = { name: '', email: '', phone: '', company: '', service: '', budget: '', timeline: '', description: '', website: '' }
 
 const schema = z.object({
@@ -35,33 +33,20 @@ const schema = z.object({
   website:     z.string().optional(), // honeypot — real visitors leave this blank
 })
 
-const services = ['Website', 'Web Application', 'Mobile App', 'E-Learning Platform', 'Business System', 'UI/UX Design', 'Branding', 'IT Consulting', 'Not Sure Yet']
+const services = ['Website', 'Web Application', 'Mobile App', 'E-Learning Platform', 'Business System', 'UI/UX Design', 'Branding & Design', 'Flyers & Print', 'Branded Clothing', 'IT Consulting', 'Not Sure Yet']
+
+// Photo behind the page title (a file in public/images).
+const GS_HERO_IMAGE = '/images/web-mobile-apps.jpg'
 
 const channels = [
-  { icon: 'fas fa-phone',        title: 'Call Us',  value: PHONE_DISPLAY,        note: 'Mon–Fri, 9AM–6PM (EAT)',             href: `tel:${PHONE_E164}` },
+  { icon: 'fas fa-phone',        title: 'Call us',  value: PHONE_DISPLAY,        note: 'Mon–Fri, 9AM–6PM (Juba)',             href: `tel:${PHONE_E164}` },
   { icon: 'fab fa-whatsapp',     title: 'WhatsApp', value: 'Chat with our team', note: 'Talk it through before you write',   href: whatsappUrl("Hi Sleek Nexus Creative! I'd like to talk about a project."), external: true },
   { icon: 'fas fa-envelope',     title: 'Email',    value: 'Write to us',        note: EMAIL,                                href: `mailto:${EMAIL}` },
-  { icon: 'fas fa-video',        title: 'Meet Online', value: 'Book a video call', note: 'Based in Juba, working with clients everywhere', href: whatsappUrl("Hi Sleek Nexus Creative! I'd like to book a video call about a project."), external: true },
+  { icon: 'fas fa-video',        title: 'Meet online', value: 'Book a video call', note: 'Based in Juba, working with clients everywhere', href: whatsappUrl("Hi Sleek Nexus Creative! I'd like to book a video call about a project."), external: true },
 ]
-
-const hours = [
-  ['Monday – Friday', '9:00 AM – 6:00 PM'],
-  ['Saturday', '10:00 AM – 4:00 PM'],
-  ['Sunday', 'Closed'],
-]
-
-// Returns { open, row } — row is the index into `hours` for today.
-function officeStatus(now = new Date()) {
-  const juba = new Date(now.getTime() + 3 * 60 * 60 * 1000)
-  const day = juba.getUTCDay() // 0 = Sunday
-  const hour = juba.getUTCHours() + juba.getUTCMinutes() / 60
-  if (day === 0) return { open: false, row: 2 }
-  if (day === 6) return { open: hour >= 10 && hour < 16, row: 1 }
-  return { open: hour >= 9 && hour < 18, row: 0 }
-}
 
 const inputClass = (hasError) =>
-  `w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors ${hasError ? 'border-red-400' : 'border-gray-200'}`
+  `w-full border rounded-xl px-4 py-2.5 text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors ${hasError ? 'border-red-400' : 'border-gray-200'}`
 const budgets   = ['Under $500', '$500 – $1,500', '$1,500 – $5,000', '$5,000 – $15,000', '$15,000+', 'Not sure yet']
 const timelines = ['As soon as possible', '1 month', '2–3 months', '3–6 months', 'Flexible']
 
@@ -69,12 +54,32 @@ export default function GetStarted() {
   const [status, setStatus] = useState(null)
   const [errorMessage, setErrorMessage] = useState('')
 
+  // /get-started?need=Flyers (from the menu, the search box and the print page)
+  // opens with that service chosen and named in the description.
+  const [params] = useSearchParams()
+  const offer = findOffer(params.get('need'))
+  const offerName = offer?.name
+  const fromOffer = (values) => ({
+    service: offer.service || offer.group.service,
+    description: values?.description && !/^Request: .*\n?$/.test(values.description) ? values.description : `Request: ${offer.name}\n`,
+  })
+
   // Picks up where the visitor left off, if they started this form before.
   const [restored, setRestored] = useState(() => Boolean(loadDraft(DRAFT_KEY)))
-  const { register, handleSubmit, reset, subscribe, formState: { errors, isSubmitting } } = useForm({
+  const { register, handleSubmit, reset, subscribe, getValues, setValue, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { ...EMPTY_BRIEF, ...loadDraft(DRAFT_KEY) },
+    defaultValues: { ...EMPTY_BRIEF, ...loadDraft(DRAFT_KEY), ...(offer ? fromOffer(loadDraft(DRAFT_KEY)) : {}) },
   })
+
+  // Choosing another service while already on this page.
+  useEffect(() => {
+    if (!offerName) return
+    const next = fromOffer(getValues())
+    setValue('service', next.service)
+    setValue('description', next.description)
+    document.getElementById('project-form')?.scrollIntoView({ block: 'start' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the chosen service changes
+  }, [offerName])
 
   // Save as they type, so a dropped connection doesn't lose the brief.
   useEffect(() => subscribe({
@@ -113,8 +118,8 @@ export default function GetStarted() {
     <>
       <SEO {...pageSeo['/get-started']} />
 
-      {/* Header — static photo under a navy wash, same construction as Home */}
-      <section className="relative pt-20 sm:pt-24 pb-44 sm:pb-52 flex items-center overflow-hidden text-white bg-dark">
+      {/* Header: static photo under a navy wash, same construction as Home */}
+      <section className="relative overflow-hidden bg-dark pb-40 pt-14 text-white sm:pb-48 sm:pt-20">
         <Img
           src={GS_HERO_IMAGE}
           alt=""
@@ -122,31 +127,24 @@ export default function GetStarted() {
           sizes="100vw"
           loading="eager"
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-top"
         />
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-dark via-dark/85 to-dark/40" />
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-dark/80 via-transparent to-dark/30" />
-        <div className="relative container-page w-full">
-          <motion.div variants={fadeUp} initial="hidden" animate="show" transition={{ duration: 0.6 }} className="max-w-2xl">
-            <p className="hero-eyebrow">Free Consultation · 24hr Response</p>
-            <h1 className="display-heading mb-6">
-              Let's Build<br />
-              <span className="text-primary">Something That Works</span>
-            </h1>
-            <p className="text-white/75 text-lg leading-relaxed max-w-xl">
-              Tell us about your project and we'll get back to you within 24 hours with a free discovery call and a custom proposal. No commitment required.
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-dark via-dark/80 to-dark/30" />
+        <div className="container-page relative">
+          <div className="max-w-2xl">
+            <p className="hero-eyebrow">Free consultation, reply within 24 hours</p>
+            <h1 className="display-heading mb-5">Let’s build <span className="text-accent">something that works</span></h1>
+            <p className="max-w-xl text-white/90 md:text-lg">
+              Tell us about your project and we’ll come back with a free discovery call and a proposal made for you. No commitment.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Brief — a guided form on the left, and on the right the brief itself,
-          filling in as the visitor answers. What they see is what we receive. */}
-      <section id="brief" className="relative z-10 -mt-32 sm:-mt-40 pb-16 sm:pb-24 scroll-mt-24">
+      {/* Ways to reach us, then the brief with office hours beside it. */}
+      <section id="brief" className="relative z-10 -mt-28 scroll-mt-20 pb-14 sm:-mt-32 sm:pb-20">
         <div className="container-page">
-          <h2 className="sr-only">Project brief</h2>
-
-          {/* Ways to reach us — the same four channels, for anyone who'd rather talk first */}
+                    {/* Ways to reach us — the same four channels, for anyone who'd rather talk first */}
           <motion.div
             className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-8 sm:mb-10"
             variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true }}
@@ -164,9 +162,9 @@ export default function GetStarted() {
                     <i className={`${icon} text-accent`} />
                   </span>
                 </div>
-                <p className="text-[0.65rem] sm:text-xs font-bold uppercase tracking-widest text-muted mb-1">{title}</p>
-                <p className="font-heading font-bold text-dark text-sm sm:text-base break-words">{value}</p>
-                <p className="text-muted text-xs mt-1 hidden sm:block">{note}</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-muted mb-1">{title}</p>
+                <p className="font-heading font-bold text-sm sm:text-base text-dark break-words">{value}</p>
+                <p className="text-muted text-sm mt-1 hidden sm:block">{note}</p>
               </motion.a>
             ))}
           </motion.div>
@@ -174,15 +172,21 @@ export default function GetStarted() {
           <div className="grid lg:grid-cols-5 gap-8 lg:gap-10 items-start">
 
             {/* The brief — a plain form, nothing clever */}
-            <motion.div className="lg:col-span-3 card p-6 sm:p-10" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5 }}>
-              <h3 className="text-2xl md:text-3xl font-heading font-black uppercase text-dark mb-2">Tell Us About Your Project</h3>
-              <p className="text-muted text-sm mb-8">A few honest sentences are enough. We'll reply within 24 hours.</p>
+            <motion.div id="project-form" className="lg:col-span-3 card p-6 sm:p-10 scroll-mt-24" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5 }}>
+              <h2 className="text-2xl md:text-3xl font-black uppercase font-heading text-dark mb-2">Tell us about your project</h2>
+              <p className="text-muted mb-8">A few honest sentences are enough. We'll reply within 24 hours.</p>
 
+              {offer && status !== 'success' && (
+                <p className="-mt-3 mb-6 flex items-center gap-3 rounded-2xl bg-gray-100 px-4 py-3 text-dark">
+                  <i className={`fas ${offer.group.icon} text-primary`} aria-hidden="true" />
+                  <span>You picked <strong>{offer.name}</strong>. Tell us a little more and send it.</span>
+                </p>
+              )}
               {status === 'success' && (
                 <motion.div
                   initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}
                   role="status"
-                  className="bg-green-50 border border-green-200 text-green-800 rounded-xl p-4 sm:p-5 mb-6 text-sm flex items-start gap-3"
+                  className="bg-green-50 border border-green-200 text-green-800 rounded-xl p-4 sm:p-5 mb-6 text-[0.95rem] flex items-start gap-3"
                 >
                   <AnimatedCheckmark className="w-8 h-8 text-green-600 flex-shrink-0" />
                   <div className="leading-relaxed">
@@ -195,7 +199,7 @@ export default function GetStarted() {
                 </motion.div>
               )}
               {status === 'error' && (
-                <div role="alert" className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-6 text-sm flex items-start gap-2">
+                <div role="alert" className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-6 text-[0.95rem] flex items-start gap-2">
                   <i className="fas fa-exclamation-circle mt-0.5" />
                   <span>
                     {errorMessage || 'Something went wrong. Please try again.'}{' '}
@@ -206,7 +210,7 @@ export default function GetStarted() {
               {restored && status !== 'success' && (
                 <p className="text-sm text-muted mb-6">
                   We kept what you started last time.{' '}
-                  <button type="button" onClick={() => { clearDraft(DRAFT_KEY); reset(EMPTY_BRIEF); setRestored(false) }} className="text-primary font-semibold hover:underline">Start over</button>
+                  <button type="button" onClick={() => { clearDraft(DRAFT_KEY); reset(EMPTY_BRIEF); setRestored(false) }} className="text-dark font-semibold underline underline-offset-4">Start over</button>
                 </p>
               )}
 
@@ -216,14 +220,14 @@ export default function GetStarted() {
 
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="gs-name" className="block text-sm font-medium text-dark mb-1.5">Full Name *</label>
+                    <label htmlFor="gs-name" className="block text-sm font-medium text-dark mb-1.5">Full name *</label>
                     <input id="gs-name" {...register('name')} aria-invalid={!!errors.name} placeholder="Your full name" className={inputClass(errors.name)} />
-                    {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
+                    {errors.name && <p className="text-red-600 text-sm mt-1">{errors.name.message}</p>}
                   </div>
                   <div>
-                    <label htmlFor="gs-email" className="block text-sm font-medium text-dark mb-1.5">Email Address *</label>
+                    <label htmlFor="gs-email" className="block text-sm font-medium text-dark mb-1.5">Email address *</label>
                     <input id="gs-email" {...register('email')} type="email" aria-invalid={!!errors.email} placeholder="your@email.com" className={inputClass(errors.email)} />
-                    {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
+                    {errors.email && <p className="text-red-600 text-sm mt-1">{errors.email.message}</p>}
                   </div>
                 </div>
 
@@ -244,7 +248,7 @@ export default function GetStarted() {
                     <option value="">Select a service</option>
                     {services.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
-                  {errors.service && <p className="text-red-500 text-xs mt-1">{errors.service.message}</p>}
+                  {errors.service && <p className="text-red-600 text-sm mt-1">{errors.service.message}</p>}
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-5">
@@ -267,44 +271,44 @@ export default function GetStarted() {
                 <div>
                   <label htmlFor="gs-description" className="block text-sm font-medium text-dark mb-1.5">About the project *</label>
                   <textarea id="gs-description" {...register('description')} rows={5} aria-invalid={!!errors.description} placeholder="What problem should it solve, and who will use it?" className={inputClass(errors.description) + ' resize-none'} />
-                  {errors.description && <p className="text-red-500 text-xs mt-1">{errors.description.message}</p>}
+                  {errors.description && <p className="text-red-600 text-sm mt-1">{errors.description.message}</p>}
                 </div>
 
                 <button type="submit" disabled={isSubmitting} className="btn-primary w-full justify-center py-3 disabled:opacity-60">
-                  {isSubmitting ? <><i className="fas fa-spinner fa-spin" /> Sending...</> : 'Send Project Brief'}
+                  {isSubmitting ? <><i className="fas fa-spinner fa-spin" /> Sending...</> : 'Send project brief'}
                 </button>
-                <p className="text-muted text-xs text-center">Your answers are saved on this device until you send them.</p>
+                <p className="text-muted text-sm text-center">Your answers are saved on this device until you send them.</p>
               </form>
             </motion.div>
 
             {/* Side panel */}
-            <motion.aside className="lg:col-span-2 space-y-5 lg:sticky lg:top-24" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }}>
+            <motion.aside className="lg:col-span-2 space-y-5 lg:sticky lg:top-36" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }}>
               {/* Live office status, worked out in Juba time */}
               <div className="card p-6">
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <h3 className="font-heading font-bold text-dark">Working Hours</h3>
-                  <span className={`inline-flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-widest rounded-full px-2.5 py-1 ${office.open ? 'bg-primary/10 text-primary' : 'bg-gray-100 text-muted'}`}>
+                  <h3 className="font-heading font-bold text-lg text-dark">Working hours</h3>
+                  <span className={`inline-flex items-center gap-1.5 text-sm font-bold rounded-full px-2.5 py-1 ${office.open ? 'bg-primary/10 text-[#A8420B]' : 'bg-gray-100 text-muted'}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${office.open ? 'bg-primary animate-pulse' : 'bg-gray-400'}`} />
                     {office.open ? 'Open now' : 'Closed now'}
                   </span>
                 </div>
                 <dl className="divide-y divide-gray-100">
                   {hours.map(([day, time], i) => (
-                    <div key={day} className={`flex items-center justify-between py-2.5 text-sm ${office.row === i ? 'font-semibold' : ''}`}>
-                      <dt className={office.row === i ? 'text-dark' : 'text-muted'}>{day}{office.row === i && <span className="text-primary"> · today</span>}</dt>
-                      <dd className={time === 'Closed' ? 'text-muted' : 'text-dark font-semibold'}>{time}</dd>
+                    <div key={day} className={`flex items-center justify-between gap-3 py-2.5 text-[0.95rem] ${office.row === i ? 'font-semibold' : ''}`}>
+                      <dt className={office.row === i ? 'text-dark' : 'text-muted'}>{day}{office.row === i && <span className="text-[#A8420B]"> · today</span>}</dt>
+                      <dd className={`whitespace-nowrap ${time === 'Closed' ? 'text-muted' : 'text-dark font-semibold'}`}>{time}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="text-muted text-xs mt-4 flex items-start gap-2">
+                <p className="text-muted text-sm mt-4 flex items-start gap-2">
                   <i className="fas fa-globe text-primary mt-0.5" />
-                  Times are Juba (EAT). Briefs sent outside these hours are read first thing next working day.
+                  Times are Juba time. Briefs sent outside these hours are read first thing next working day.
                 </p>
               </div>
 
               {/* Packages at a glance — a sense of scope before writing */}
               <div className="card p-6">
-                <h3 className="font-heading font-bold text-dark mb-1">Not sure of the scope?</h3>
+                <h3 className="font-heading font-bold text-lg text-dark mb-1">Not sure of the scope?</h3>
                 <p className="text-muted text-sm mb-4">Most projects fit one of three packages.</p>
                 <ul className="space-y-2">
                   {packages.map(({ label, icon, timeline: weeks, bestFor, popular }) => (
@@ -314,8 +318,8 @@ export default function GetStarted() {
                           <i className={`fas ${icon} text-sm ${popular ? 'text-white' : 'text-accent'}`} />
                         </span>
                         <span className="flex-1 min-w-0">
-                          <span className="flex items-center gap-2 text-sm font-semibold text-dark">{label} <span className="text-muted font-normal text-xs">· {weeks}</span></span>
-                          <span className="block text-xs text-muted truncate">{bestFor}</span>
+                          <span className="flex items-center gap-2 text-sm font-semibold text-dark">{label} <span className="text-muted font-normal">· {weeks}</span></span>
+                          <span className="block text-sm text-muted">{bestFor}</span>
                         </span>
                        
                       </Link>
@@ -325,8 +329,8 @@ export default function GetStarted() {
               </div>
 
               {/* Questions go to Contact, not here */}
-              <div className="relative overflow-hidden bg-noise bg-dark text-white rounded-2xl p-6">
-                <p className="text-accent text-xs font-bold uppercase tracking-widest mb-2">Just a Quick Question?</p>
+              <div className="relative overflow-hidden bg-noise bg-dark text-white rounded-3xl p-6">
+                <p className="text-accent text-xs font-bold uppercase tracking-widest mb-2">Just a quick question?</p>
                 <p className="text-white/70 text-sm leading-relaxed mb-5">Not ready for a brief yet? Ask us anything: pricing, timelines, or whether we're the right fit.</p>
                 <Link to="/contact" className="inline-flex items-center gap-2 text-white font-semibold text-sm hover:text-accent transition-colors">
                   Send us a message
@@ -337,20 +341,20 @@ export default function GetStarted() {
 
           {/* Other ways in: a navy panel so it stands apart from the form,
               with each kind of partner as its own clickable tile. */}
-          <div className="mt-12 sm:mt-16 rounded-[1.375rem] bg-dark px-6 py-7 sm:px-8 sm:py-8 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8 shadow-[0_24px_60px_rgba(35,61,77,0.30)]">
+          <div className="mt-12 sm:mt-16 rounded-3xl bg-dark px-6 py-7 sm:px-8 sm:py-8 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8">
             <div className="lg:w-60 flex-shrink-0">
-              <p className="font-heading text-xl font-black uppercase text-white leading-tight">Not here to hire us?</p>
+              <p className="font-heading text-xl font-black uppercase leading-tight text-white">Not here to hire us?</p>
               <p className="text-white/65 text-sm mt-1.5">There are other ways to work with SNC.</p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 flex-1">
               {[
                 { icon: 'fa-building',            label: 'Organizations & NGOs' },
-                { icon: 'fa-hand-holding-dollar', label: 'Investors & Funders' },
-                { icon: 'fa-rocket',              label: 'Startups & Innovators' },
-                { icon: 'fa-graduation-cap',      label: 'Students & Researchers' },
+                { icon: 'fa-hand-holding-dollar', label: 'Investors & funders' },
+                { icon: 'fa-rocket',              label: 'Startups & innovators' },
+                { icon: 'fa-graduation-cap',      label: 'Students & researchers' },
               ].map(({ icon, label }) => (
                 <Link key={label} to="/innovation-hub"
-                  className="group flex items-center gap-3 rounded-xl bg-white px-4 py-3.5 text-sm font-bold text-dark shadow-[0_8px_20px_rgba(0,0,0,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#A8420B]">
+                  className="group flex items-center gap-3 rounded-xl bg-white px-4 py-3.5 text-[0.95rem] font-bold text-dark transition-all duration-200 hover:-translate-y-0.5 hover:text-[#A8420B]">
                   <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primary text-white">
                     <i className={`fas ${icon} text-sm`} />
                   </span>
@@ -363,11 +367,11 @@ export default function GetStarted() {
         </div>
       </section>
       {/* FAQ */}
-      <section className="py-16 sm:py-20 bg-gray-50">
+      <section className="py-14 sm:py-20 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <p className="eyebrow">Before You Reach Out</p>
-            <h2 className="section-title">Common Questions</h2>
+          <div className="text-center mb-10 sm:mb-12">
+            <p className="eyebrow">Before you reach out</p>
+            <h2 className="section-title">Common questions</h2>
             <p className="section-subtitle">Answers to what people usually ask before starting a project with us.</p>
           </div>
           <FaqAccordion items={pageSeo['/get-started'].faq} />
@@ -375,10 +379,10 @@ export default function GetStarted() {
       </section>
 
       <CtaBand
-        title="Still Weighing It Up?"
+        title="Still weighing it up?"
         desc="Browse our services and packages, or ask us anything first. No commitment either way."
-        primary={{ to: '/services', label: "Explore Services" }}
-        secondary={{ to: '/contact', label: "Ask a Question" }}
+        primary={{ to: '/services', label: "Explore services" }}
+        secondary={{ to: '/contact', label: "Ask a question" }}
       />
     </>
   )

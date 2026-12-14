@@ -6,7 +6,7 @@ import { pageSeo } from '../lib/seo-data'
 import { fadeUp, fadeLeft, fadeRight, staggerContainer, staggerItem } from '../lib/animations'
 import PageHeader from '../components/ui/PageHeader'
 import MagneticButton from '../components/ui/MagneticButton'
-import Img from '../components/ui/Img'
+import WorkTile from '../components/ui/WorkTile'
 import { liveProducts, brandWork, brandCategories } from '../lib/work-data'
 import CtaBand from '../components/ui/CtaBand'
 
@@ -22,41 +22,41 @@ export default function Work() {
 
       <PageHeader
         tone="dark"
-        label="Our Work"
-        title="Built, Shipped, In Use"
-        desc="Two live platforms, one for learners and one for hospitals, plus the brand identities we've designed along the way."
+        label="Our work"
+        title="Built, shipped, in use"
+        desc="Platforms for hospitals and learners, and the logos, clothing and print we have designed along the way."
       />
 
       {/* Live products — one navy panel each, mirrored so the page alternates */}
-      <section className="pattern-soft py-16 sm:py-24 bg-gray-50">
+      <section className="pattern-soft py-14 sm:py-20 bg-gray-50">
         <div className="container-page space-y-8 sm:space-y-10">
           <div className="text-center mb-2 sm:mb-4">
-            <p className="eyebrow">Live Products</p>
-            <h2 className="section-title">Platforms in Production</h2>
-            <p className="section-subtitle">Not prototypes. Products people sign in to and use today.</p>
+            <p className="eyebrow">Our own products</p>
+            <h2 className="section-title">Platforms we built</h2>
+            <p className="section-subtitle">Designed, built and run by our team.</p>
           </div>
           {liveProducts.map((p, i) => (
-          <div key={p.id} id={p.id} className="scroll-mt-28 relative overflow-hidden bg-noise bg-dark text-white rounded-2xl p-6 sm:p-10 lg:p-14 shadow-[0_20px_60px_rgba(35,61,77,0.25)] grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div key={p.id} id={p.id} className="scroll-mt-28 relative overflow-hidden bg-noise bg-dark text-white rounded-3xl p-6 sm:p-10 lg:p-14 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <motion.div className={i % 2 ? 'lg:order-2' : ''} variants={i % 2 ? fadeRight : fadeLeft} initial="hidden" whileInView="show" viewport={{ once: true }}>
               <span className="inline-flex items-center gap-2 bg-white/10 rounded-full px-3.5 py-1.5 mb-5">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
                 </span>
-                <span className="text-white/80 text-xs font-bold uppercase tracking-widest">{p.sector} · Live Product</span>
+                <span className="text-white/80 text-sm font-bold">{p.sector} · {p.url ? 'Live product' : 'Our product'}</span>
               </span>
-              <h2 className="display-heading-sm mb-5">{p.title}</h2>
+              <h3 className="section-title text-white mb-5">{p.title}</h3>
               <p className="text-white/70 leading-relaxed mb-8">{p.summary}</p>
 
               <div className="flex flex-wrap gap-x-6 gap-y-3 mb-8">
                 {p.facts.map(({ icon, label }) => (
-                  <div key={label} className="flex items-center gap-2 text-sm text-white/70">
+                  <div key={label} className="flex items-center gap-2 text-[0.95rem] text-white/70">
                     <i className={`fas ${icon} text-accent`} /> {label}
                   </div>
                 ))}
               </div>
 
-              <p className="text-white/50 text-xs font-bold uppercase tracking-widest mb-3">What we delivered</p>
+              <p className="text-white/70 text-xs font-bold uppercase tracking-widest mb-3">What we delivered</p>
               <div className="flex flex-wrap gap-2 mb-8">
                 {p.services.map((s) => (
                   <span key={s} className="text-xs font-semibold text-white/80 bg-white/10 rounded-full px-3 py-1">{s}</span>
@@ -69,9 +69,7 @@ export default function Work() {
                     {p.cta}
                   </a>
                 ) : (
-                  <Link to={`/products/${p.id}`} className="btn-primary inline-flex items-center gap-2">
-                    {p.cta}
-                  </Link>
+                  <Link to="/get-started?need=School%20system" className="btn-primary">Ask for one like it</Link>
                 )}
               </MagneticButton>
             </motion.div>
@@ -86,7 +84,7 @@ export default function Work() {
                   <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
                   <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
                   <span className="w-2.5 h-2.5 rounded-full bg-primary" />
-                  <span className="ml-3 flex-1 bg-white/5 rounded-md px-3 py-1 text-white/50 text-xs flex items-center gap-1.5 truncate">
+                  <span className="ml-3 flex-1 bg-white/5 rounded-md px-3 py-1 text-white/50 text-sm flex items-center gap-1.5 truncate">
                     <i className="fas fa-lock text-[0.6rem]" /> {p.displayUrl}
                   </span>
                 </a>
@@ -95,7 +93,7 @@ export default function Work() {
                   <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
                   <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
                   <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                  <span className="ml-3 flex-1 bg-white/5 rounded-md px-3 py-1 text-white/50 text-xs flex items-center gap-1.5 truncate">
+                  <span className="ml-3 flex-1 bg-white/5 rounded-md px-3 py-1 text-white/50 text-sm flex items-center gap-1.5 truncate">
                     <i className="fas fa-clock text-[0.6rem]" /> {p.displayUrl}
                   </span>
                 </div>
@@ -106,8 +104,8 @@ export default function Work() {
                     <i className={`fas ${icon} text-accent`} />
                   </div>
                   <div>
-                    <h3 className="font-heading font-bold text-white mb-1">{title}</h3>
-                    <p className="text-white/60 text-sm leading-relaxed">{desc}</p>
+                    <h4 className="font-heading font-bold text-lg text-white mb-1">{title}</h4>
+                    <p className="text-white/75 text-sm leading-relaxed">{desc}</p>
                   </div>
                 </div>
               ))}
@@ -118,12 +116,12 @@ export default function Work() {
       </section>
 
       {/* Brand & identity work */}
-      <section className="py-16 sm:py-24">
+      <section id="design" className="scroll-mt-20 py-14 sm:py-20">
         <div className="container-page">
-          <motion.div className="text-center mb-8 sm:mb-10" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
-            <p className="eyebrow">Brand &amp; Identity</p>
-            <h2 className="section-title">Design Work</h2>
-            <p className="section-subtitle">Identities, campaigns, and merchandise from our design team.</p>
+          <motion.div className="text-center mb-10 sm:mb-12" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+            <p className="eyebrow">Brand &amp; identity</p>
+            <h2 className="section-title">Design work</h2>
+            <p className="section-subtitle">Logos, clothing and print from our design team. Pick any piece to see it full size.</p>
           </motion.div>
 
           {/* Category filter */}
@@ -133,10 +131,10 @@ export default function Work() {
                 key={c}
                 onClick={() => setFilter(c)}
                 aria-pressed={filter === c}
-                className={`text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border transition-all duration-200 ${
+                className={`text-sm font-semibold px-5 py-2.5 rounded-full border transition-all duration-200 ${
                   filter === c
-                    ? 'bg-primary border-primary text-[#1B2F3B] shadow-[0_4px_14px_rgba(254,127,45,0.28)]'
-                    : 'border-surface text-muted hover:border-primary/40 hover:text-primary'
+                    ? 'bg-primary border-primary text-[#1B2F3B]'
+                    : 'border-gray-300 text-dark hover:bg-gray-100'
                 }`}
               >
                 {c}
@@ -147,40 +145,23 @@ export default function Work() {
           {/* Keyed on the filter so a new selection replays the staggered reveal */}
           <motion.div
             key={filter}
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
             variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true }}
           >
-              {visible.map(({ src, title, category, desc }) => (
-                <motion.article key={title} variants={staggerItem} className="card group overflow-hidden">
-                  <div className="relative overflow-hidden aspect-[4/5] bg-surface">
-                    <Img
-                      src={src}
-                      alt={title}
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span className="absolute top-4 left-4 text-white text-[0.65rem] font-bold uppercase tracking-widest bg-dark/90 px-3 py-1 rounded-full">
-                      {category}
-                    </span>
-                  </div>
-                  <div className="p-5 sm:p-6">
-                    <h3 className="font-heading font-black text-dark text-lg mb-1.5">{title}</h3>
-                    <p className="text-muted text-sm leading-relaxed">{desc}</p>
-                  </div>
-                </motion.article>
-              ))}
+            {visible.map((item) => (
+              <motion.div key={item.title} variants={staggerItem}><WorkTile item={item} showText /></motion.div>
+            ))}
           </motion.div>
 
-          <p className="text-center text-sm text-muted mt-10">
+          <p className="text-base text-center text-muted mt-10">
             Want an identity like these?{' '}
-            <Link to="/services/branding" className="text-primary font-semibold hover:underline">See how our branding process works</Link>.
+            <Link to="/services/branding" className="font-semibold text-dark underline underline-offset-4 hover:text-[#A8420B]">See how our branding process works</Link>.
           </p>
         </div>
       </section>
 
       {/* Next steps — links onward rather than repeating other pages */}
-      <section className="py-16 sm:py-20 bg-gray-50">
+      <section className="py-14 sm:py-20 bg-gray-50">
         <div className="container-page">
           <motion.div
             className="grid sm:grid-cols-3 gap-6"
@@ -195,10 +176,10 @@ export default function Work() {
                 <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                   <i className={`fas ${icon} text-primary`} />
                 </div>
-                <h3 className="font-heading font-bold text-dark mb-2">{title}</h3>
+                <h3 className="font-heading font-bold text-lg text-dark mb-2">{title}</h3>
                 <p className="text-muted text-sm leading-relaxed mb-4">{desc}</p>
-                <Link to={to} className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-3 transition-all">
-                  {cta}
+                <Link to={to} className="text-link">
+                  {cta} <i className="fas fa-arrow-right" aria-hidden="true" />
                 </Link>
               </motion.div>
             ))}
@@ -207,10 +188,10 @@ export default function Work() {
       </section>
 
       <CtaBand
-        title="Have a Project Like These?"
+        title="Have a project like these?"
         desc="Tell us what you're building and we'll come back within 24 hours with honest next steps."
-        primary={{ to: '/get-started', label: "Start a Project" }}
-        secondary={{ to: '/contact', label: "Ask a Question" }}
+        primary={{ to: '/get-started', label: "Start a project" }}
+        secondary={{ to: '/contact', label: "Ask a question" }}
       />
     </>
   )

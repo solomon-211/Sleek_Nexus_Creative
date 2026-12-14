@@ -86,7 +86,7 @@ export default function Home() {
           <div className="grid w-full items-center gap-12 sm:gap-16 lg:grid-cols-2 lg:gap-12">
             <motion.div variants={fadeUp} initial="hidden" animate="show">
               {/* Live badge: tells the visitor at a glance this is real and local. */}
-              <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 py-1.5 pl-2 pr-4 text-xs font-bold uppercase tracking-widest text-white backdrop-blur">
+              <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 py-1.5 pl-2 pr-4 text-xs font-bold text-white backdrop-blur">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
@@ -135,7 +135,7 @@ export default function Home() {
         <motion.div className="container-page grid grid-cols-2 gap-6 lg:grid-cols-4" variants={staggerContainer} {...reveal}>
           {STATS.map(([value, label, sub]) => (
             <motion.div key={label} variants={staggerItem} className="card p-6 text-center">
-              <p className="font-heading text-3xl font-black text-dark sm:text-4xl">{value}</p>
+              <p className="font-heading text-3xl font-black sm:text-4xl text-dark">{value}</p>
               <p className="mt-2 text-xs font-bold uppercase tracking-widest text-[#A8420B]">{label}</p>
               <p className="mt-1.5 text-sm text-muted">{sub}</p>
             </motion.div>
@@ -144,7 +144,7 @@ export default function Home() {
       </section>
 
       {/* ── What it does ── */}
-      <section className="bg-gray-100 py-16 sm:py-24">
+      <section className="bg-gray-100 py-14 sm:py-20">
         <div className="container-page">
           <motion.div className="mb-12 text-center" variants={fadeUp} {...reveal}>
             <p className="eyebrow">What SNCInn Does</p>
@@ -173,7 +173,7 @@ export default function Home() {
       </section>
 
       {/* ── Who it's for ── */}
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-20">
         <div className="container-page grid items-center gap-12 lg:grid-cols-2">
           <motion.div variants={fadeUp} {...reveal}>
             <p className="eyebrow">Who It's For</p>
@@ -228,7 +228,7 @@ export default function Home() {
       </section>
 
       {/* ── Why SNCInn ── */}
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-20">
         <div className="container-page">
           <motion.div className="mb-12 text-center" variants={fadeUp} {...reveal}>
             <p className="eyebrow">Why SNCInn</p>
@@ -249,7 +249,7 @@ export default function Home() {
       </section>
 
       {/* ── Hotels ── */}
-      <section className="pattern  py-16 sm:py-24">
+      <section className="pattern  py-14 sm:py-20">
         <div className="container-page">
           <motion.div className="mb-12 flex flex-wrap items-end justify-between gap-6" variants={fadeUp} {...reveal}>
             <div className="max-w-2xl">
@@ -268,7 +268,7 @@ export default function Home() {
       </section>
 
       {/* ── How it works ── */}
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-20">
         <div className="container-page">
           <motion.div className="mb-12 text-center" variants={fadeUp} {...reveal}>
             <p className="eyebrow">How It Works</p>
@@ -289,7 +289,7 @@ export default function Home() {
       </section>
 
       {/* ── A day at your hotel ── */}
-      <section className="relative overflow-hidden bg-gray-100 py-16 sm:py-24">
+      <section className="relative overflow-hidden bg-gray-100 py-14 sm:py-20">
         <div className="container-page">
           <motion.div className="mb-14 text-center" variants={fadeUp} {...reveal}>
             <p className="eyebrow">A Day With SNCInn</p>
@@ -307,7 +307,7 @@ export default function Home() {
                   <Icon size={19} aria-hidden="true" />
                 </span>
                 <div className="card p-6">
-                  <p className={`flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#A8420B] ${i % 2 ? '' : 'md:justify-end'}`}>
+                  <p className={`flex items-center gap-2 text-xs font-bold text-[#A8420B] ${i % 2 ? '' : 'md:justify-end'}`}>
                     <span className="font-heading text-lg font-black tracking-normal text-dark">{time}</span> · {who}
                   </p>
                   <h3 className="mt-2 font-heading text-lg font-black uppercase text-dark">{title}</h3>
@@ -321,7 +321,7 @@ export default function Home() {
           <motion.div className="mx-auto mt-16 max-w-4xl" variants={fadeUp} {...reveal}>
             <div className="mb-5 text-center">
               <p className="eyebrow">Watch the Story</p>
-              <h3 className="font-heading text-2xl font-black uppercase text-dark sm:text-3xl">Your Hotel Was Built on a Dream</h3>
+              <h3 className="font-heading text-2xl font-black uppercase sm:text-3xl text-dark">Your Hotel Was Built on a Dream</h3>
             </div>
             <div className="overflow-hidden rounded-[1.375rem] bg-dark shadow-[0_30px_70px_rgba(35,61,77,0.3)] ring-1 ring-black/5">
               <TourVideo />

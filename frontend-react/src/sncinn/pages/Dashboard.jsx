@@ -135,7 +135,7 @@ export default function Dashboard() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm"><span className="font-semibold text-dark">Room {room?.number}</span> · {REQUEST_KINDS[r.kind]?.label}</p>
-                      <p className="truncate text-xs text-gray-500">{r.note ? `“${r.note}” · ` : ''}{ago(r.created_at)}</p>
+                      <p className="truncate text-xs text-gray-500">{r.note ? `“${r.note}” ·` : ''}{ago(r.created_at)}</p>
                     </div>
                     {r.escalated ? <Badge tone="red">Overdue</Badge> : <Badge tone={r.status === 'open' ? 'orange' : 'blue'}>{r.status === 'open' ? 'New' : 'On it'}</Badge>}
                   </li>

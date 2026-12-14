@@ -1,6 +1,8 @@
-import { lazy, Suspense, useState } from 'react'
+import { Suspense, useState } from 'react'
+import ErrorBoundary from './ErrorBoundary'
+import { lazyPage } from '../../lib/lazy-page'
 
-const GlobeScene = lazy(() => import('../three/GlobeScene'))
+const GlobeScene = lazyPage(() => import('../three/GlobeScene'), { reload: false })
 
 function shouldRender() {
   if (typeof window === 'undefined') return false
@@ -22,9 +24,12 @@ export default function GlobeAccent({ className = '' }) {
   return (
     <div className={`hidden lg:flex pointer-events-none ${className}`} aria-hidden="true">
       <div className="w-full h-full">
-        <Suspense fallback={null}>
-          <GlobeScene />
-        </Suspense>
+        {/* Only decoration: where 3D isn't available, show nothing. */}
+        <ErrorBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <GlobeScene />
+          </Suspense>
+        </ErrorBoundary>
       </div>
     </div>
   )

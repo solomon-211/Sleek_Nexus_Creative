@@ -1,314 +1,320 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import Img from '../ui/Img'
-import SearchDialog from './SearchDialog'
+import TilePicture from '../ui/TilePicture'
+import SearchBox from './SearchBox'
+import { catalog, briefLink, TONES } from '../../lib/catalog'
 import { SNCINN_LIVE } from '../../lib/sncinn-live'
+import { PHONE_DISPLAY, PHONE_E164, officeStatus } from '../../lib/site'
 
-// ── Nav data ──────────────────────────────────────────────────────────────────
-const navLinks = [
-  { label: 'Home',    to: '/' },
-  { label: 'About',   to: '/about' },
-  {
-    label: 'Services', to: '/services',
-    dropdown: [
-      { icon: 'fa-code',         label: 'Web Development', to: '/services/web-dev' },
-      { icon: 'fa-mobile-alt',   label: 'Mobile Apps',     to: '/services/mobile-apps' },
-      { icon: 'fa-pencil-ruler', label: 'UI/UX Design',    to: '/services/ui-ux' },
-      { icon: 'fa-palette',      label: 'Branding',        to: '/services/branding' },
-      { icon: 'fa-laptop-code',  label: 'IT Consulting',   to: '/services/consulting' },
-    ],
-  },
-  { label: 'Work', to: '/work' },
-  // SNCInn, our hotel management product: a plain link to its own website.
-  // keepCase: shown as "SNCInn", not upper-cased like the other menu items.
+const pages = [
+  { label: 'Our work', to: '/work' },
+  { label: 'About',    to: '/about' },
+  { label: 'Hub',      to: '/innovation-hub' },
   // Shown only once SNCInn is launched (lib/sncinn-live.js).
-  ...(SNCINN_LIVE ? [{ label: 'SNCInn', to: '/sncinn', keepCase: true }] : []),
-  { label: 'Contact', to: '/contact' },
-  { label: 'Hub',     to: '/innovation-hub', highlight: true },
+  ...(SNCINN_LIVE ? [{ label: 'SNCInn', to: '/sncinn' }] : []),
+  { label: 'Contact',  to: '/contact' },
 ]
 
-// ── Services dropdown ─────────────────────────────────────────────────────────
-function DropdownMenu({ items }) {
+const ALL = 'all'
+
+// ── Desktop panels ────────────────────────────────────────────────────────────
+
+// One kind of work: everything in it, and a picture of it on its solid colour.
+function GroupPanel({ group }) {
   return (
-    <motion.ul
-      initial={{ opacity: 0, y: -6 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -6 }}
-      transition={{ duration: 0.16 }}
-      className="absolute top-[calc(100%+10px)] left-0 bg-white rounded-xl shadow-[0_12px_40px_rgba(0,0,0,0.25)] min-w-[13.75rem] py-2 z-50 list-none"
-    >
-      {items.map(({ icon, label, to }) => (
-        <li key={to}>
-          <Link
-            to={to}
-            className="flex items-center gap-2.5 px-4 py-2.5 text-sm uppercase text-dark-soft hover:text-primary hover:bg-primary/[0.06] transition-colors rounded-lg mx-1"
-          >
-            <i className={`fas ${icon} text-primary w-4 text-xs flex-shrink-0`} />
-            {label}
-          </Link>
-        </li>
-      ))}
-    </motion.ul>
+    <div className="grid grid-cols-[1fr_18rem] gap-10 xl:grid-cols-[1fr_24rem]">
+      <div>
+        <p className="text-xl font-black uppercase tracking-tight text-dark">{group.title}</p>
+        <p className="mt-1 text-muted">{group.line} Pick one to start a short brief.</p>
+        <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-1 xl:grid-cols-3">
+          {group.items.map((item) => (
+            <li key={item.name}>
+              <Link to={briefLink(item.name)} className="-mx-3 block rounded-2xl px-3 py-2.5 transition-colors hover:bg-gray-100">
+                <span className="block font-semibold text-dark">{item.name}</span>
+                <span className="block text-sm text-muted">{item.note}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Link to={group.to} className={`group relative flex min-h-[16rem] flex-col justify-end overflow-hidden rounded-3xl ${TONES[group.tile.tone].bg}`}>
+        <TilePicture {...group.tile} sizes="24rem" className={group.tile.kind === 'object' ? '!pb-20' : ''} />
+        <span className="relative m-3 flex items-center justify-between gap-3 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-dark">
+          See how we do it
+          <i className="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </span>
+      </Link>
+    </div>
   )
 }
 
-// ── Component ─────────────────────────────────────────────────────────────────
-export default function Navbar() {
-  const [menuOpen,     setMenuOpen]     = useState(false)
-  const [openDropdown, setOpenDropdown] = useState(null)
-  const [mobileOpen,   setMobileOpen]   = useState(null)
-  const [scrolled,     setScrolled]     = useState(false)
-  const [searchOpen,   setSearchOpen]   = useState(false)
-  const location = useLocation()
-  const navRef   = useRef(null)
+// Everything at once.
+function AllPanel() {
+  return (
+    <ul className="grid grid-cols-4 gap-x-8 gap-y-7">
+      {catalog.map((g) => (
+        <li key={g.id}>
+          <Link to={g.to} className="flex items-center gap-3 text-[0.9rem] font-bold uppercase tracking-wide text-dark hover:text-[#A8420B]">
+            <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-[28%] bg-primary text-white"><i className={`fas ${g.icon} text-sm`} aria-hidden="true" /></span>
+            {g.title}
+          </Link>
+          <ul className="mt-1.5 pl-12">
+            {g.items.slice(0, 5).map((item) => (
+              <li key={item.name}>
+                <Link to={briefLink(item.name)} className="block py-1 text-[0.95rem] text-muted hover:text-[#A8420B]">{item.name}</Link>
+              </li>
+            ))}
+            {g.items.length > 5 && <li><Link to={g.to} className="block py-1 text-[0.95rem] font-semibold text-[#A8420B] hover:underline">And {g.items.length - 5} more</Link></li>}
+          </ul>
+        </li>
+      ))}
+      <li className="self-start rounded-3xl bg-gray-100 p-5">
+        <p className="font-bold text-dark">Not on the list?</p>
+        <p className="mt-1 text-[0.95rem] text-muted">Tell us in your own words. We’ll say honestly if we can help.</p>
+        <Link to="/get-started" className="btn-primary mt-4 px-5 py-2.5 text-[0.95rem]">Describe it</Link>
+        <Link to="/services" className="text-link mt-4 block text-[0.95rem]">Open the services page</Link>
+      </li>
+    </ul>
+  )
+}
 
-  const [lastLocationKey, setLastLocationKey] = useState(location.key)
-  if (lastLocationKey !== location.key) {
-    setLastLocationKey(location.key)
-    setMenuOpen(false)
-    setOpenDropdown(null)
-    setMobileOpen(null)
-    setSearchOpen(false)
+// ── Navbar ────────────────────────────────────────────────────────────────────
+
+/**
+ * Two rows, both always on screen on computers: logo, search, services and pages,
+ * then the kinds of work. On phones the second row is the search box, which
+ * folds away once the visitor scrolls, so it never takes reading space.
+ */
+export default function Navbar() {
+  const location = useLocation()
+  const navRef = useRef(null)
+  const timer = useRef(null)
+  const lastPointer = useRef('mouse')
+  const [panel, setPanel] = useState(null)          // null, ALL, or a group id
+  const [menuOpen, setMenuOpen] = useState(false)   // phone menu
+  const [section, setSection] = useState(null)      // open section in the phone menu
+  const [scrolled, setScrolled] = useState(false)
+  const [searchRow, setSearchRow] = useState(false) // phone search, reopened after scrolling
+  const [office] = useState(() => officeStatus())
+
+  // Any navigation closes whatever is open.
+  const [lastKey, setLastKey] = useState(location.key)
+  if (lastKey !== location.key) {
+    setLastKey(location.key)
+    setPanel(null); setMenuOpen(false); setSection(null); setSearchRow(false)
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => {
+      setScrolled((was) => window.scrollY > (was ? 8 : 56))
+      if (window.scrollY <= 8) setSearchRow(false)
+    }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
-    const handler = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) setOpenDropdown(null)
+    const outside = (e) => { if (!navRef.current?.contains(e.target)) setPanel(null) }
+    const escape = (e) => { if (e.key === 'Escape') { setPanel(null); setMenuOpen(false) } }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+      clearTimeout(timer.current)
     }
-    document.addEventListener('mousedown', handler)
-    return () => document.removeEventListener('mousedown', handler)
   }, [])
 
-  const linkClass = ({ isActive }) =>
-    `text-sm font-medium uppercase px-2 xl:px-3 py-2 rounded-lg transition duration-200 whitespace-nowrap ${
-      isActive
-        ? 'text-primary font-semibold'
-        : 'text-white/80 hover:text-white hover:bg-white/[0.08]'
-    }`
+  // The page behind must not scroll under the phone menu.
+  useEffect(() => {
+    if (!menuOpen) return
+    const { overflow } = document.body.style
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = overflow }
+  }, [menuOpen])
+
+  // Hover opens a panel after a moment, so crossing the bar doesn't flash every
+  // menu, and leaving waits a little too. Tap and keyboard toggle it.
+  const hover = (e, next) => {
+    lastPointer.current = e.pointerType
+    if (e.pointerType !== 'mouse') return
+    clearTimeout(timer.current)
+    const delay = next === null ? 220 : panel ? 60 : 130
+    timer.current = setTimeout(() => setPanel(next), delay)
+  }
+  const press = (e, next) => {
+    clearTimeout(timer.current)
+    const byMouse = e.detail > 0 && lastPointer.current === 'mouse'
+    setPanel((now) => (now === next && !byMouse ? null : next))
+  }
+
+  const group = catalog.find((g) => g.id === panel)
+
+  // The kind of work this page is about, if any. Two groups can share a page
+  // (/services/print#print and #clothing); then the hash decides.
+  const here = catalog.filter((g) => g.to.split('#')[0] === location.pathname)
+  const current = here.find((g) => g.to === location.pathname + location.hash)
+    || (location.pathname === '/services' ? undefined : here[0])
+
+  const pageClass = ({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`
 
   return (
     <nav
       ref={navRef}
-      className={`site-nav fixed top-0 left-0 right-0 z-[9999] transition duration-300 bg-[#13232D] ${
-        scrolled ? 'shadow-[0_4px_24px_rgba(0,0,0,0.25)]' : ''
+      aria-label="Main"
+      onPointerLeave={(e) => hover(e, null)}
+      className={`site-nav site-nav-rows fixed inset-x-0 top-0 z-[9999] bg-white transition-shadow duration-200 ${
+        scrolled ? 'shadow-[0_1px_0_#DDE1E6,0_10px_24px_-18px_rgba(19,35,45,0.45)] lg:shadow-[0_10px_24px_-18px_rgba(19,35,45,0.45)]' : 'max-lg:shadow-[0_1px_0_#EAECF0]'
       }`}
     >
-      <div className="container-page lg:max-xl:px-6">
-        <div className="flex items-center justify-between h-[4.5rem] gap-2 min-[360px]:gap-4 lg:gap-3 xl:gap-6">
+      {/* ── Row 1 ── */}
+      <div className="container-page flex h-[4.5rem] items-center gap-2 lg:h-[4.75rem] lg:gap-4 lg:max-xl:gap-3 lg:max-xl:px-6">
+        <Link to="/" className="mr-auto flex min-w-0 flex-shrink-0 items-center gap-2 sm:gap-3" aria-label="Sleek Nexus Creative, home">
+          <Img src="/images/snc-mark.png" alt="" sizes="96px" loading="eager" className="h-[1.625rem] xl:h-[1.875rem] w-auto flex-shrink-0 object-contain" />
+          {/* The full name, always on one line; it only gets smaller on narrow phones. */}
+          <span className="whitespace-nowrap text-[clamp(0.7rem,3.7vw,1rem)] font-extrabold uppercase tracking-tight text-dark max-[280px]:hidden sm:border-l-2 sm:border-gray-200 sm:pl-3 xl:text-[1.125rem]">
+            Sleek Nexus Creative
+          </span>
+        </Link>
 
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 min-[360px]:gap-3 min-w-0 min-[360px]:flex-shrink-0 group" aria-label="Sleek Nexus Creative Home">
-            <Img
-              src="/images/snc-logo.png"
-              alt=""
-              sizes="46px"
-              className="h-[2.875rem] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-            <span className="flex flex-col leading-none">
-              <span className="text-[0.7rem] min-[360px]:text-[0.8rem] sm:text-[0.95rem] font-extrabold font-heading uppercase min-[360px]:whitespace-nowrap">
-                <span className="text-[#FF8A3D]">Sleek Nexus Creative</span>
-              </span>
-            </span>
+        <SearchBox className="hidden min-w-0 flex-1 lg:block" />
+
+        <ul className="hidden flex-shrink-0 items-center lg:flex">
+          <li>
+            <button
+              type="button"
+              onClick={(e) => press(e, ALL)} onPointerEnter={(e) => hover(e, ALL)}
+              aria-expanded={panel === ALL} aria-controls="services-panel"
+              className={`nav-line relative mr-1.5 flex items-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[0.8125rem] font-semibold uppercase transition-colors xl:mr-2 ${
+                panel === ALL ? 'bg-primary text-[#13232D]' : 'bg-dark text-white hover:bg-primary hover:text-[#13232D]'
+              } ${location.pathname.startsWith('/services') ? 'is-active' : ''}`}
+            >
+              <i className="fas fa-shapes" aria-hidden="true" />
+              Services
+              <i className={`fas fa-chevron-down text-[0.65rem] transition-transform ${panel === ALL ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </button>
+          </li>
+          {pages.map(({ label, to }) => (
+            <li key={to}><NavLink to={to} className={pageClass}>{label}</NavLink></li>
+          ))}
+        </ul>
+        {/* `hidden` sits on a wrapper: .btn-primary sets its own display. */}
+        <span className={`hidden flex-shrink-0 ${SNCINN_LIVE ? 'min-[1380px]:block' : 'xl:block'}`}>
+          <Link to="/get-started" className="btn-primary whitespace-nowrap group px-5 py-3 text-[0.8125rem] uppercase">
+            Start a project
+            <i className="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
+        </span>
 
-          {/* Desktop nav */}
-          <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-3 ml-auto">
-            {navLinks.map(({ label, to, dropdown, highlight, keepCase }) => (
-              <li
-                key={to}
-                className={`relative${highlight ? ' ml-2 xl:ml-3' : ''}`}
-                onMouseEnter={() => dropdown && setOpenDropdown(label)}
-                onMouseLeave={() => setOpenDropdown(null)}
-              >
-                {highlight ? (
-                  <NavLink
-                    to={to}
-                    className={({ isActive }) =>
-                      `flex items-center gap-1.5 text-sm font-bold uppercase px-3 py-1.5 rounded-lg transition duration-200 whitespace-nowrap border ${
-                        isActive
-                          ? 'bg-accent text-white border-accent'
-                          : 'text-accent border-accent/50 hover:bg-accent hover:text-white hover:border-accent'
-                      }`
-                    }
-                  >
-                    {label}
-                  </NavLink>
-                ) : dropdown ? (
-                  <button
-                    className={`flex items-center gap-1 text-sm font-medium ${keepCase ? 'normal-case' : 'uppercase'} px-2 xl:px-3 py-2 rounded-lg transition duration-200 whitespace-nowrap ${
-                      openDropdown === label
-                        ? 'text-white bg-white/[0.12] shadow-[inset_0_-2px_0_0_#FE7F2D]'
-                        : 'text-white/80 hover:text-white hover:bg-white/[0.08]'
-                    }`}
-                    onClick={() => setOpenDropdown(openDropdown === label ? null : label)}
-                  >
-                    {label}
-                    <i className={`fas fa-chevron-down text-[0.6rem] ml-0.5 transition-transform duration-200 ${openDropdown === label ? 'rotate-180' : ''}`} />
-                  </button>
-                ) : (
-                  <NavLink to={to} className={(st) => linkClass(st).replace('uppercase', keepCase ? 'normal-case' : 'uppercase')} end={to === '/'}>{label}</NavLink>
-                )}
+        {/* Phones */}
+        {scrolled && (
+          <button
+            type="button"
+            onClick={() => { setMenuOpen(false); setSearchRow((s) => !s) }}
+            aria-label="Search" aria-expanded={searchRow}
+            className={`flex h-11 w-11 flex-shrink-0 touch-manipulation items-center justify-center rounded-full lg:hidden ${searchRow ? 'bg-dark text-white' : 'bg-gray-100 text-dark'}`}
+          >
+            <i className="fas fa-magnifying-glass" aria-hidden="true" />
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          className={`flex h-11 flex-shrink-0 touch-manipulation items-center gap-2 justify-center rounded-full ${scrolled && !menuOpen ? 'w-11' : 'px-3.5 sm:px-4'} text-[0.95rem] font-semibold lg:hidden ${menuOpen ? 'bg-dark text-white' : 'bg-gray-100 text-dark'}`}
+        >
+          <i className={`fas ${menuOpen ? 'fa-xmark' : 'fa-bars-staggered'} text-sm`} aria-hidden="true" />
+          <span className={scrolled && !menuOpen ? 'sr-only' : 'max-[360px]:sr-only'}>{menuOpen ? 'Close' : 'Menu'}</span>
+        </button>
+      </div>
 
-                <AnimatePresence>
-                  {dropdown && openDropdown === label && <DropdownMenu items={dropdown} />}
-                </AnimatePresence>
+      {/* ── Row 2 ── */}
+      {(!scrolled || searchRow) && !menuOpen && (
+        <div className="container-page h-[3.75rem] lg:hidden"><SearchBox autoFocus={searchRow} /></div>
+      )}
+      <div className="hidden bg-[#13232D] lg:block">
+        <div className="container-page flex h-12 items-stretch justify-between gap-4 lg:max-xl:px-6">
+          <ul className="-ml-2.5 flex items-stretch xl:-ml-3">
+            {catalog.map((g) => (
+              <li key={g.id} className="flex">
+                <button
+                  type="button"
+                  onClick={(e) => press(e, g.id)} onPointerEnter={(e) => hover(e, g.id)}
+                  aria-expanded={panel === g.id} aria-controls="services-panel"
+                  className={`nav-link on-navy ${(panel ? panel === g.id : current === g) ? 'is-active' : ''}`}
+                >
+                  <i className={`fas ${g.icon} mr-2 text-xs text-primary max-xl:hidden`} aria-hidden="true" />
+                  {g.nav}
+                </button>
               </li>
             ))}
           </ul>
-
-          {/* Search + Get Started */}
-          <div className="hidden lg:flex items-center gap-2 xl:gap-4 flex-shrink-0">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-label="Search the site"
-              className="flex items-center gap-2 h-10 px-3 rounded-lg bg-white/[0.08] text-white/70 hover:text-white hover:bg-white/[0.14] transition"
-            >
-              <i className="fas fa-magnifying-glass text-sm" />
-              <span className="text-sm hidden xl:inline">Search</span>
-            </button>
-            <Link to="/get-started" className="btn-primary text-sm uppercase whitespace-nowrap px-4 xl:px-6">
-              Get Started
-            </Link>
-          </div>
-
-          {/* Mobile search */}
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            aria-label="Search the site"
-            className="lg:hidden ml-auto flex-shrink-0 w-11 h-11 rounded-[10px] border-[1.5px] bg-white/10 border-white/20 text-white flex items-center justify-center touch-manipulation"
-          >
-            <i className="fas fa-magnifying-glass" />
-          </button>
-
-          {/* Hamburger */}
-          <button
-            type="button"
-            className={`lg:hidden flex flex-col items-center justify-center gap-[0.3125rem] flex-shrink-0 w-11 h-11 rounded-[10px] border-[1.5px] transition duration-200 cursor-pointer touch-manipulation ${
-              menuOpen ? 'bg-primary border-primary' : 'bg-white/10 border-white/20'
-            }`}
-            onClick={() => setMenuOpen(o => !o)}
-            aria-label="Toggle navigation"
-            aria-expanded={menuOpen}
-          >
-            <span className={`w-[1.375rem] h-[2.5px] rounded-sm transition duration-300 ${menuOpen ? 'bg-white rotate-45 translate-y-[0.4375rem]' : 'bg-white'}`} />
-            <span className={`w-[1.375rem] h-[2.5px] rounded-sm transition duration-300 ${menuOpen ? 'bg-white opacity-0 scale-x-0' : 'bg-white'}`} />
-            <span className={`w-[1.375rem] h-[2.5px] rounded-sm transition duration-300 ${menuOpen ? 'bg-white -rotate-45 -translate-y-[0.4375rem]' : 'bg-white'}`} />
-          </button>
+          <a href={`tel:${PHONE_E164}`} className="hidden items-center gap-2 whitespace-nowrap text-[0.8125rem] uppercase tracking-wide text-white/75 transition-colors hover:text-white xl:flex">
+            <span className={`h-2 w-2 rounded-full ${office.open ? 'bg-green-400' : 'bg-white/40'}`} aria-hidden="true" />
+            <span className="max-[1400px]:hidden">{office.open ? 'Open now' : 'Closed now'}</span>
+            <span className="font-bold text-white">{PHONE_DISPLAY}</span>
+          </a>
         </div>
       </div>
 
-      {/* Mobile backdrop */}
+      {/* ── Desktop panel ── */}
       <AnimatePresence>
-        {menuOpen && (
+        {panel && (
           <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="lg:hidden fixed inset-0 bg-dark/60"
-            style={{ top: '4.5rem', zIndex: 9997 }}
-            onClick={() => setMenuOpen(false)}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            style={{ zIndex: 9998 }}
-            className="site-nav-menu lg:hidden relative border-t border-white/10 bg-[#13232D] shadow-[0_16px_40px_rgba(0,0,0,0.2)] max-h-[calc(100vh-4.5rem)] overflow-y-auto"
+            id="services-panel"
+            initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.15 }}
+            onPointerEnter={() => clearTimeout(timer.current)}
+            className="absolute inset-x-0 top-full hidden max-h-[calc(100vh-8rem)] overflow-y-auto rounded-b-3xl bg-white shadow-[0_24px_40px_-24px_rgba(19,35,45,0.4)] lg:block"
           >
-            <ul className="py-2">
-              {navLinks.map(({ label, to, dropdown, highlight, keepCase }) => (
-                <li key={to}>
-                  {dropdown ? (
-                    <>
-                      <button
-                        className={`w-full flex items-center justify-between px-6 py-3.5 text-base font-medium ${keepCase ? 'normal-case' : 'uppercase'} border-b border-white/[0.06] text-white/80 hover:text-white hover:bg-white/[0.05] transition-colors`}
-                        onClick={() => setMobileOpen(mobileOpen === label ? null : label)}
-                      >
-                        {label}
-                        <i className={`fas fa-chevron-down text-accent text-xs transition-transform duration-200 ${mobileOpen === label ? 'rotate-180' : ''}`} />
-                      </button>
-                      <AnimatePresence>
-                        {mobileOpen === label && (
-                          <motion.ul
-                            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                            transition={{ duration: 0.15 }}
-                            className="bg-white/10 list-none overflow-hidden"
-                          >
-                            {dropdown.map(({ icon, label: dl, to: dt }) => (
-                              <li key={dt}>
-                                <Link
-                                  to={dt}
-                                  onClick={() => setMenuOpen(false)}
-                                  className="flex items-center gap-2.5 px-10 py-3 text-sm uppercase text-white/65 hover:text-white hover:bg-white/[0.06] border-b border-white/[0.04] transition-colors"
-                                >
-                                  <i className={`fas ${icon} text-accent w-4 text-xs flex-shrink-0`} />
-                                  {dl}
-                                </Link>
-                              </li>
-                            ))}
-                          </motion.ul>
-                        )}
-                      </AnimatePresence>
-                    </>
-                  ) : highlight ? (
-                    <NavLink
-                      to={to}
-                      onClick={() => setMenuOpen(false)}
-                      className={({ isActive }) =>
-                        `flex items-center gap-2 w-full px-6 py-3.5 text-base font-bold uppercase border-b border-white/[0.06] transition-colors ${
-                          isActive ? 'text-accent bg-accent/10' : 'text-accent hover:bg-accent/10'
-                        }`
-                      }
-                    >
-                      <i className="fas fa-bolt text-xs" />
-                      {label}
-                      <span className="ml-auto text-[0.65rem] bg-accent/20 text-accent px-2 py-0.5 rounded-full font-semibold uppercase tracking-wide">
-                        Flagship
-                      </span>
-                    </NavLink>
-                  ) : (
-                    <NavLink
-                      to={to}
-                      end={to === '/'}
-                      onClick={() => setMenuOpen(false)}
-                      className={({ isActive }) =>
-                        `block w-full px-6 py-3.5 text-base font-medium ${keepCase ? 'normal-case' : 'uppercase'} border-b border-white/[0.06] transition-colors ${
-                          isActive
-                            ? 'text-white bg-white/[0.08] border-l-[3px] border-l-primary pl-[calc(1.5rem-3px)]'
-                            : 'text-white/75 hover:text-white hover:bg-white/[0.05]'
-                        }`
-                      }
-                    >
-                      {label}
-                    </NavLink>
-                  )}
-                </li>
-              ))}
-
-              <li className="px-6 py-4">
-                <Link to="/get-started" className="btn-primary text-sm uppercase w-full justify-center">
-                  Get Started
-                </Link>
-              </li>
-            </ul>
+            <div className="container-page py-8 lg:max-xl:px-6">
+              {panel === ALL ? <AllPanel /> : group && <GroupPanel key={group.id} group={group} />}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {/* ── Phone menu ── */}
+      {menuOpen && (
+        <div className="site-nav-menu h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-gray-200 bg-white pb-28 supports-[height:100dvh]:h-[calc(100dvh-4.5rem)] lg:hidden">
+          <div className="container-page py-3">
+            <ul>
+              {catalog.map((g) => (
+                <li key={g.id} className="border-b border-gray-200">
+                  <button
+                    type="button"
+                    onClick={() => setSection(section === g.id ? null : g.id)}
+                    aria-expanded={section === g.id}
+                    className="flex w-full items-center gap-3.5 py-4 text-left text-[0.95rem] font-semibold uppercase tracking-wide text-dark"
+                  >
+                    <i className={`fas ${g.icon} w-6 text-center text-primary`} aria-hidden="true" />
+                    <span className="flex-1">{g.title}</span>
+                    <i className={`fas fa-chevron-down text-xs text-muted transition-transform ${section === g.id ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  </button>
+                  {section === g.id && (
+                    <ul className="pb-3 pl-[2.375rem]">
+                      {g.items.map((item) => (
+                        <li key={item.name}><Link to={briefLink(item.name)} className="block py-2.5 text-muted">{item.name}</Link></li>
+                      ))}
+                      <li><Link to={g.to} className="block py-2.5 font-semibold text-[#A8420B]">See how we do it</Link></li>
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <ul className="grid grid-cols-2 gap-2 py-5">
+              {pages.map(({ label, to }) => (
+                <li key={to}>
+                  <NavLink to={to} className={({ isActive }) => `block border-b-[3px] bg-gray-100 px-4 py-3 text-[0.9rem] font-semibold uppercase tracking-wide text-dark ${isActive ? 'border-primary' : 'border-transparent'}`}>{label}</NavLink>
+                </li>
+              ))}
+            </ul>
+            <Link to="/get-started" className="btn-primary w-full uppercase tracking-wide">Start a project</Link>
+          </div>
+        </div>
+      )}
     </nav>
   )
 }

@@ -73,13 +73,13 @@ export default function Contact() {
         desc="Request access to SNCInn, ask for a guided demo for your team, or ask us anything. We visit your hotel, set everything up, and train your staff."
       />
 
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-20">
         <div className="container-page">
           <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
 
             {/* Form */}
             <motion.div className="card p-5 sm:p-8 lg:col-span-3" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5 }}>
-              <h2 className="mb-2 font-heading text-2xl font-black uppercase text-dark md:text-3xl">Request Access</h2>
+              <h2 className="mb-2 font-heading text-2xl font-black uppercase md:text-3xl text-dark">Request Access</h2>
               <p className="mb-6 text-sm text-muted">Tell us about your hotel and we will get back to you within 24 hours.</p>
 
               {sent && (
@@ -136,7 +136,7 @@ export default function Contact() {
             {/* Info */}
             <motion.div className="space-y-6 lg:col-span-2" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }}>
               <div>
-                <h2 className="mb-2 font-heading text-2xl font-black uppercase text-dark md:text-3xl">Contact Information</h2>
+                <h2 className="mb-2 font-heading text-2xl font-black uppercase md:text-3xl text-dark">Contact Information</h2>
                 <p className="mb-6 text-sm text-muted">Reach the SNCInn team through any of these channels.</p>
                 <div className="space-y-4">
                   {[

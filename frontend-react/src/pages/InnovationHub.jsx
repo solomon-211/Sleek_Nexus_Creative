@@ -35,7 +35,7 @@ const sdgs = [
     color: '#233D4D',
     icon: 'fa-industry',
     title: 'Industry, Innovation & Infrastructure',
-    desc: 'Delivering scalable software, cloud infrastructure, and digital transformation solutions that modernise industries and build resilient digital infrastructure.',
+    desc: 'Delivering scalable software, cloud infrastructure, and digital transformation solutions that modernize industries and build resilient digital infrastructure.',
   },
   {
     num: 10,
@@ -49,7 +49,7 @@ const sdgs = [
     color: '#233D4D',
     icon: 'fa-handshake',
     title: 'Partnerships for the Goals',
-    desc: 'Forging strategic alliances with governments, NGOs, tech companies, and international organisations to co-create digital solutions for sustainable development.',
+    desc: 'Forging strategic alliances with governments, NGOs, tech companies, and international organizations to co-create digital solutions for sustainable development.',
   },
   {
     num: 3,
@@ -64,43 +64,44 @@ const sdgs = [
 // Both live products come from src/lib/work-data.js, so the Hub, Home, and
 // /work always describe them the same way.
 const flagshipProjects = liveProducts.map((p) => ({
-  badge: 'Live Now',
+  badge: p.url ? 'Live now' : 'Our product',
   icon: p.icon,
   title: p.title,
   desc: p.short,
-  cta: p.cta,
+  // A product whose own site is offline links to its story instead.
+  cta: p.url ? p.cta : 'Read about it',
   href: p.url,
-  external: true,
+  to: `/work#${p.id}`,
 }))
 
 // ── Ways to get involved — the Hub serves more than just clients ──────────────
 const engagementPaths = [
   {
     icon: 'fa-building',
-    title: 'For Organizations',
+    title: 'For organizations',
     desc: 'Need custom software, a mobile app, or a digital transformation partner? Every SNC engagement starts here.',
-    cta: 'Start a Project',
+    cta: 'Start a project',
     to: '/get-started',
   },
   {
     icon: 'fa-rocket',
-    title: 'For Startups & Innovators',
+    title: 'For startups & innovators',
     desc: 'Looking for prototyping support or a place to build? Our Innovation Lab launches in Phase II. Reach out early to join the first cohort.',
-    cta: 'Get in Touch',
+    cta: 'Get in touch',
     to: '/contact',
   },
   {
     icon: 'fa-handshake',
-    title: 'For Partners & Investors',
+    title: 'For partners & investors',
     desc: 'Governments, NGOs, and organizations looking to co-create digital impact across South Sudan and Africa.',
-    cta: 'Explore Partnership',
+    cta: 'Explore partnership',
     to: '/contact',
   },
   {
     icon: 'fa-graduation-cap',
-    title: 'For High School Graduates',
+    title: 'For high school graduates',
     desc: 'Foundational digital skills training that prepares you for a smooth transition into college and higher education.',
-    cta: 'Ask About Training',
+    cta: 'Ask about training',
     to: '/contact',
   },
 ]
@@ -111,21 +112,21 @@ const visionPillars = [
     num: '01',
     icon: 'fa-map-marker-alt',
     color: '#FE7F2D',
-    title: 'Built Here, Built to Scale',
+    title: 'Built here, built to scale',
     desc: "Every product is engineered against South Sudan's real conditions: low bandwidth, limited devices, real infrastructure gaps. That discipline doesn't disappear once a client is based outside the country.",
   },
   {
     num: '02',
     icon: 'fa-check-double',
     color: '#233D4D',
-    title: 'Proof, Not Promises',
-    desc: "EduPortal and HealthHub Bridge aren't concepts on a roadmap slide. They're live, serving real people today. A vision only means something once it ships.",
+    title: 'Proof, not promises',
+    desc: "EduPortal and HealthHub Bridge aren't concepts on a roadmap slide. They're built, and they've been put to work with real people. A vision only means something once it ships.",
   },
   {
     num: '03',
     icon: 'fa-people-group',
     color: '#233D4D',
-    title: 'A Hub, Not Just a Company',
+    title: 'A Hub, not just a company',
     desc: "Organizations, startups, students, and partners all have a place here. A digital future this size can't be built by one team alone.",
   },
 ]
@@ -158,7 +159,7 @@ export default function InnovationHub() {
             <motion.div variants={fadeUp} initial="hidden" animate="show" transition={{ duration: 0.85 }}>
               <p className="hero-eyebrow">SNC Innovation Hub</p>
               <h1 className="display-heading text-white mb-6">
-                <span className="text-white">Technology &amp; Innovation</span><br />
+                <span className="text-white">Technology &amp; Innovation</span>{' '}
                 <span className="text-accent">Hub</span>
               </h1>
               <p className="text-white/75 text-lg leading-relaxed mb-8 max-w-2xl">
@@ -167,11 +168,11 @@ export default function InnovationHub() {
               <div className="flex flex-wrap gap-4">
                 <MagneticButton>
                   <Link to="/get-started" className="btn-primary text-base px-7 py-3.5">
-                    Start a Project
+                    Start a project
                   </Link>
                 </MagneticButton>
                 <MagneticButton>
-                  <a href="#vision" className="btn-secondary border-white text-white hover:bg-white hover:text-primary text-base px-7 py-3.5">
+                  <a href="#vision" className="btn-secondary border-white text-white hover:bg-white hover:text-dark text-base px-7 py-3.5">
                     Explore the Hub
                   </a>
                 </MagneticButton>
@@ -182,41 +183,38 @@ export default function InnovationHub() {
       </section>
 
       {/* ── VISION STATEMENT ─────────────────────────────────────────────── */}
-      <section id="vision" className="relative overflow-hidden bg-gray-50 py-16 sm:py-24 scroll-mt-20">
+      <section id="vision" className="relative overflow-hidden bg-gray-50 py-14 sm:py-20 scroll-mt-20">
         <div className="relative container-page text-center">
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.8 }}>
-            <p className="eyebrow">Our Vision</p>
-            <h2 className="display-heading-sm text-dark mb-6">
-              Built in Juba. Built for Anywhere.
+            <p className="eyebrow">Our vision</p>
+            <h2 className="section-title mb-6">
+              Built in Juba. Built for anywhere.
             </h2>
-            <p className="text-muted text-lg leading-relaxed">
+            <p className="rounded-3xl border border-gray-200 bg-white p-6 text-left text-dark-soft text-lg leading-relaxed sm:p-8">
               Sleek Nexus Creative is based in Juba, South Sudan, and that's where our engineering discipline comes from: building for real bandwidth constraints, real device limitations, and real infrastructure gaps. But our work isn't limited to South Sudan. We design and ship digital products for organizations across the region and internationally, bringing that same reliability-first standard to every client, wherever they're based.
             </p>
           </motion.div>
         </div>
 
-        {/* Cards get their own full-width container — matching the SDGs
-            section's max-w-[1400px] exactly, rather than inheriting the
-            narrower max-w-4xl sized for the paragraph above — otherwise
-            identical card markup still renders narrower columns here. */}
-        <div className="relative container-page mt-16">
+        {/* The statement above and these cards share one width and one card style. */}
+        <div className="relative container-page mt-6">
           <motion.div
             className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left"
             variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true }}
           >
             {visionPillars.map(({ num, icon, color, title, desc }) => (
-              <motion.div key={title} variants={fadeUp} className="rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col">
+              <motion.div key={title} variants={fadeUp} className="rounded-3xl overflow-hidden border border-gray-200 flex flex-col">
                 <div className="p-5 flex items-center gap-4" style={{ backgroundColor: color }}>
                   <div className="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
                     <i className={`fas ${icon} text-white text-2xl`} />
                   </div>
                   <div>
-                    <p className="text-white/70 text-xs font-bold uppercase tracking-widest">Pillar {num}</p>
-                    <h3 className="text-white font-heading font-bold text-base leading-tight">{title}</h3>
+                    <p className="text-white text-xs font-bold uppercase tracking-widest">Pillar {num}</p>
+                    <h3 className="text-white font-heading font-bold text-lg leading-tight">{title}</h3>
                   </div>
                 </div>
                 <div className="p-5 bg-white flex-1 min-h-[6.875rem]">
-                  <p className="text-dark-soft text-sm leading-relaxed">{desc}</p>
+                  <p className="text-muted text-sm leading-relaxed">{desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -225,11 +223,11 @@ export default function InnovationHub() {
       </section>
 
       {/* ── SDGs SECTION ──────────────────────────────────────────────── */}
-      <section className="py-16 sm:py-24 bg-white">
+      <section className="py-14 sm:py-20 bg-white">
         <div className="container-page">
-          <div className="text-center mb-14">
-            <p className="eyebrow">Global Alignment</p>
-            <h2 className="section-title">SDGs We Are Addressing</h2>
+          <div className="text-center mb-10 sm:mb-12">
+            <p className="eyebrow">Global alignment</p>
+            <h2 className="section-title">SDGs we are addressing</h2>
             <p className="section-subtitle">
               Every digital product and solution we build is intentionally aligned with the UN Sustainable Development Goals, creating technology that drives real, measurable impact.
             </p>
@@ -238,7 +236,7 @@ export default function InnovationHub() {
             {sdgs.map(({ num, color, icon, title, desc }, i) => (
               <motion.div
                 key={num}
-                className="rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col"
+                className="rounded-3xl overflow-hidden border border-gray-200 flex flex-col"
                 variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.12 }}
               >
                 <div className="p-5 flex items-center gap-4" style={{ backgroundColor: color }}>
@@ -246,8 +244,8 @@ export default function InnovationHub() {
                     <i className={`fas ${icon} text-white text-2xl`} />
                   </div>
                   <div>
-                    <p className="text-white/70 text-xs font-bold uppercase tracking-widest">SDG {num}</p>
-                    <h3 className="text-white font-heading font-bold text-base leading-tight">{title}</h3>
+                    <p className="text-white text-xs font-bold uppercase tracking-widest">SDG {num}</p>
+                    <h3 className="text-white font-heading font-bold text-lg leading-tight">{title}</h3>
                   </div>
                 </div>
                 <div className="p-5 bg-white flex-1 min-h-[6.875rem]">
@@ -260,32 +258,32 @@ export default function InnovationHub() {
       </section>
 
       {/* ── INNOVATION IN ACTION — real, live proof points ───────────────── */}
-      <section className="py-16 sm:py-24 bg-gray-50">
+      <section className="py-14 sm:py-20 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-14">
-            <p className="eyebrow">Not Just a Vision</p>
-            <h2 className="section-title">Innovation in Action</h2>
+          <div className="text-center mb-10 sm:mb-12">
+            <p className="eyebrow">Not just a vision</p>
+            <h2 className="section-title">Innovation in action</h2>
             <p className="section-subtitle">This isn't only a plan. It's already producing real, working platforms today.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-7">
-            {flagshipProjects.map(({ badge, icon, title, desc, cta, href, to, external }, i) => (
+            {flagshipProjects.map(({ badge, icon, title, desc, cta, href, to }, i) => (
               <motion.div key={title} className="card p-8" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.12 }}>
-                <span className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-5 ${badge === 'Live Now' ? 'bg-dark text-white' : 'bg-primary/10 text-primary'}`}>
-                  {badge === 'Live Now' && <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />}
+                <span className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-5 ${badge === 'Live now' ? 'bg-dark text-white' : 'bg-primary/10 text-[#A8420B]'}`}>
+                  {badge === 'Live now' && <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />}
                   {badge}
                 </span>
                 <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-5">
                   <i className={`fas ${icon} text-primary text-2xl`} />
                 </div>
-                <h3 className="text-2xl font-heading font-black text-dark mb-3">{title}</h3>
+                <h3 className="text-2xl font-black font-heading text-dark mb-3">{title}</h3>
                 <p className="text-muted leading-relaxed mb-6">{desc}</p>
-                {external ? (
-                  <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary text-sm font-semibold inline-flex items-center gap-2">
-                    {cta}
+                {href ? (
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="text-link">
+                    {cta} <i className="fas fa-arrow-right" aria-hidden="true" />
                   </a>
                 ) : (
-                  <Link to={to} className="text-primary text-sm font-semibold inline-flex items-center gap-2">
-                    {cta}
+                  <Link to={to} className="text-link">
+                    {cta} <i className="fas fa-arrow-right" aria-hidden="true" />
                   </Link>
                 )}
               </motion.div>
@@ -295,12 +293,12 @@ export default function InnovationHub() {
       </section>
 
       {/* ── WORK FROM ANYWHERE — remote collaboration, globe on desktop ──── */}
-      <section className="py-16 sm:py-24 bg-white overflow-hidden">
+      <section className="py-14 sm:py-20 bg-white overflow-hidden">
         <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
-              <p className="eyebrow">Work With Us From Anywhere</p>
-              <h2 className="section-title">Wherever You Are</h2>
+              <p className="eyebrow">Work with us from anywhere</p>
+              <h2 className="section-title">Wherever you are</h2>
               <p className="text-muted leading-relaxed mb-6 max-w-lg">
                 Any business with a problem worth solving, whatever its size, industry, or location. We are based in Juba and work online: we scope, design, build, and support projects over video calls, shared project boards, and messaging, so distance never slows a project down.
               </p>
@@ -311,13 +309,13 @@ export default function InnovationHub() {
                   { icon: 'fa-list-check',     label: 'Clear milestones you can follow from anywhere' },
                   { icon: 'fa-building',       label: 'Any industry, any size of organization' },
                 ].map(({ icon, label }) => (
-                  <li key={label} className="flex items-start gap-3 bg-gray-50 rounded-xl px-4 py-3 text-sm text-dark">
+                  <li key={label} className="flex items-start gap-3 bg-gray-50 rounded-xl px-4 py-3 text-[0.95rem] text-dark">
                     <i className={`fas ${icon} text-primary mt-0.5 flex-shrink-0`} />
                     {label}
                   </li>
                 ))}
               </ul>
-              <Link to="/get-started" className="btn-primary mt-8">Start a Project Remotely</Link>
+              <Link to="/get-started" className="btn-primary mt-8">Start a project remotely</Link>
             </motion.div>
             <motion.div
               variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ delay: 0.15 }}
@@ -330,11 +328,11 @@ export default function InnovationHub() {
       </section>
 
       {/* ── WAYS TO GET INVOLVED — the Hub serves more than just clients ── */}
-      <section className="py-16 sm:py-24 bg-gray-50">
+      <section className="py-14 sm:py-20 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-14">
-            <p className="eyebrow">Who the Hub Is For</p>
-            <h2 className="section-title">Ways to Get Involved</h2>
+          <div className="text-center mb-10 sm:mb-12">
+            <p className="eyebrow">Who the Hub is for</p>
+            <h2 className="section-title">Ways to get involved</h2>
             <p className="section-subtitle">The Hub is built for more than clients. Here's how different people engage with it.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -343,10 +341,10 @@ export default function InnovationHub() {
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                   <i className={`fas ${icon} text-primary text-lg`} />
                 </div>
-                <h3 className="font-heading font-bold text-dark mb-2">{title}</h3>
+                <h3 className="font-heading font-bold text-lg text-dark mb-2">{title}</h3>
                 <p className="text-muted text-sm leading-relaxed mb-5 flex-1">{desc}</p>
-                <Link to={to} className="text-primary text-sm font-semibold inline-flex items-center gap-2">
-                  {cta}
+                <Link to={to} className="text-link">
+                  {cta} <i className="fas fa-arrow-right" aria-hidden="true" />
                 </Link>
               </motion.div>
             ))}
@@ -358,9 +356,9 @@ export default function InnovationHub() {
            Matches the visible-content-must-back-structured-data rule noted in
            index.html: this page's FAQPage JSON-LD (see pageSeo['/innovation-hub'])
            needs real rendered FAQ content, not just schema. */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="py-14 sm:py-20 bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
+          <div className="text-center mb-10 sm:mb-12">
             <p className="eyebrow">Questions</p>
             <h2 className="section-title">About the Innovation Hub</h2>
           </div>
@@ -371,10 +369,10 @@ export default function InnovationHub() {
       {/* ── CTA ─────────────────────────────────────────────────────────── */}
       <CtaBand
         label="SNC Innovation Hub"
-        title="Building Digital Infrastructure From Juba, for Anywhere"
+        title="Building digital infrastructure from Juba, for anywhere"
         desc="Through the SNC Innovation Hub, we build technology that solves real problems, helps businesses grow, and benefits the communities around them, in line with the UN SDGs."
-        primary={{ to: '/get-started', label: "Start a Project" }}
-        secondary={{ to: '/contact', label: "Talk to Us" }}
+        primary={{ to: '/get-started', label: "Start a project" }}
+        secondary={{ to: '/contact', label: "Talk to us" }}
       />
     </>
   )

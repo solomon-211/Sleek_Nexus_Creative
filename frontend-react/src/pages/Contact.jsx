@@ -25,7 +25,7 @@ const schema = z.object({
 
 // Mirrors the service pages under /services, plus the two catch-alls. Values
 // are the readable labels so the notification email needs no lookup.
-const SERVICE_OPTIONS = ['Web Development', 'Mobile Apps', 'UI/UX Design', 'Branding', 'IT Consulting', 'Educational Technology', 'Other']
+const SERVICE_OPTIONS = ['Web Development', 'Mobile Apps', 'UI/UX Design', 'Branding & Design', 'Flyers & Print', 'Branded Clothing', 'IT Consulting', 'Educational Technology', 'Other']
 
 export default function Contact() {
   const [status, setStatus] = useState(null)
@@ -61,25 +61,25 @@ export default function Contact() {
       <PageHeader
         tone="dark"
         label="We'd love to hear from you"
-        title="Let's Talk."
+        title="Let's talk."
         desc="We're here to answer your questions, discuss your project requirements, and explore how our technology solutions can drive your business forward."
       />
 
       {/* Contact Form + Info */}
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-20">
         <div className="container-page">
           <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
 
             {/* Form */}
             <motion.div className="lg:col-span-3 card p-5 sm:p-8" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5 }}>
-              <h2 className="text-2xl md:text-3xl font-heading font-black uppercase text-dark mb-2">Send Us a Message</h2>
-              <p className="text-muted text-sm mb-6">Fill out the form below and we'll get back to you within 24 hours.</p>
+              <h2 className="text-2xl md:text-3xl font-black uppercase font-heading text-dark mb-2">Send us a message</h2>
+              <p className="text-muted mb-6">Fill out the form below and we'll get back to you within 24 hours.</p>
 
               {status === 'success' && (
                 <motion.div
                   initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}
                   role="status"
-                  className="bg-green-50 border border-green-200 text-green-800 rounded-xl p-4 sm:p-5 mb-6 text-sm flex items-start gap-3"
+                  className="bg-green-50 border border-green-200 text-green-800 rounded-xl p-4 sm:p-5 mb-6 text-[0.95rem] flex items-start gap-3"
                 >
                   <AnimatedCheckmark className="w-8 h-8 text-green-600 flex-shrink-0" />
                   <div className="leading-relaxed">
@@ -92,7 +92,7 @@ export default function Contact() {
                 </motion.div>
               )}
               {status === 'error' && (
-                <div role="alert" className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-6 text-sm flex items-start gap-2">
+                <div role="alert" className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-6 text-[0.95rem] flex items-start gap-2">
                   <i className="fas fa-exclamation-circle mt-0.5" />
                   <span>
                     {errorMessage || 'Something went wrong. Please try again.'}{' '}
@@ -113,40 +113,40 @@ export default function Contact() {
                 />
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="contact-name" className="block text-sm font-medium text-dark mb-1.5">Full Name *</label>
-                    <input id="contact-name" {...register('name')} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'contact-name-error' : undefined} className={`w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors ${errors.name ? 'border-red-400' : 'border-gray-200'}`} placeholder="Your full name" />
-                    {errors.name && <p id="contact-name-error" className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
+                    <label htmlFor="contact-name" className="block text-sm font-medium text-dark mb-1.5">Full name *</label>
+                    <input id="contact-name" {...register('name')} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'contact-name-error' : undefined} className={`w-full border rounded-xl px-4 py-2.5 text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors ${errors.name ? 'border-red-400' : 'border-gray-200'}`} placeholder="Your full name" />
+                    {errors.name && <p id="contact-name-error" className="text-red-600 text-sm mt-1">{errors.name.message}</p>}
                   </div>
                   <div>
-                    <label htmlFor="contact-email" className="block text-sm font-medium text-dark mb-1.5">Email Address *</label>
-                    <input id="contact-email" {...register('email')} type="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? 'contact-email-error' : undefined} className={`w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors ${errors.email ? 'border-red-400' : 'border-gray-200'}`} placeholder="your@email.com" />
-                    {errors.email && <p id="contact-email-error" className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
+                    <label htmlFor="contact-email" className="block text-sm font-medium text-dark mb-1.5">Email address *</label>
+                    <input id="contact-email" {...register('email')} type="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? 'contact-email-error' : undefined} className={`w-full border rounded-xl px-4 py-2.5 text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors ${errors.email ? 'border-red-400' : 'border-gray-200'}`} placeholder="your@email.com" />
+                    {errors.email && <p id="contact-email-error" className="text-red-600 text-sm mt-1">{errors.email.message}</p>}
                   </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="contact-phone" className="block text-sm font-medium text-dark mb-1.5">Phone Number</label>
-                    <input id="contact-phone" {...register('phone')} type="tel" className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors" placeholder="+211 xxx xxx xxx" />
+                    <label htmlFor="contact-phone" className="block text-sm font-medium text-dark mb-1.5">Phone number</label>
+                    <input id="contact-phone" {...register('phone')} type="tel" className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors" placeholder="+211 xxx xxx xxx" />
                   </div>
                   <div>
-                    <label htmlFor="contact-company" className="block text-sm font-medium text-dark mb-1.5">Company / Organization</label>
-                    <input id="contact-company" {...register('company')} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors" placeholder="Your organization" />
+                    <label htmlFor="contact-company" className="block text-sm font-medium text-dark mb-1.5">Company / organization</label>
+                    <input id="contact-company" {...register('company')} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors" placeholder="Your organization" />
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="contact-service" className="block text-sm font-medium text-dark mb-1.5">Service Interested In</label>
-                  <select id="contact-service" {...register('service')} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors">
+                  <label htmlFor="contact-service" className="block text-sm font-medium text-dark mb-1.5">Service interested in</label>
+                  <select id="contact-service" {...register('service')} className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors">
                     <option value="">Select a service</option>
                     {SERVICE_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="contact-message" className="block text-sm font-medium text-dark mb-1.5">Your Message *</label>
-                  <textarea id="contact-message" {...register('message')} rows={5} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'contact-message-error' : undefined} className={`w-full border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors resize-none ${errors.message ? 'border-red-400' : 'border-gray-200'}`} placeholder="Tell us about your project..." />
-                  {errors.message && <p id="contact-message-error" className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
+                  <label htmlFor="contact-message" className="block text-sm font-medium text-dark mb-1.5">Your message *</label>
+                  <textarea id="contact-message" {...register('message')} rows={5} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'contact-message-error' : undefined} className={`w-full border rounded-xl px-4 py-2.5 text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors resize-none ${errors.message ? 'border-red-400' : 'border-gray-200'}`} placeholder="Tell us about your project..." />
+                  {errors.message && <p id="contact-message-error" className="text-red-600 text-sm mt-1">{errors.message.message}</p>}
                 </div>
                 <button type="submit" disabled={isSubmitting} className="btn-primary w-full justify-center py-3 disabled:opacity-60">
-                  {isSubmitting ? <><i className="fas fa-spinner fa-spin" /> Sending...</> : <><i className="fas fa-paper-plane" /> Send Message</>}
+                  {isSubmitting ? <><i className="fas fa-spinner fa-spin" /> Sending...</> : <><i className="fas fa-paper-plane" /> Send message</>}
                 </button>
               </form>
             </motion.div>
@@ -154,22 +154,22 @@ export default function Contact() {
             {/* Info */}
             <motion.div className="lg:col-span-2 space-y-6" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }}>
               <div>
-                <h2 className="text-2xl md:text-3xl font-heading font-black uppercase text-dark mb-2">Contact Information</h2>
-                <p className="text-muted text-sm mb-6">Reach out to us through any of these channels.</p>
+                <h2 className="text-2xl md:text-3xl font-black uppercase font-heading text-dark mb-2">Contact information</h2>
+                <p className="text-muted mb-6">Reach out to us through any of these channels.</p>
                 <div className="space-y-4">
                   {[
                     { icon: 'fa-map-marker-alt', title: 'Location', lines: ['Based in Juba, South Sudan', 'Working online with clients everywhere'] },
                     { icon: 'fa-phone', title: 'Phone', lines: [PHONE_DISPLAY, 'Mon–Fri, 9AM–6PM'], href: `tel:${PHONE_E164}` },
                     { icon: 'fa-envelope', title: 'Email', lines: [EMAIL], href: `mailto:${EMAIL}` },
-                    { icon: 'fa-clock', title: 'Business Hours', lines: ['Mon – Fri: 9AM – 6PM', 'Saturday: 10AM – 4PM', 'Sunday: Closed'] },
+                    { icon: 'fa-clock', title: 'Business hours', lines: ['Mon – Fri: 9AM – 6PM', 'Saturday: 10AM – 4PM', 'Sunday: Closed'] },
                   ].map(({ icon, title, lines, href }) => (
                     <div key={title} className="flex gap-4">
                       <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                         <i className={`fas ${icon} text-primary text-sm`} />
                       </div>
                       <div>
-                        <p className="font-semibold text-dark text-sm">{title}</p>
-                        {lines.map((l, i) => href && i === 0 ? <a key={l} href={href} className="text-muted text-sm hover:text-primary block">{l}</a> : <p key={l} className="text-muted text-sm">{l}</p>)}
+                        <p className="font-semibold text-dark">{title}</p>
+                        {lines.map((l, i) => href && i === 0 ? <a key={l} href={href} className="text-muted text-sm block py-1 hover:text-dark hover:underline">{l}</a> : <p key={l} className="text-muted text-sm">{l}</p>)}
                       </div>
                     </div>
                   ))}
@@ -185,18 +185,18 @@ export default function Contact() {
                     <i className="fab fa-whatsapp text-white text-lg" />
                   </span>
                   <span className="flex-1">
-                    <span className="block font-semibold text-sm">Chat on WhatsApp</span>
-                    <span className="block text-white/60 text-xs">Message us directly, no form needed</span>
+                    <span className="block font-semibold">Chat on WhatsApp</span>
+                    <span className="block text-white/75 text-sm">Message us directly, no form needed</span>
                   </span>
                  
                 </a>
               </div>
 
               <div>
-                <p className="font-semibold text-dark mb-3">Connect With Us</p>
+                <p className="font-semibold text-dark mb-3">Connect with us</p>
                 <div className="flex gap-3">
                   {socials.filter(({ label }) => label !== 'WhatsApp').map(({ icon, href, label }) => (
-                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-10 h-10 rounded-xl bg-gray-100 hover:bg-primary/10 hover:text-primary text-muted flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5">
+                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-11 h-11 rounded-xl bg-gray-100 hover:bg-dark hover:text-white text-muted flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5">
                       <i className={`fab ${icon} text-sm`} />
                     </a>
                   ))}
@@ -204,10 +204,10 @@ export default function Contact() {
               </div>
 
               <div className="flex items-center gap-4 bg-primary/5 border border-primary/15 rounded-xl p-4">
-                {[{ icon: 'fa-rocket', label: '24hr Reply' }, { icon: 'fa-comments', label: 'Free Consultation' }, { icon: 'fa-handshake', label: 'No Obligation' }].map(({ icon, label }) => (
+                {[{ icon: 'fa-rocket', label: '24hr reply' }, { icon: 'fa-comments', label: 'Free consultation' }, { icon: 'fa-handshake', label: 'No obligation' }].map(({ icon, label }) => (
                   <div key={label} className="flex flex-col items-center flex-1 text-center">
                     <i className={`fas ${icon} text-primary text-lg mb-1`} />
-                    <p className="text-xs font-semibold text-dark leading-tight">{label}</p>
+                    <p className="text-xs font-semibold leading-tight text-dark">{label}</p>
                   </div>
                 ))}
               </div>
@@ -217,10 +217,11 @@ export default function Contact() {
       </section>
 
       {/* FAQs */}
-      <section className="py-12 sm:py-16 bg-gray-50">
+      <section id="questions" className="scroll-mt-20 py-14 sm:py-20 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="section-title">Frequently Asked Questions</h2>
+          <div className="text-center mb-10 sm:mb-12">
+            <p className="eyebrow">Questions</p>
+            <h2 className="section-title">Frequently asked questions</h2>
             <p className="section-subtitle">Find answers to common questions about our services and process.</p>
           </div>
           <FaqAccordion items={pageSeo['/contact'].faq} />
@@ -228,10 +229,10 @@ export default function Contact() {
       </section>
 
       <CtaBand
-        title="Ready to Start a Project?"
+        title="Ready to start a project?"
         desc="Skip the back-and-forth. Send a project brief and get a clear proposal with scope, timeline, and price."
-        primary={{ to: '/get-started', label: "Start a Project Brief" }}
-        secondary={{ to: '/services', label: "Our Services" }}
+        primary={{ to: '/get-started', label: "Start a project brief" }}
+        secondary={{ to: '/services', label: "Our services" }}
       />
     </>
   )

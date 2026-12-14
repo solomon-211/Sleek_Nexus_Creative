@@ -125,7 +125,7 @@ export function Avatar({ name = '?', size = 'md' }) {
   const words = name.replace(/\(.*?\)/g, ' ').split(/\s+/).filter((w) => /^[\p{L}]/u.test(w))
   const initials = words.slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?'
   const tint = AVATAR_TINTS[[...name].reduce((s, c) => s + c.charCodeAt(0), 0) % AVATAR_TINTS.length]
-  const sizes = { sm: 'h-8 w-8 text-[0.7rem]', md: 'h-10 w-10 text-xs', lg: 'h-14 w-14 text-base' }
+  const sizes = { sm: 'h-8 w-8 text-xs', md: 'h-10 w-10 text-xs', lg: 'h-14 w-14 text-base' }
   return <span className={`inline-flex flex-shrink-0 items-center justify-center rounded-full font-bold ${tint} ${sizes[size]}`} aria-hidden="true">{initials}</span>
 }
 

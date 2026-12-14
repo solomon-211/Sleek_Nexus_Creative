@@ -178,7 +178,7 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
                   return (
                     <li key={n.to}>
                       <NavLink to={n.to} end={n.end} onClick={onNavigate} title={collapsed ? label : undefined}
-                        className={({ isActive }) => `group relative flex items-center rounded-lg py-2.5 text-sm uppercase transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.08] font-semibold text-primary' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}`}>
+                        className={({ isActive }) => `group relative flex items-center rounded-lg py-2.5 text-sm transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.08] font-semibold text-primary' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}`}>
                         {({ isActive }) => (
                           <>
                             {isActive && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary" aria-hidden="true" />}
@@ -219,7 +219,7 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
           </button>
         )}
         <button type="button" onClick={leave} title={collapsed ? (isDemo ? 'Exit demo' : 'Log out') : undefined}
-          className={`flex w-full items-center rounded-lg py-2.5 text-sm font-semibold uppercase text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200 ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
+          className={`flex w-full items-center rounded-lg py-2.5 text-sm font-semibold text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200 ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
           <LogOut size={collapsed ? 19 : 18} aria-hidden="true" />
           {collapsed ? <span className="sr-only">{isDemo ? 'Exit demo' : 'Log out'}</span> : (isDemo ? 'Exit demo' : 'Log out')}
         </button>
@@ -379,7 +379,7 @@ function TopBar({ portal, onMenu, openRequests, rooms, collapsed }) {
           )}
           {desk && (
             <Link to="/sncinn/app/bookings/new"
-              className="btn-primary h-11 whitespace-nowrap px-4 py-0 text-sm uppercase max-sm:!hidden">
+              className="btn-primary h-11 whitespace-nowrap px-4 py-0 text-sm max-sm:!hidden">
               <Plus size={17} aria-hidden="true" /> <span className="hidden lg:inline">New booking</span>
             </Link>
           )}

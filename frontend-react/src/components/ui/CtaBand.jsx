@@ -11,7 +11,7 @@ import { fadeUp } from '../../lib/animations'
  * and land on the orange band — so the band reads as their continuation.
  *
  * Props:
- *  label      {string} — small pill above the heading (optional)
+ *  label      {string} — small line above the heading (optional)
  *  title      {string} — heading (required)
  *  desc       {string} — supporting line (optional)
  *  primary    {{ to, label }} — main action (required)
@@ -19,9 +19,8 @@ import { fadeUp } from '../../lib/animations'
  */
 export default function CtaBand({ label, title, desc, primary, secondary }) {
   return (
-    <section className="relative overflow-hidden bg-noise bg-dark text-white py-16 sm:py-24">
+    <section className="relative overflow-hidden bg-noise bg-dark text-white py-14 sm:py-20">
       <div className="absolute inset-0 bg-motif-light opacity-[0.04] pointer-events-none" />
-
       {/* Two solid, slanted orange bars on the right, running into the orange
           band below. On phones they shrink to a corner accent so the text keeps
           the full width. */}
@@ -35,15 +34,9 @@ export default function CtaBand({ label, title, desc, primary, secondary }) {
         variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.6 }}
       >
         <div className="max-w-2xl">
-          {label ? (
-            <span className="inline-flex items-center text-accent text-xs font-bold uppercase tracking-widest mb-5 bg-accent/10 border border-accent/25 px-4 py-2 rounded-full">
-              {label}
-            </span>
-          ) : (
-            <span className="block w-12 h-1 rounded-full bg-primary mb-6" aria-hidden="true" />
-          )}
+          {label && <p className="mb-2 text-sm font-bold uppercase tracking-widest text-accent">{label}</p>}
           <h2 className="cta-heading mb-4">{title}</h2>
-          {desc && <p className="text-white/70 text-base sm:text-lg leading-relaxed">{desc}</p>}
+          {desc && <p className="text-white/85 text-base sm:text-lg leading-relaxed">{desc}</p>}
 
           {/* Actions sit under the text they follow: heading, reason, then what to do */}
           <div className="flex flex-wrap items-center gap-3 mt-8">
@@ -51,7 +44,7 @@ export default function CtaBand({ label, title, desc, primary, secondary }) {
               {primary.label}
             </Link>
             {secondary && (
-              <Link to={secondary.to} className="btn-secondary justify-center border-white/70 text-white hover:bg-white hover:text-primary hover:border-white">
+              <Link to={secondary.to} className="btn-secondary justify-center border-white text-white hover:bg-white hover:text-dark">
                 {secondary.label}
               </Link>
             )}

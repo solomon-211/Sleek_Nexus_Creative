@@ -31,7 +31,7 @@ export default function Pricing() {
         desc="Every plan includes the full front desk. Pick the size of your hotel."
       />
 
-      <section className="pattern  py-16 sm:py-24">
+      <section className="pattern  py-14 sm:py-20">
         <div className="container-page grid gap-6 lg:grid-cols-3">
           {TIERS.map((k) => {
             const p = PLANS[k]

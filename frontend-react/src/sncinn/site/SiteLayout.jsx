@@ -20,15 +20,12 @@ const LINKS = [
 // The navbar and footer colour, the same deep navy as the SNC site.
 const NAVY = 'bg-[#13232D]'
 
-// As on the SNC navbar: white menu text, the current page in orange.
-const linkClass = ({ isActive }) =>
-  `text-sm font-medium uppercase px-2 xl:px-3 py-2 rounded-lg transition duration-200 whitespace-nowrap ${
-    isActive ? 'text-primary font-semibold' : 'text-white/80 hover:text-white hover:bg-white/[0.08]'
-  }`
+// As on the SNC navbar: capitals, with an orange line under the current page.
+const linkClass = ({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`
 
 // Footer column titles, as on the SNC footer: orange, in a row as tall as the
 // logo so the titles and the logo line up on one straight line.
-const headingClass = 'h-11 flex items-center text-sm font-black uppercase tracking-widest text-primary mb-4'
+const headingClass = 'h-11 flex items-center text-sm font-bold text-primary mb-4'
 
 export default function SiteLayout() {
   const [open, setOpen] = useState(false)
@@ -55,10 +52,10 @@ export default function SiteLayout() {
     <div className="sncinn-site flex min-h-screen flex-col bg-white">
       <a href="#sncinn-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[10000] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2.5 focus:font-semibold focus:text-dark">Skip to main content</a>
 
-      <nav className={`site-nav fixed inset-x-0 top-0 z-[9999] h-[4.5rem] ${NAVY} transition-shadow duration-300 ${scrolled ? 'shadow-[0_4px_24px_rgba(0,0,0,0.25)]' : ''}`} aria-label="SNCInn">
+      <nav className={`site-nav fixed inset-x-0 top-0 z-[9999] h-[4.5rem] bg-white transition-shadow duration-200 ${scrolled ? 'shadow-[0_1px_0_#DDE1E6,0_10px_24px_-18px_rgba(19,35,45,0.45)]' : 'shadow-[0_1px_0_#EAECF0]'}`} aria-label="SNCInn">
         <div className="container-page flex h-full items-center gap-4 lg:max-xl:px-6 xl:gap-6">
           <Link to="/sncinn" onClick={() => setOpen(false)} className="flex flex-shrink-0 items-center" aria-label="SNCInn home">
-            <img src="/images/sncinn-logo-light.png" alt="SNCInn — Hotel Management System" width="640" height="308" className="h-11 w-auto" />
+            <img src="/images/sncinn-logo.png" alt="SNCInn — Hotel Management System" width="640" height="308" className="h-11 w-auto" />
           </Link>
 
           <ul className="ml-auto hidden items-center gap-0.5 lg:flex xl:gap-1.5 2xl:gap-3">
@@ -66,16 +63,16 @@ export default function SiteLayout() {
           </ul>
 
           <div className="hidden flex-shrink-0 items-center gap-2 lg:flex xl:gap-4">
-            <Link to="/sncinn/login" className="flex items-center whitespace-nowrap rounded-lg border border-accent/50 px-3 py-1.5 text-sm font-bold uppercase text-accent transition duration-200 hover:border-accent hover:bg-accent hover:text-white">Sign in</Link>
-            <Link to="/sncinn/contact" className="btn-primary whitespace-nowrap px-4 text-sm uppercase xl:px-6">Get Started</Link>
+            <Link to="/sncinn/login" className="flex items-center whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold uppercase text-dark transition-colors hover:bg-gray-100">Sign in</Link>
+            <Link to="/sncinn/contact" className="btn-primary whitespace-nowrap px-5 py-2.5 text-sm uppercase">Get started</Link>
           </div>
 
           {/* Hamburger, as on the SNC navbar */}
           <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}
-            className={`ml-auto flex h-11 w-11 flex-shrink-0 cursor-pointer touch-manipulation flex-col items-center justify-center gap-[0.3125rem] rounded-[10px] border-[1.5px] transition duration-200 lg:hidden ${open ? 'border-primary bg-primary' : 'border-white/20 bg-white/10'}`}>
-            <span className={`h-[2.5px] w-[1.375rem] rounded-sm bg-white transition duration-300 ${open ? 'translate-y-[0.4375rem] rotate-45' : ''}`} />
-            <span className={`h-[2.5px] w-[1.375rem] rounded-sm bg-white transition duration-300 ${open ? 'scale-x-0 opacity-0' : ''}`} />
-            <span className={`h-[2.5px] w-[1.375rem] rounded-sm bg-white transition duration-300 ${open ? '-translate-y-[0.4375rem] -rotate-45' : ''}`} />
+            className={`ml-auto flex h-11 w-11 flex-shrink-0 cursor-pointer touch-manipulation flex-col items-center justify-center gap-[0.3125rem] rounded-full transition duration-200 lg:hidden ${open ? 'bg-dark' : 'bg-gray-100'}`}>
+            <span className={`h-[2.5px] w-[1.25rem] rounded-sm transition duration-300 ${open ? 'bg-white' : 'bg-dark'} ${open ? 'translate-y-[0.4375rem] rotate-45' : ''}`} />
+            <span className={`h-[2.5px] w-[1.25rem] rounded-sm transition duration-300 ${open ? 'bg-white' : 'bg-dark'} ${open ? 'scale-x-0 opacity-0' : ''}`} />
+            <span className={`h-[2.5px] w-[1.25rem] rounded-sm transition duration-300 ${open ? 'bg-white' : 'bg-dark'} ${open ? '-translate-y-[0.4375rem] -rotate-45' : ''}`} />
           </button>
         </div>
 
@@ -86,39 +83,39 @@ export default function SiteLayout() {
           )}
           {open && (
             <motion.div key="menu" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}
-              className={`site-nav-menu relative max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-white/10 ${NAVY} py-2 shadow-[0_16px_40px_rgba(0,0,0,0.2)] lg:hidden`}>
+              className={`site-nav-menu relative max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-gray-200 bg-white py-2 lg:hidden`}>
               {LINKS.map((l) => (
                 <NavLink key={l.to} to={l.to} end={l.end} onClick={() => setOpen(false)}
-                  className={({ isActive }) => `block w-full border-b border-white/[0.06] px-6 py-3.5 text-base font-medium uppercase transition-colors ${isActive ? 'border-l-[3px] border-l-primary bg-white/[0.08] pl-[calc(1.5rem-3px)] text-white' : 'text-white/75 hover:bg-white/[0.05] hover:text-white'}`}>
+                  className={({ isActive }) => `block w-full border-b border-gray-200 px-6 py-3.5 text-base transition-colors ${isActive ? 'bg-gray-100 font-semibold text-dark' : 'text-muted hover:bg-gray-50 hover:text-dark'}`}>
                   {l.label}
                 </NavLink>
               ))}
-              <NavLink to="/sncinn/login" onClick={() => setOpen(false)} className="flex w-full items-center gap-2 border-b border-white/[0.06] px-6 py-3.5 text-base font-bold uppercase text-accent transition-colors hover:bg-accent/10">
+              <NavLink to="/sncinn/login" onClick={() => setOpen(false)} className="flex w-full items-center gap-2 border-b border-gray-200 px-6 py-3.5 text-base font-semibold text-dark transition-colors hover:bg-gray-50">
                 <LogIn size={14} aria-hidden="true" /> Sign in
               </NavLink>
               <div className="px-6 py-4">
-                <Link to="/sncinn/contact" onClick={() => setOpen(false)} className="btn-primary w-full justify-center text-sm uppercase">Get Started</Link>
+                <Link to="/sncinn/contact" onClick={() => setOpen(false)} className="text-sm uppercase btn-primary w-full justify-center">Get started</Link>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </nav>
 
-      <main id="sncinn-main" className="flex-1 pt-[4.5rem]">
+      <main id="sncinn-main" className="flex-1 overflow-x-clip pt-[4.5rem]">
         <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}>
           <Outlet />
         </motion.div>
       </main>
 
-      <footer className={`${NAVY} text-white`} aria-label="SNCInn footer">
+      <footer className={`relative z-[1] -mt-0.5 ${NAVY} text-white`} aria-label="SNCInn footer">
         {/* The orange band, as on the Sleek Nexus Creative footer. The slanted
             orange bars of the call-to-action above run down into it. */}
         <section className="relative overflow-hidden bg-primary text-white" aria-label="Not ready yet?">
           <div className="pointer-events-none absolute inset-0 bg-motif-light opacity-[0.12]" />
           <div className="container-page relative flex flex-col items-start justify-between gap-6 py-10 sm:flex-row sm:items-center sm:py-12">
             <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-white/80">Not Ready Yet?</p>
-              <h2 className="font-heading text-2xl font-black uppercase leading-tight text-white sm:text-3xl" style={{ letterSpacing: '-0.02em' }}>See the pricing before you decide.</h2>
+              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[#13232D]">Not ready yet?</p>
+              <h2 className="font-heading text-2xl font-black uppercase leading-tight sm:text-3xl text-[#13232D]" style={{ letterSpacing: '-0.02em' }}>See the pricing before you decide.</h2>
             </div>
             <Link to="/sncinn/pricing" className="btn-light flex-shrink-0 whitespace-nowrap">View Pricing</Link>
           </div>
@@ -132,7 +129,7 @@ export default function SiteLayout() {
                 <img src="/images/sncinn-logo-light.png" alt="SNCInn" width="640" height="308" className="h-11 w-auto" />
               </Link>
               <div className="max-w-sm">
-                <p className="font-heading text-base font-bold leading-snug text-white">
+                <p className="font-heading text-base font-black leading-snug text-white">
                   <span className="block">Where paper registers end,</span>
                   <span className="block text-primary">SNCInn begins.</span>
                 </p>
@@ -193,7 +190,7 @@ export default function SiteLayout() {
 function QuickBar() {
   const { pathname } = useLocation()
   if (pathname === '/sncinn/contact') return null
-  const item = 'flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-[0.7rem] font-semibold uppercase tracking-wide transition-colors'
+  const item = 'flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-xs font-semibold transition-colors'
   return (
     <>
       <div className="site-action-bar h-16 bg-dark lg:hidden" aria-hidden="true" />

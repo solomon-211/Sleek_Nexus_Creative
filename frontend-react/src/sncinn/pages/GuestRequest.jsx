@@ -153,7 +153,7 @@ export default function GuestRequest() {
                   <span className="icon-tile h-9 w-9"><i className={`fas ${REQUEST_KINDS[r.kind]?.icon} text-sm`} aria-hidden="true" /></span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-dark">{REQUEST_KINDS[r.kind]?.label}</p>
-                    <p className="truncate text-xs text-gray-500">{r.note ? `“${r.note}” · ` : ''}{ago(r.created_at)}</p>
+                    <p className="truncate text-xs text-gray-500">{r.note ? `“${r.note}” ·` : ''}{ago(r.created_at)}</p>
                   </div>
                   <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${STATUS[r.status].tone}`}>{STATUS[r.status].label}</span>
                 </li>
@@ -164,7 +164,7 @@ export default function GuestRequest() {
 
         {stay && (
           <section className="card-still p-5">
-            <h2 className="flex items-center gap-2 font-heading text-lg font-black uppercase text-dark"><Receipt size={19} aria-hidden="true" /> Your bill</h2>
+            <h2 className="flex items-center gap-2 font-heading text-lg font-black text-dark uppercase"><Receipt size={19} aria-hidden="true" /> Your bill</h2>
             <dl className="mt-3 space-y-2 text-sm">
               <div className="flex justify-between"><dt className="text-gray-600">Room, {stay.nights} night{stay.nights === 1 ? '' : 's'}</dt><dd className="font-semibold">{usd(Number(stay.total_usd) - extrasTotal)}</dd></div>
               {stay.extras.map((e, i) => (

@@ -9,34 +9,6 @@
 // content, not a cache of it.
 
 export const pageSeo = {
-  '/products/sncinn': {
-    title: 'SNCInn — Hotel Management Platform for South Sudan',
-    description: 'SNCInn is a multi-tenant, offline-capable hotel management platform built for South Sudan — rooms, bookings, billing in USD and SSP, guest service requests, housekeeping, and manager reporting.',
-    canonical: '/products/sncinn',
-    keywords: 'hotel management system South Sudan, hotel software Juba, SNCInn, hotel booking system South Sudan, hospitality technology South Sudan, hotel PMS South Sudan',
-    image: 'https://sleeknexuscreative.com/images/hero-tech.jpg',
-    imageAlt: 'SNCInn hotel management platform by Sleek Nexus Creative',
-    imageWidth: 1600,
-    imageHeight: 1200,
-    breadcrumbs: [{ name: 'Work', url: '/work' }, { name: 'SNCInn', url: '/products/sncinn' }],
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: 'SNCInn',
-      applicationCategory: 'BusinessApplication',
-      description: 'Multi-tenant hotel management platform for South Sudan — rooms, bookings, billing, guest requests, and manager reporting.',
-      operatingSystem: 'Web, PWA',
-      offers: { '@type': 'Offer', price: '49', priceCurrency: 'USD' },
-      provider: { '@type': 'Organization', name: 'Sleek Nexus Creative', url: 'https://sleeknexuscreative.com' },
-    },
-    faq: [
-      { q: 'What is SNCInn?', a: 'SNCInn is a cloud-based, offline-capable hotel management platform built by Sleek Nexus Creative for hotels in South Sudan — covering rooms, bookings, billing, guest service requests, and manager reporting.' },
-      { q: 'Does SNCInn work without internet?', a: 'Yes. SNCInn is offline-first: reception can create bookings, check guests in and out, and record payments without a connection. Everything syncs automatically when the internet returns.' },
-      { q: 'What currencies does SNCInn support?', a: 'SNCInn supports both USD and SSP, with a manager-set exchange rate recorded on every bill.' },
-      { q: 'How long does it take to onboard a hotel?', a: 'A new hotel can be fully set up — profile, rooms, rates, and staff accounts — in under one day. We provide on-site training and stay on site for the first week.' },
-    ],
-  },
-
   '/': {
     // The hero background, so the browser starts on it immediately.
     preloadImage: {
@@ -80,7 +52,7 @@ export const pageSeo = {
 
   '/innovation-hub': {
     title: 'SNC Innovation Hub — Technology & Digital Solutions for South Sudan',
-    description: 'The SNC Innovation Hub is a technology and innovation programme in Juba, South Sudan — delivering custom software, digital transformation, and startup support aligned with the UN SDGs.',
+    description: 'The SNC Innovation Hub is a technology and innovation program in Juba, South Sudan — delivering custom software, digital transformation, and startup support aligned with the UN SDGs.',
     canonical: '/innovation-hub',
     image: 'https://sleeknexuscreative.com/images/share/innovation-hub.jpg',
     imageWidth: 1200,
@@ -89,7 +61,7 @@ export const pageSeo = {
     imageAlt: 'SNC Innovation Hub — Technology and Digital Solutions',
     breadcrumbs: [{ name: 'Innovation Hub', url: '/innovation-hub' }],
     faq: [
-      { q: 'What is the SNC Innovation Hub?', a: 'The SNC Innovation Hub is a technology and innovation programme in Juba, South Sudan that delivers custom software, digital transformation, and startup support — aligned with the UN Sustainable Development Goals.' },
+      { q: 'What is the SNC Innovation Hub?', a: 'The SNC Innovation Hub is a technology and innovation program in Juba, South Sudan that delivers custom software, digital transformation, and startup support — aligned with the UN Sustainable Development Goals.' },
       { q: 'What SDGs does SNC address?', a: 'SNC directly contributes to SDG 4 (Quality Education), SDG 8 (Decent Work & Economic Growth), SDG 9 (Industry, Innovation & Infrastructure), SDG 10 (Reduced Inequalities), and SDG 17 (Partnerships for the Goals).' },
       { q: 'What technology services does SNC offer?', a: 'SNC offers custom software development, mobile apps, UI/UX design, cloud infrastructure, cybersecurity, digital consulting, and startup incubation.' },
       { q: 'Where is the SNC Innovation Hub located?', a: 'The SNC Innovation Hub is based in Juba, Central Equatoria, South Sudan.' },
@@ -285,6 +257,33 @@ export const pageSeo = {
     ],
   },
 
+  '/services/print': {
+    title: 'Print, Signs & Branded Clothing',
+    description: 'Flyers, banners, signs, stationery, uniforms, hoodies and T-shirts designed in Juba by Sleek Nexus Creative. Approve the design first.',
+    canonical: '/services/print',
+    image: 'https://sleeknexuscreative.com/images/share/branding.jpg',
+    imageWidth: 1200,
+    imageHeight: 630,
+    keywords: 'flyer design Juba, printing South Sudan, roll-up banner Juba, business cards Juba, branded hoodies South Sudan, custom T-shirts Juba',
+    imageAlt: 'Print and branded clothing by Sleek Nexus Creative',
+    breadcrumbs: [{ name: 'Services', url: '/services' }, { name: 'Print & Clothing', url: '/services/print' }],
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      serviceType: 'Print Design & Branded Clothing',
+      name: 'Print & Branded Clothing',
+      description: 'Flyers, brochures, posters, roll-up banners, business cards, stationery, signs, packaging, uniforms, hoodies, T-shirts and branded gifts.',
+      provider: { '@type': 'Organization', name: 'Sleek Nexus Creative', url: 'https://sleeknexuscreative.com' },
+      areaServed: [{ '@type': 'Country', name: 'South Sudan' }, { '@type': 'Place', name: 'Worldwide' }],
+    },
+    faq: [
+      { q: 'Do I need a finished design?', a: 'No. Send your logo, some photos or just the words, and our designers will prepare it. If you already have artwork, send it and we will check it is ready for print.' },
+      { q: 'Will I see it before it is printed?', a: 'Yes. You approve the design first. Nothing is printed until you say it is right.' },
+      { q: 'How much does it cost?', a: 'It depends on the item, the quantity and the finish. Tell us what you need in the brief or on WhatsApp and we will send you a price.' },
+      { q: 'Can my flyers, clothing and website all match?', a: 'Yes. The same team designs all of them, using one set of colors, fonts and logo files.' },
+    ],
+  },
+
   '/services/consulting': {
     title: 'IT Consulting & Digital Transformation',
     description: 'Strategic technology advisory to help your organization navigate digital transformation — technology strategy, system architecture, security audits, and cloud migration.',
@@ -308,4 +307,3 @@ export const pageSeo = {
 }
 
 // The SNCInn product page imports its entry under this name.
-export const sncinnSeo = pageSeo['/products/sncinn']

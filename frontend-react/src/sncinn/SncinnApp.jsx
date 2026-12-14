@@ -10,7 +10,8 @@
 //   /sncinn/setup            register a hotel, or join one with a staff code
 //   /sncinn/r/:token         guest request page behind the in-room QR code
 //   /sncinn/print/invoice/:id  printable invoice / receipt
-import { lazy, Suspense, useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
+import { lazyPage } from '../lib/lazy-page'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { isConfigured, isDemo, startDemo, supabase } from './lib/client'
@@ -26,39 +27,39 @@ import Doors from './pages/Doors'
 import Setup from './pages/Setup'
 import Shell from './Shell'
 
-const GuestRequest = lazy(() => import('./pages/GuestRequest'))
+const GuestRequest = lazyPage(() => import('./pages/GuestRequest'))
 // The public SNCInn website
-const SiteLayout = lazy(() => import('./site/SiteLayout'))
-const SiteHome = lazy(() => import('./site/Home'))
-const SiteFeatures = lazy(() => import('./site/Features'))
-const SiteHotels = lazy(() => import('./site/Hotels'))
-const SiteHotel = lazy(() => import('./site/HotelPage'))
-const SitePricing = lazy(() => import('./site/Pricing'))
-const SiteContact = lazy(() => import('./site/Contact'))
+const SiteLayout = lazyPage(() => import('./site/SiteLayout'))
+const SiteHome = lazyPage(() => import('./site/Home'))
+const SiteFeatures = lazyPage(() => import('./site/Features'))
+const SiteHotels = lazyPage(() => import('./site/Hotels'))
+const SiteHotel = lazyPage(() => import('./site/HotelPage'))
+const SitePricing = lazyPage(() => import('./site/Pricing'))
+const SiteContact = lazyPage(() => import('./site/Contact'))
 
 const SITE_PATHS = ['/sncinn', '/sncinn/features', '/sncinn/hotels', '/sncinn/pricing', '/sncinn/contact', '/sncinn/pilot']
 const isSitePath = (p) => SITE_PATHS.includes(p.replace(/\/$/, '') || '/sncinn') || p.startsWith('/sncinn/hotels/')
-const Dashboard = lazy(() => import('./pages/Dashboard'))
-const Calendar = lazy(() => import('./pages/Calendar'))
-const Bookings = lazy(() => import('./pages/Bookings'))
-const NewBooking = lazy(() => import('./pages/NewBooking'))
-const BookingDetail = lazy(() => import('./pages/BookingDetail'))
-const Guests = lazy(() => import('./pages/Guests'))
-const GuestDetail = lazy(() => import('./pages/GuestDetail'))
-const Rooms = lazy(() => import('./pages/Rooms'))
-const Requests = lazy(() => import('./pages/Requests'))
-const Housekeeping = lazy(() => import('./pages/Housekeeping'))
-const Maintenance = lazy(() => import('./pages/Maintenance'))
-const Reports = lazy(() => import('./pages/Reports'))
-const Staff = lazy(() => import('./pages/Staff'))
-const Settings = lazy(() => import('./pages/Settings'))
-const SyncIssues = lazy(() => import('./pages/SyncIssues'))
-const Invoice = lazy(() => import('./pages/Invoice'))
-const Security = lazy(() => import('./pages/Security'))
-const Services = lazy(() => import('./pages/Services'))
-const Overview = lazy(() => import('./pages/owner/Overview'))
-const TenantShell = lazy(() => import('./TenantShell'))
-const T = (name) => lazy(() => import('./pages/tenant/TenantPages').then((m) => ({ default: m[name] })))
+const Dashboard = lazyPage(() => import('./pages/Dashboard'))
+const Calendar = lazyPage(() => import('./pages/Calendar'))
+const Bookings = lazyPage(() => import('./pages/Bookings'))
+const NewBooking = lazyPage(() => import('./pages/NewBooking'))
+const BookingDetail = lazyPage(() => import('./pages/BookingDetail'))
+const Guests = lazyPage(() => import('./pages/Guests'))
+const GuestDetail = lazyPage(() => import('./pages/GuestDetail'))
+const Rooms = lazyPage(() => import('./pages/Rooms'))
+const Requests = lazyPage(() => import('./pages/Requests'))
+const Housekeeping = lazyPage(() => import('./pages/Housekeeping'))
+const Maintenance = lazyPage(() => import('./pages/Maintenance'))
+const Reports = lazyPage(() => import('./pages/Reports'))
+const Staff = lazyPage(() => import('./pages/Staff'))
+const Settings = lazyPage(() => import('./pages/Settings'))
+const SyncIssues = lazyPage(() => import('./pages/SyncIssues'))
+const Invoice = lazyPage(() => import('./pages/Invoice'))
+const Security = lazyPage(() => import('./pages/Security'))
+const Services = lazyPage(() => import('./pages/Services'))
+const Overview = lazyPage(() => import('./pages/owner/Overview'))
+const TenantShell = lazyPage(() => import('./TenantShell'))
+const T = (name) => lazyPage(() => import('./pages/tenant/TenantPages').then((m) => ({ default: m[name] })))
 const MyStay = T('MyStay'); const ServicesAndRequests = T('ServicesAndRequests')
 const MyBill = T('MyBill'); const MyBookings = T('MyBookings'); const Profile = T('Profile'); const BookStay = T('BookStay')
 

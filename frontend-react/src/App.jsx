@@ -1,8 +1,9 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { HelmetProvider } from 'react-helmet-async'
 import { pageVariants } from './lib/animations'
+import { lazyPage } from './lib/lazy-page'
 import Layout from './components/layout/Layout'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import PageLoader from './components/ui/PageLoader'
@@ -12,36 +13,37 @@ import { SNCINN_LIVE } from './lib/sncinn-live'
 import Home from './pages/Home'
 
 // Every other page is split into its own chunk and fetched on demand.
-const InnovationHub = lazy(() => import('./pages/InnovationHub'))
-const About      = lazy(() => import('./pages/About'))
-const Services   = lazy(() => import('./pages/Services'))
-const Work       = lazy(() => import('./pages/Work'))
-const Contact    = lazy(() => import('./pages/Contact'))
-const Privacy    = lazy(() => import('./pages/Privacy'))
-const Terms      = lazy(() => import('./pages/Terms'))
-const GetStarted = lazy(() => import('./pages/GetStarted'))
-const NotFound   = lazy(() => import('./pages/NotFound'))
+const InnovationHub = lazyPage(() => import('./pages/InnovationHub'))
+const About      = lazyPage(() => import('./pages/About'))
+const Services   = lazyPage(() => import('./pages/Services'))
+const Work       = lazyPage(() => import('./pages/Work'))
+const Contact    = lazyPage(() => import('./pages/Contact'))
+const Privacy    = lazyPage(() => import('./pages/Privacy'))
+const Terms      = lazyPage(() => import('./pages/Terms'))
+const GetStarted = lazyPage(() => import('./pages/GetStarted'))
+const NotFound   = lazyPage(() => import('./pages/NotFound'))
 
 // Services sub-pages
-const WebDev     = lazy(() => import('./pages/services/WebDev'))
-const MobileApps = lazy(() => import('./pages/services/MobileApps'))
-const UIUX       = lazy(() => import('./pages/services/UIUX'))
-const Branding   = lazy(() => import('./pages/services/Branding'))
-const Consulting = lazy(() => import('./pages/services/Consulting'))
+const WebDev     = lazyPage(() => import('./pages/services/WebDev'))
+const MobileApps = lazyPage(() => import('./pages/services/MobileApps'))
+const UIUX       = lazyPage(() => import('./pages/services/UIUX'))
+const Print      = lazyPage(() => import('./pages/services/Print'))
+const Branding   = lazyPage(() => import('./pages/services/Branding'))
+const Consulting = lazyPage(() => import('./pages/services/Consulting'))
 
 // Product pages
 // Off in the deployed site until SNCInn launches (see lib/sncinn-live.js).
 // The check is written out here, not via SNCINN_LIVE, so the build can see it
 // is false and leave SNCInn's code out of the published files entirely.
-const SNCInn     = (import.meta.env.DEV || import.meta.env.VITE_SNCINN_LIVE === 'true') ? lazy(() => import('./pages/products/SNCInn')) : null
+const SNCInn     = (import.meta.env.DEV || import.meta.env.VITE_SNCINN_LIVE === 'true') ? lazyPage(() => import('./pages/products/SNCInn')) : null
 
 // The SNCInn hotel app (demo, staff login, the app itself) under /sncinn: its
 // own chunk, rendered without the website's navbar and footer, like /admin.
-const SncinnApp  = (import.meta.env.DEV || import.meta.env.VITE_SNCINN_LIVE === 'true') ? lazy(() => import('./sncinn/SncinnApp')) : null
+const SncinnApp  = (import.meta.env.DEV || import.meta.env.VITE_SNCINN_LIVE === 'true') ? lazyPage(() => import('./sncinn/SncinnApp')) : null
 
 // Team-only leads dashboard: its own chunk (with the Supabase library), and
 // rendered without the public site's navbar, footer and contact bar.
-const Admin      = lazy(() => import('./pages/Admin'))
+const Admin      = lazyPage(() => import('./pages/Admin'))
 
 function SiteOrAdmin() {
   const { pathname } = useLocation()
@@ -55,11 +57,21 @@ function SiteOrAdmin() {
   }
   return (
     <Layout>
-      <Suspense fallback={<PageLoader />}>
-        <AnimatedRoutes />
-      </Suspense>
+      {/* A page that fails keeps the navbar and footer around it. */}
+      <ErrorBoundary resetKey={pathname}>
+        <Suspense fallback={<PageLoader />}>
+          <AnimatedRoutes />
+        </Suspense>
+      </ErrorBoundary>
     </Layout>
   )
+}
+
+// The last safety net, for anything outside a page. Going to another address
+// clears the error.
+function Site() {
+  const { pathname } = useLocation()
+  return <ErrorBoundary resetKey={pathname}><SiteOrAdmin /></ErrorBoundary>
 }
 
 function PageWrapper({ children }) {
@@ -97,6 +109,7 @@ function AnimatedRoutes() {
                   <Route path="/services/web-dev" element={<PageWrapper><WebDev /></PageWrapper>} />
                   <Route path="/services/mobile-apps" element={<PageWrapper><MobileApps /></PageWrapper>} />
                   <Route path="/services/ui-ux" element={<PageWrapper><UIUX /></PageWrapper>} />
+                  <Route path="/services/print" element={<PageWrapper><Print /></PageWrapper>} />
                   <Route path="/services/branding" element={<PageWrapper><Branding /></PageWrapper>} />
                   <Route path="/services/consulting" element={<PageWrapper><Consulting /></PageWrapper>} />
 
@@ -128,9 +141,7 @@ export default function App() {
           component having to check for itself. */}
       <MotionConfig reducedMotion="user">
         <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-          <ErrorBoundary>
-            <SiteOrAdmin />
-          </ErrorBoundary>
+          <Site />
         </BrowserRouter>
       </MotionConfig>
     </HelmetProvider>

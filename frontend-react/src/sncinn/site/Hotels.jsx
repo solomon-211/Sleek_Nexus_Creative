@@ -32,7 +32,7 @@ export default function Hotels() {
         }
       />
 
-      <section className="pattern  py-16 sm:py-20">
+      <section className="pattern  py-14 sm:py-20">
         <div className="container-page">
           {error && <p className="mb-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
           {hotels === undefined ? (

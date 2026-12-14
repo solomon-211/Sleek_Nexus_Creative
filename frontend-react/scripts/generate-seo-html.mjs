@@ -16,7 +16,8 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadEnv } from 'vite'
-import { pageSeo } from '../src/lib/seo-data.js'
+import { pageSeo as sncSeo } from '../src/lib/seo-data.js'
+import { sncinnSeo } from '../src/lib/sncinn-seo.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const DIST_DIR = join(__dirname, '..', 'dist')
@@ -148,7 +149,8 @@ function run() {
 
   // SNCInn's page is left out until it launches (see src/lib/sncinn-live.js).
   const sncinnLive = loadEnv('production', join(__dirname, '..'), 'VITE_').VITE_SNCINN_LIVE === 'true'
-  const routes = Object.keys(pageSeo).filter((route) => sncinnLive || route !== '/products/sncinn')
+  const pageSeo = sncinnLive ? { ...sncSeo, '/products/sncinn': sncinnSeo } : sncSeo
+  const routes = Object.keys(pageSeo)
   for (const route of routes) {
     const seo = pageSeo[route]
     const headBlock = buildHeadBlock(seo)

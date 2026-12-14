@@ -59,7 +59,7 @@ export default function Invoice() {
 
         <table className="mt-8 w-full text-sm">
           <thead>
-            <tr className="border-b-2 border-dark text-left text-xs uppercase tracking-wide">
+            <tr className="border-b-2 border-dark text-left text-xs">
               <th className="py-2">Description</th><th className="py-2 text-right">Qty</th><th className="py-2 text-right">Unit</th><th className="py-2 text-right">Amount (USD)</th>
             </tr>
           </thead>

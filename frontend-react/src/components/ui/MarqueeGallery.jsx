@@ -4,7 +4,7 @@
  *
  * The children are rendered twice, side by side, and the track slides left by
  * exactly one copy (-50%), so the loop has no visible jump. It pauses while
- * hovered so visitors can read a card, and for visitors who ask for reduced
+ * hovered or reached with the keyboard so visitors can read a card, and for visitors who ask for reduced
  * motion it becomes a plain horizontal scroll instead (see index.css).
  *
  * `speed` is the seconds one full loop takes; raise it to slow the strip down.
@@ -20,7 +20,7 @@ export default function MarqueeGallery({ children, speed = 40, reverse = false, 
       }}
     >
       <div
-        className="marquee-track flex w-max animate-marquee hover:[animation-play-state:paused]"
+        className="marquee-track flex w-max animate-marquee hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]"
         style={{ '--marquee-speed': `${speed}s`, animationDirection: reverse ? 'reverse' : 'normal' }}
       >
         {/* Each copy carries its own trailing gap (pr-6) so the two halves are

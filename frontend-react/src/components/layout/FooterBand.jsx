@@ -6,13 +6,13 @@ import { Link, useLocation } from 'react-router-dom'
 //   - Everywhere else → offer the proof.
 const VARIANTS = {
   default: {
-    label: 'Not Ready Yet?',
+    label: 'Not ready yet?',
     title: "See what we've built before you decide.",
-    cta: 'View Our Work',
+    cta: 'See our work',
     to: '/work',
   },
   '/work': {
-    label: 'Want to Go Further?',
+    label: 'Want to go further?',
     title: 'Partner with us through the Innovation Hub.',
     cta: 'Explore the Hub',
     to: '/innovation-hub',
@@ -29,10 +29,10 @@ export default function FooterBand() {
   return (
     <section className="relative overflow-hidden bg-primary text-white" aria-label={v.label}>
       <div className="absolute inset-0 bg-motif-light opacity-[0.12] pointer-events-none" />
-      <div className="relative container-page py-10 sm:py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="relative container-page py-8 sm:py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
-          <p className="text-white/80 text-xs font-bold uppercase tracking-widest mb-2">{v.label}</p>
-          <h2 className="font-heading font-black uppercase text-white text-2xl sm:text-3xl leading-tight" style={{ letterSpacing: '-0.02em' }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-1">{v.label}</p>
+          <h2 className="font-heading font-black uppercase text-2xl sm:text-3xl leading-tight">
             {v.title}
           </h2>
         </div>

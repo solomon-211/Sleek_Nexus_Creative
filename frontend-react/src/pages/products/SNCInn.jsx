@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../../components/ui/SEO'
-import { sncinnSeo } from '../../lib/seo-data'
+import { sncinnSeo } from '../../lib/sncinn-seo'
 import { fadeUp, fadeLeft, fadeRight, staggerContainer, staggerItem } from '../../lib/animations'
 import PageHeader from '../../components/ui/PageHeader'
 import CtaBand from '../../components/ui/CtaBand'
@@ -96,7 +96,7 @@ export default function SNCInn() {
       </section>
 
       {/* ── See it in action ── */}
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-20">
         <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div variants={fadeLeft} initial="hidden" whileInView="show" viewport={{ once: true }}>
@@ -152,7 +152,7 @@ export default function SNCInn() {
       </section>
 
       {/* ── Problem / Solution ── */}
-      <section className="py-16 sm:py-24 bg-gray-50">
+      <section className="py-14 sm:py-20 bg-gray-50">
         <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <motion.div variants={fadeLeft} initial="hidden" whileInView="show" viewport={{ once: true }}>
@@ -205,9 +205,9 @@ export default function SNCInn() {
       </section>
 
       {/* ── Features ── */}
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-20">
         <div className="container-page">
-          <motion.div className="text-center mb-10 sm:mb-14" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+          <motion.div className="text-center mb-8 sm:mb-10" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
             <p className="eyebrow">Features</p>
             <h2 className="section-title">Everything your hotel needs</h2>
             <p className="section-subtitle">One platform covering every operation — designed for low bandwidth, power outages, and phone-first staff.</p>
@@ -222,7 +222,7 @@ export default function SNCInn() {
                 <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   <i className={`fas ${icon} text-primary`} />
                 </div>
-                <h3 className="font-heading font-bold text-dark text-sm mb-2">{title}</h3>
+                <h3 className="font-heading font-bold text-sm text-dark mb-2">{title}</h3>
                 <p className="text-muted text-sm leading-relaxed">{desc}</p>
               </motion.div>
             ))}
@@ -231,9 +231,9 @@ export default function SNCInn() {
       </section>
 
       {/* ── How it works ── */}
-      <section className="py-16 sm:py-24 bg-gray-50">
+      <section className="py-14 sm:py-20 bg-gray-50">
         <div className="container-page">
-          <motion.div className="text-center mb-10 sm:mb-14" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+          <motion.div className="text-center mb-8 sm:mb-10" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
             <p className="eyebrow">How It Works</p>
             <h2 className="section-title">Up and running in one day</h2>
             <p className="section-subtitle">No complex setup. We onboard your hotel, train your staff, and stay on site for the first week.</p>
@@ -248,7 +248,7 @@ export default function SNCInn() {
                 <div className="w-12 h-12 rounded-2xl bg-dark flex items-center justify-center mb-4">
                   <i className={`fas ${icon} text-accent`} />
                 </div>
-                <div className="text-5xl font-black text-dark/[0.07] leading-none mb-2 select-none">{number}</div>
+                <div className="text-5xl font-black leading-none text-dark/[0.07] mb-2 select-none">{number}</div>
                 <h3 className="font-heading font-bold text-dark mb-2">{title}</h3>
                 <p className="text-muted text-sm leading-relaxed">{desc}</p>
               </motion.div>
@@ -258,9 +258,9 @@ export default function SNCInn() {
       </section>
 
       {/* ── Pricing ── */}
-      <section id="pricing" className="py-16 sm:py-24">
+      <section id="pricing" className="py-14 sm:py-20">
         <div className="container-page">
-          <motion.div className="text-center mb-10 sm:mb-14" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+          <motion.div className="text-center mb-8 sm:mb-10" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
             <p className="eyebrow">Pricing</p>
             <h2 className="section-title">Simple, transparent pricing</h2>
             <p className="section-subtitle">Start with a free pilot. One month free for our first pilot hotel.</p>
@@ -281,7 +281,7 @@ export default function SNCInn() {
                     Most Popular
                   </span>
                 )}
-                <div className="font-heading font-black text-dark text-xl mb-1">{name}</div>
+                <div className="font-heading font-black text-xl text-dark mb-1">{name}</div>
                 <div className="text-muted text-sm mb-5">{subtitle}</div>
                 <div className="text-4xl font-black text-dark mb-1">
                   {price}<span className="text-base font-medium text-muted">{period}</span>
@@ -308,7 +308,7 @@ export default function SNCInn() {
       </section>
 
       {/* ── Built by SNC ── */}
-      <section className="py-16 sm:py-20 bg-gray-50">
+      <section className="py-14 sm:py-20 bg-gray-50">
         <div className="container-page">
           <motion.div
             className="grid sm:grid-cols-3 gap-6"

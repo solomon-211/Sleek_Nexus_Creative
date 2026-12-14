@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import Img from './Img'
 import MarqueeGallery from './MarqueeGallery'
+import TilePicture from './TilePicture'
+import { TONES } from '../../lib/catalog'
 
 /**
  * BrandWall — the brand showcase: one row of work cards that moves across the
@@ -29,7 +31,7 @@ export default function BrandWall({ items }) {
         ))}
       </MarqueeGallery>
 
-      <p className="mt-6 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted">
+      <p className="mt-6 flex items-center justify-center gap-2 text-sm font-semibold text-muted">
         <i className="fas fa-expand" aria-hidden="true" /> Click any piece to see the full image
       </p>
 
@@ -47,52 +49,29 @@ export default function BrandWall({ items }) {
   )
 }
 
-// Studio backdrops the cut-out products sit on in the viewer, rotated piece
-// to piece. Light enough for black garments, warm enough for white ones.
-const BACKDROPS = [
-  'radial-gradient(circle at 50% 38%, #FFFFFF 0%, #FFE9D6 55%, #FBD3B0 100%)', // warm peach
-  'radial-gradient(circle at 50% 38%, #FFFFFF 0%, #E6EEF3 55%, #C9D8E2 100%)', // cool mist
-  'radial-gradient(circle at 50% 38%, #FFFFFF 0%, #F3EEE6 55%, #E2D6C4 100%)', // sand
-]
-
 function Card({ item, onOpen }) {
-  const { src, title, category, desc } = item
+  const { src, title, category, desc, tone } = item
   return (
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`View ${title}: full image`}
-      className="group bg-white rounded-2xl overflow-hidden text-left shadow-sm hover:shadow-xl transition-all duration-300 w-[17.5rem] sm:w-[20rem] flex-shrink-0
+      aria-label={`View ${title}`}
+      className="group bg-white rounded-3xl overflow-hidden text-left w-[17.5rem] sm:w-[20rem] flex-shrink-0
         focus-visible:outline focus-visible:outline-4 focus-visible:outline-primary"
     >
-      <div className="relative overflow-hidden h-56 sm:h-64">
-        <Img
-          src={src}
-          alt=""
-          sizes="320px"
-          loading="lazy"
-          draggable={false}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 select-none"
-        />
-        <div className="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-          <span className="text-[#1B2F3B] text-xs font-bold uppercase tracking-widest bg-primary px-3 py-1 rounded-full">
-            {category}
-          </span>
-          <span className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-dark">
-            <i className="fas fa-expand" aria-hidden="true" /> View
-          </span>
-        </div>
+      <div className={`relative h-64 overflow-hidden sm:h-72 ${TONES[tone].bg}`}>
+        <TilePicture src={src} sizes="320px" className="transition-transform duration-300 group-hover:scale-[1.04]" />
       </div>
       <div className="p-5">
-        <span className="text-primary text-xs font-bold uppercase tracking-wider">{category}</span>
-        <h3 className="font-heading font-bold text-dark mt-1 mb-2">{title}</h3>
+        <span className="text-[0.95rem] text-muted">{category}</span>
+        <h3 className="font-heading font-bold text-lg text-dark mt-1 mb-2">{title}</h3>
         <p className="text-muted text-sm leading-relaxed">{desc}</p>
       </div>
     </button>
   )
 }
 
-function Viewer({ items, index, onChange, onClose }) {
+export function Viewer({ items, index, onChange, onClose }) {
   const item = items[index]
   const count = items.length
   const go = useCallback((step) => onChange((index + step + count) % count), [index, count, onChange])
@@ -114,23 +93,21 @@ function Viewer({ items, index, onChange, onClose }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[10001] flex items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-md"
+      className="fixed inset-0 z-[10001] flex items-center justify-center bg-[#13232D]/90 p-3 sm:p-6"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       onClick={onClose}
       role="dialog" aria-modal="true" aria-label={item.title}
     >
       <motion.div
-        className="relative grid max-h-[94vh] w-full max-w-5xl overflow-y-auto overflow-x-hidden rounded-3xl bg-dark shadow-2xl md:grid-cols-[1.25fr_1fr]"
+        className="relative grid max-h-[94vh] w-full max-w-5xl overflow-y-auto overflow-x-hidden rounded-3xl bg-dark md:grid-cols-[1.25fr_1fr]"
         initial={{ scale: 0.92, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 10 }}
         transition={{ type: 'spring', stiffness: 260, damping: 26 }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* The piece, on its studio backdrop. Swipe left/right on touch screens. */}
         <div
-          className="relative h-[52vh] overflow-hidden transition-[background-image] duration-500 md:h-[min(40rem,88vh)]"
-          style={{ backgroundImage: BACKDROPS[index % BACKDROPS.length] }}
+          className={`relative h-[52vh] overflow-hidden transition-colors duration-500 md:h-[min(40rem,88vh)] ${TONES[item.tone].bg}`}
         >
-          <span aria-hidden="true" className="absolute bottom-[7%] left-1/2 h-8 w-1/2 -translate-x-1/2 rounded-[50%] bg-black/25 blur-xl" />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={item.src}
@@ -145,19 +122,19 @@ function Viewer({ items, index, onChange, onClose }) {
                 alt={item.title}
                 sizes="(min-width: 768px) 560px, 100vw"
                 draggable={false}
-                className="pointer-events-none h-full w-full select-none object-contain p-5 sm:p-8 drop-shadow-[0_26px_26px_rgba(0,0,0,0.28)]"
+                className="pointer-events-none h-full w-full select-none object-contain p-5 sm:p-8"
               />
             </motion.div>
           </AnimatePresence>
 
-          <span className="absolute left-4 top-4 rounded-full bg-dark/90 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-white">
+          <span className="absolute left-4 top-4 rounded-full bg-dark/90 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">
             {item.category}
           </span>
         </div>
 
         {/* The story, controls, and every other piece to jump to. */}
         <div className="flex flex-col p-6 text-white sm:p-8">
-          <p className="font-heading text-sm font-bold tracking-widest text-white/50">
+          <p className="font-heading text-[0.95rem] font-black text-white/50">
             <span className="text-primary">{String(index + 1).padStart(2, '0')}</span> / {String(count).padStart(2, '0')}
           </p>
           <AnimatePresence mode="wait" initial={false}>
@@ -173,8 +150,7 @@ function Viewer({ items, index, onChange, onClose }) {
             {items.map((it, i) => (
               <button key={it.title} type="button" role="tab" aria-selected={i === index} aria-label={it.title}
                 onClick={() => onChange(i)}
-                style={{ backgroundImage: BACKDROPS[i % BACKDROPS.length] }}
-                className={`aspect-[3/4] overflow-hidden rounded-lg transition-all duration-300 ${i === index ? 'ring-2 ring-primary ring-offset-2 ring-offset-dark' : 'opacity-50 hover:opacity-100'}`}>
+                className={`${TONES[it.tone].bg} aspect-[3/4] overflow-hidden rounded-lg transition-all duration-300 ${i === index ? 'ring-2 ring-primary ring-offset-2 ring-offset-dark' : 'opacity-50 hover:opacity-100'}`}>
                 <Img src={it.src} alt="" sizes="60px" draggable={false} className="h-full w-full object-contain p-0.5" />
               </button>
             ))}
@@ -197,7 +173,7 @@ function Viewer({ items, index, onChange, onClose }) {
         </div>
 
         <button type="button" onClick={onClose} aria-label="Close"
-          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-dark shadow transition-colors hover:bg-primary">
+          className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-dark shadow transition-colors hover:bg-primary">
           <i className="fas fa-times" aria-hidden="true" />
         </button>
       </motion.div>

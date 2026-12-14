@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import manifest from '../../lib/image-manifest.json'
 
 /**
@@ -12,11 +13,15 @@ import manifest from '../../lib/image-manifest.json'
  * site's usual two-column layout: half the viewport on desktop, full width
  * on mobile. Pass a fixed value for small images, e.g. sizes="46px".
  *
- * A src that isn't in the manifest renders as a plain <img>.
+ * A src that isn't in the manifest renders as a plain <img>. A picture that
+ * fails to download is asked for again twice before it is left as it is.
  */
 export default function Img({ src, alt, sizes = '(min-width: 1024px) 50vw, 100vw', ...rest }) {
+  const [tries, setTries] = useState(0)
+  const retry = () => { if (tries < 2) setTimeout(() => setTries(tries + 1), 800 * (tries + 1)) }
+
   const meta = manifest[src]
-  if (!meta) return <img src={src} alt={alt} {...rest} />
+  if (!meta) return <img key={tries} src={src} alt={alt} onError={retry} {...rest} />
 
   const stem = src.replace(/\.[a-z]+$/i, '')
   const srcSet = [
@@ -27,9 +32,9 @@ export default function Img({ src, alt, sizes = '(min-width: 1024px) 50vw, 100vw
   return (
     // `contents` keeps <picture> out of layout, so the <img> sizes and
     // positions exactly as it did before it was wrapped.
-    <picture className="contents">
+    <picture key={tries} className="contents">
       <source type="image/webp" srcSet={srcSet} sizes={sizes} />
-      <img src={src} alt={alt} width={meta.w} height={meta.h} {...rest} />
+      <img src={src} alt={alt} width={meta.w} height={meta.h} onError={retry} {...rest} />
     </picture>
   )
 }

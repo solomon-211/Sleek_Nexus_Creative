@@ -10,12 +10,12 @@ const QUESTIONS = [
   {
     key: 'type', label: 'What are you building?', multi: false,
     options: [
-      { label: 'Simple Website', value: 'website', points: 1 },
-      { label: 'Web Application', value: 'webapp', points: 2 },
-      { label: 'Mobile App', value: 'mobile', points: 2 },
-      { label: 'E-Learning Platform', value: 'edtech', points: 2.5 },
-      { label: 'Enterprise System', value: 'enterprise', points: 3 },
-      { label: 'Not Sure Yet', value: 'unsure', points: 1 },
+      { label: 'Simple website', value: 'website', points: 1 },
+      { label: 'Web application', value: 'webapp', points: 2 },
+      { label: 'Mobile app', value: 'mobile', points: 2 },
+      { label: 'E-learning platform', value: 'edtech', points: 2.5 },
+      { label: 'Enterprise system', value: 'enterprise', points: 3 },
+      { label: 'Not sure yet', value: 'unsure', points: 1 },
     ],
   },
   {
@@ -29,20 +29,20 @@ const QUESTIONS = [
   {
     key: 'features', label: 'Any of these features needed?', multi: true,
     options: [
-      { label: 'Payments / E-Commerce', value: 'payments', points: 0.6 },
-      { label: 'User Accounts & Dashboards', value: 'accounts', points: 0.6 },
-      { label: 'Admin Panel', value: 'admin', points: 0.5 },
-      { label: 'API Integrations', value: 'api', points: 0.5 },
-      { label: 'Offline Support', value: 'offline', points: 0.6 },
+      { label: 'Payments / e-commerce', value: 'payments', points: 0.6 },
+      { label: 'User accounts & dashboards', value: 'accounts', points: 0.6 },
+      { label: 'Admin panel', value: 'admin', points: 0.5 },
+      { label: 'API integrations', value: 'api', points: 0.5 },
+      { label: 'Offline support', value: 'offline', points: 0.6 },
       { label: 'Multi-Language', value: 'i18n', points: 0.4 },
     ],
   },
   {
     key: 'timeline', label: "What's your ideal timeline?", multi: false,
     options: [
-      { label: 'ASAP — Rush It', value: 'rush', points: 0.3 },
+      { label: 'ASAP — rush it', value: 'rush', points: 0.3 },
       { label: '1–3 Months', value: 'normal', points: 0 },
-      { label: 'Flexible / 3+ Months', value: 'flexible', points: 0 },
+      { label: 'Flexible / 3+ months', value: 'flexible', points: 0 },
     ],
   },
 ]
@@ -119,11 +119,11 @@ export default function PricingEstimator() {
   }
 
   return (
-    <section className="py-16 sm:py-24">
+    <section id="find-package" className="scroll-mt-20 py-14 sm:py-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="text-center mb-10 sm:mb-12">
-          <p className="eyebrow">Not Sure Where to Start?</p>
-          <h2 className="section-title">Find Your Package in 30 Seconds</h2>
+          <p className="eyebrow">Not sure where to start?</p>
+          <h2 className="section-title">Find your package in 30 seconds</h2>
           <p className="section-subtitle">Answer a few quick questions and we'll point you to the right starting tier.</p>
         </div>
 
@@ -147,7 +147,7 @@ export default function PricingEstimator() {
                   transition={{ duration: 0.3, ease: 'easeOut' }}
                 >
                   <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2">Step {step + 1} of {QUESTIONS.length}{question.multi ? ' · Select any that apply' : ''}</p>
-                  <h3 className="text-xl sm:text-2xl font-heading font-black text-dark mb-6">{question.label}</h3>
+                  <h3 className="text-xl sm:text-2xl font-black font-heading text-dark mb-6">{question.label}</h3>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {question.options.map(opt => (
                       <button
@@ -155,12 +155,12 @@ export default function PricingEstimator() {
                         onClick={() => select(opt.value)}
                         className={`text-left px-4 py-3.5 rounded-xl border-2 text-sm font-semibold transition-all duration-200 flex items-center justify-between gap-2 ${
                           isSelected(opt.value)
-                            ? 'border-primary bg-primary/5 text-primary'
+                            ? 'border-primary bg-primary/5 text-dark'
                             : 'border-gray-200 text-dark-soft hover:border-primary/40 hover:bg-primary/[0.03]'
                         }`}
                       >
                         {opt.label}
-                        {isSelected(opt.value) && <i className="fas fa-check-circle" />}
+                        {isSelected(opt.value) && <i className="fas fa-check-circle text-primary" />}
                       </button>
                     ))}
                   </div>
@@ -180,38 +180,38 @@ export default function PricingEstimator() {
                   disabled={!canAdvance}
                   className="btn-primary disabled:opacity-40 disabled:pointer-events-none"
                 >
-                  {isLast ? 'See My Recommendation' : 'Next'}
+                  {isLast ? 'See my recommendation' : 'Next'}
                 </button>
               </div>
             </>
           ) : (
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
               <div className="text-center mb-6">
-                <span className="inline-flex items-center gap-2 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-4">
-                  <i className="fas fa-wand-magic-sparkles" /> Recommended For You
+                <span className="inline-flex items-center gap-2 bg-primary/10 text-[#A8420B] text-sm font-bold px-3 py-1.5 rounded-full mb-4">
+                  <i className="fas fa-wand-magic-sparkles" /> Recommended for you
                 </span>
                 <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
                   <i className={`fas ${recommended.icon} text-primary text-2xl`} />
                 </div>
-                <h3 className="text-2xl font-heading font-black text-dark mb-2">{recommended.label} Package</h3>
+                <h3 className="text-2xl font-black font-heading text-dark mb-2">{recommended.label} package</h3>
                 <p className="text-muted text-sm max-w-md mx-auto">{recommended.desc}</p>
               </div>
               <ul className="grid sm:grid-cols-2 gap-2 mb-6 max-w-lg mx-auto">
                 {recommended.features.slice(0, 6).map(f => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-muted">
+                  <li key={f} className="flex items-start gap-2 text-[0.95rem] text-muted">
                     <i className="fas fa-check text-primary text-xs mt-1 flex-shrink-0" /> {f}
                   </li>
                 ))}
               </ul>
-              <p className="text-center text-xs text-muted bg-gray-50 rounded-lg p-3 mb-6 max-w-md mx-auto">
+              <p className="text-center text-sm text-muted bg-gray-50 rounded-lg p-3 mb-6 max-w-md mx-auto">
                 <i className="fas fa-clock text-primary mr-1" /> Typical delivery: {recommended.timeline}
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
-                <Link to="/contact" className="btn-primary">Get a Precise Quote</Link>
-                <button onClick={scrollToPackage} className="btn-secondary">View Full Package Details</button>
+                <Link to="/contact" className="btn-primary">Get a precise quote</Link>
+                <button onClick={scrollToPackage} className="btn-secondary">View full package details</button>
               </div>
               <div className="text-center mt-6">
-                <button onClick={restart} className="text-sm text-muted hover:text-primary transition-colors">
+                <button onClick={restart} className="text-[0.95rem] text-muted hover:text-dark transition-colors">
                   <i className="fas fa-rotate-left mr-1.5" /> Start over
                 </button>
               </div>

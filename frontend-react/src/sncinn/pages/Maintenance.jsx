@@ -60,7 +60,7 @@ export default function Maintenance() {
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">{l.title}{l.rooms?.number && <span className="font-normal text-gray-500"> · Room {l.rooms.number}</span>}</p>
                   {l.description && <p className="text-sm text-gray-700">{l.description}</p>}
-                  <p className="text-xs text-gray-500">Reported {dateTime(l.created_at)}{l.resolved_at && ` · fixed ${dateTime(l.resolved_at)}`}{l.cost_usd != null && ` · cost ${usd(l.cost_usd)}`}</p>
+                  <p className="text-xs text-gray-500">Reported {dateTime(l.created_at)}{l.resolved_at &&` · fixed ${dateTime(l.resolved_at)}`}{l.cost_usd != null &&` · cost ${usd(l.cost_usd)}`}</p>
                 </div>
                 <Badge tone={PRIORITY[l.priority].tone}>{PRIORITY[l.priority].label}</Badge>
                 <Badge tone={l.status === 'resolved' ? 'green' : l.status === 'in_progress' ? 'yellow' : 'gray'}>{STATUS[l.status]}</Badge>
@@ -81,7 +81,7 @@ export default function Maintenance() {
           <ul className="divide-y divide-gray-100 text-sm">
             {schedules.data.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
-                <span><span className="font-semibold">{s.title}</span>{s.rooms?.number && ` · room ${s.rooms.number}`}<span className="block text-xs text-gray-500">Every {s.every_days} days · last done {day(s.last_done)}</span></span>
+                <span><span className="font-semibold">{s.title}</span>{s.rooms?.number &&` · room ${s.rooms.number}`}<span className="block text-xs text-gray-500">Every {s.every_days} days · last done {day(s.last_done)}</span></span>
                 <span className="flex items-center gap-2">
                   <Badge tone={s.next_due < today ? 'red' : s.next_due <= addDays(today, 7) ? 'orange' : 'gray'}>Next {day(s.next_due)}</Badge>
                   {can('owner', 'manager') && <Button size="sm" variant="ghost" icon="fa-trash-can" onClick={() => window.confirm(`Remove "${s.title}"?`) && act.run(() => write.deleteSchedule(s.id))}><span className="sr-only">Remove</span></Button>}

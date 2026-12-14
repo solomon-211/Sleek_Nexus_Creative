@@ -118,7 +118,7 @@ export function TwoStep() {
               <p className="break-all font-mono text-sm">{enrolling.secret}</p>
               <label className="mt-4 block text-sm font-semibold" htmlFor="mfa-code">6-digit code</label>
               <input id="mfa-code" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" maxLength={7} required
-                className="mt-1 h-11 w-40 rounded-xl border border-gray-300 px-3 font-mono text-lg tracking-widest focus:border-primary focus:ring-primary" />
+                className="mt-1 h-11 w-40 rounded-xl border border-gray-300 px-3 font-mono text-lg focus:border-primary focus:ring-primary" />
               <div className="mt-3 flex gap-2">
                 <Button type="submit" disabled={busy}>Turn on</Button>
                 <Button type="button" variant="ghost" disabled={busy} onClick={step(async () => { await supabase.auth.mfa.unenroll({ factorId: enrolling.id }); setEnrolling(null) })}>Cancel</Button>

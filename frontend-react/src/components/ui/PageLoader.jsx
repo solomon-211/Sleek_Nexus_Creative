@@ -14,7 +14,7 @@ export default function PageLoader() {
       <div className="relative">
         <div className="w-14 h-14 rounded-full border-[3px] border-primary/15 border-t-primary animate-spin" />
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-[0.6rem] font-black font-heading">
+          <span className="text-sm font-black font-heading">
             <span className="text-primary">S</span>
             <span className="text-accent">N</span>
             <span className="text-primary">C</span>

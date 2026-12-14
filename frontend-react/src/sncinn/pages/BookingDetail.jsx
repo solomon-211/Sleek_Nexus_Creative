@@ -79,7 +79,7 @@ export default function BookingDetail() {
                 {(folio.data?.payments ?? []).map((p) => (
                   <tr key={p.id} className="text-emerald-700">
                     <td className="px-5 py-3">Paid · {METHODS[p.method]}{p.reference && <span className="text-gray-500"> · {p.reference}</span>}
-                      <span className="block text-xs text-gray-500">{dateTime(p.created_at)}{p.currency === 'SSP' && ` · ${ssp(p.amount)} at ${Number(p.exchange_rate).toLocaleString()}`}</span></td>
+                      <span className="block text-xs text-gray-500">{dateTime(p.created_at)}{p.currency === 'SSP' &&` · ${ssp(p.amount)} at ${Number(p.exchange_rate).toLocaleString()}`}</span></td>
                     <td className="px-5 py-3 text-right font-semibold">−{usd(p.amount_usd)}</td>
                   </tr>
                 ))}

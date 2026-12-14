@@ -89,7 +89,7 @@
     color: #A8420B;
   }
   /* On navy the brand orange already reads well. */
-  .bg-dark .eyebrow { color: #FE7F2D; }
+  [class~='bg-dark'] .eyebrow { color: #FE7F2D; }
 
 
   .neo-panel {
@@ -115,54 +115,57 @@
     color: transparent;
   }
 
-  /* ── Bento grid cell — used in the services bento layout ── */
-  .bento-cell {
-    @apply bg-white rounded-[1.625rem] overflow-hidden transition duration-300 ease-out;
-    box-shadow: 0 1px 2px rgba(35,61,77,0.04), 0 10px 28px -14px rgba(35,61,77,0.18);
-  }
-  .bento-cell:hover {
-    box-shadow: 0 22px 44px -18px rgba(35,61,77,0.28);
-    transform: translateY(-3px);
-  }
-  .bento-cell:active { transform: scale(0.985); }
+  /* Home: the uneven grid of services. */
+  .bento-cell { @apply overflow-hidden rounded-3xl bg-white; }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-primary hover:bg-dark-soft text-[#1B2F3B] hover:text-white font-semibold px-6 py-3 rounded-lg transition duration-300 hover:-translate-y-0.5 shadow-[0_4px_14px_rgba(254,127,45,0.28)] hover:shadow-[0_10px_28px_rgba(35,61,77,0.35)] touch-manipulation;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-[#13232D] transition-colors duration-200 hover:bg-dark hover:text-white touch-manipulation;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold px-6 py-3 rounded-lg transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(254,127,45,0.3)] touch-manipulation;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-dark px-6 py-3 font-semibold text-dark transition-colors duration-200 hover:bg-dark hover:text-white touch-manipulation;
   }
   /* White button — the primary action when the background is navy or orange. */
   .btn-light {
-    @apply inline-flex items-center justify-center gap-2 bg-white text-dark hover:bg-gray-100 font-semibold px-6 py-3 rounded-lg transition duration-300 hover:-translate-y-0.5 shadow-[0_10px_28px_rgba(35,61,77,0.25)] touch-manipulation;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-dark transition-colors duration-200 hover:bg-dark hover:text-white touch-manipulation;
   }
+  /* A plain text link that leads onward. */
+  .text-link { @apply inline-flex items-center gap-2 py-2 font-semibold text-dark underline-offset-4 hover:underline; }
+  .text-link > i { @apply text-xs text-primary; }
+  /* Small pill for one thing a visitor can pick. */
+  .chip { @apply inline-block rounded-full bg-gray-100 px-3.5 py-2 text-[0.95rem] leading-tight text-dark transition-colors hover:bg-dark hover:text-white; }
   .section-title {
     @apply font-heading uppercase text-dark mb-4;
     font-weight: 900;
     font-size: clamp(min(2.25rem, 10vw), 4vw, 2.75rem);
     letter-spacing: -0.02em;
     line-height: 1.05;
+    text-wrap: balance;
   }
   /* Heading of the navy call-to-action that closes a page (see CtaBand). */
   .cta-heading {
     @apply font-heading uppercase text-white;
-    font-weight: 800;
+    font-weight: 900;
     font-size: clamp(min(2.25rem, 10vw), 5vw, 3.25rem);
     line-height: 1;
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
   .section-subtitle {
-    @apply text-muted text-base md:text-lg max-w-2xl mx-auto;
+    @apply text-muted text-base md:text-lg max-w-2xl;
+    text-wrap: pretty;
   }
 
-  /* Editorial display style — huge, black-weight, all-caps, tightly tracked.
-     Use for hero/page headlines that should land with impact. */
+  .text-center > .section-subtitle { @apply mx-auto; }
+
+  /* The largest headings: the home page and the other photo heroes. Page and
+     section titles are in capitals; everything smaller is sentence case. */
   .display-heading {
     @apply font-heading uppercase;
     font-weight: 900;
     font-size: clamp(min(2.5rem, 11vw), 5vw, 4rem);
     letter-spacing: -0.03em;
     line-height: 1.08;
+    text-wrap: balance;
   }
   .display-heading-sm {
     @apply font-heading uppercase;
@@ -170,42 +173,40 @@
     font-size: clamp(min(2.25rem, 10vw), 4.5vw, 3.25rem);
     letter-spacing: -0.02em;
     line-height: 1.05;
+    text-wrap: balance;
   }
   /* Small uppercase eyebrow label that sits above a display heading. */
   .section-label {
     @apply text-xs font-medium uppercase mb-3;
     letter-spacing: 0.15em;
   }
-  /* iOS-style card: large continuous corners, a frosted white surface with a
-     thin bright edge, soft layered shadow, and a slight press-in on tap. */
-  /* Cards (SNC and SNCInn): solid white, a hairline border and a clear
-     shadow, so they always stand out from the page behind them. */
+  /* Cards (SNC and SNCInn): solid white with a clear border and a small
+     shadow, so they stand out from the page without floating above it. */
   .card {
-    @apply rounded-[1.375rem] transition duration-300 ease-out;
+    @apply rounded-3xl transition duration-300 ease-out;
     background: #ffffff;
     border: 1px solid #DCE1E8;
-    box-shadow: 0 2px 4px rgba(16,24,40,0.06), 0 14px 36px rgba(16,24,40,0.14);
+    box-shadow: 0 1px 2px rgba(16,24,40,0.05), 0 6px 16px -8px rgba(16,24,40,0.12);
   }
   .card:hover {
     border-color: #C9D0DA;
-    box-shadow: 0 2px 4px rgba(16,24,40,0.06), 0 22px 50px rgba(16,24,40,0.20);
+    box-shadow: 0 1px 2px rgba(16,24,40,0.05), 0 12px 24px -12px rgba(16,24,40,0.22);
   }
   .card:active { transform: scale(0.985); }
   /* The same card for things people work inside (SNCInn dashboards): it does
      not move or lift when clicked. */
   .card-still {
-    @apply rounded-[1.375rem];
+    @apply rounded-3xl;
     background: #ffffff;
     border: 1px solid #DCE1E8;
-    box-shadow: 0 2px 4px rgba(16,24,40,0.06), 0 14px 36px rgba(16,24,40,0.14);
+    box-shadow: 0 1px 2px rgba(16,24,40,0.05), 0 6px 16px -8px rgba(16,24,40,0.12);
   }
   /* The orange icon tile with a white icon; -red for something overdue. */
   .icon-tile {
     @apply flex flex-shrink-0 items-center justify-center bg-primary text-white;
     border-radius: 28%;
-    box-shadow: 0 6px 14px -6px rgba(254,127,45,0.55);
   }
-  .icon-tile-red { background-color: #DC2626; box-shadow: 0 6px 14px -6px rgba(220,38,38,0.55); }
+  .icon-tile-red { background-color: #DC2626; }
   /* Every icon tile on the site (a centred flex box with the faint orange
      fill) reads as an iOS app icon: solid orange squircle, white glyph, soft
      lift. One rule, so no page can end up with the old style. */
@@ -213,9 +214,78 @@
     background-color: #FE7F2D;
     color: #ffffff;
     border-radius: 28%;
-    box-shadow: 0 6px 14px -6px rgba(254,127,45,0.55);
   }
   .bg-primary\/10.flex.items-center.justify-center > i { color: #ffffff; }
+
+  /* ── Navbar link: the page you are on has an orange line under it ── */
+  .nav-link { @apply relative block whitespace-nowrap px-2.5 py-2 text-[0.8125rem] font-medium uppercase text-dark/80 min-[1400px]:text-sm transition-colors hover:text-dark xl:px-3; }
+  .nav-link::after, .nav-line::after {
+    @apply absolute inset-x-2.5 -bottom-0.5 rounded-full bg-primary xl:inset-x-3;
+    content: ''; height: 3px;
+    transform: scaleX(0); transition: transform 0.2s ease-out;
+  }
+  .nav-line::after { bottom: -0.4rem; }
+  .nav-link.is-active { @apply text-dark; }
+  .nav-link:hover::after, .nav-link.is-active::after, .nav-line.is-active::after { transform: none; }
+  /* In the navy bar of services the line sits on the bar's bottom edge. */
+  .nav-link.on-navy { @apply flex items-center text-white/80 hover:text-white; }
+  .nav-link.on-navy.is-active { @apply text-white; }
+  .nav-link.on-navy::after { bottom: 0; border-radius: 3px 3px 0 0; }
+
+  /* ── Header search ── */
+  .search-field {
+    @apply flex h-12 w-full items-center rounded-full bg-gray-100 transition-colors;
+    border: 1.5px solid transparent;
+  }
+  /* In a small box "Search for" makes way, so the words typed out fit whole. */
+  .search-field { container-type: inline-size; }
+  @container (max-width: 18rem) {
+    .search-lead { width: 1rem; padding: 0; overflow: hidden; visibility: hidden; }
+  }
+  .search-field:hover { border-color: #C9D0DA; }
+  .search-field.is-open { @apply border-dark bg-white; }
+  .search-input {
+    @apply block h-full w-full border-0 bg-transparent py-0 pl-1.5 pr-2 font-semibold text-dark;
+    font-size: 1rem; /* 16px or more: iPhones zoom into smaller fields */
+  }
+  .search-input:focus { outline: none; box-shadow: none; }
+  .search-caret {
+    @apply ml-px inline-block bg-primary align-middle;
+    width: 2px; height: 1.15em;
+    animation: caret-blink 1.1s steps(1) infinite;
+  }
+
+  /* ── The green WhatsApp button in the corner (large screens) ── */
+  .whatsapp-button {
+    @apply fixed bottom-6 right-6 z-[9980] hidden items-center gap-3 rounded-2xl px-6 py-3.5 text-white lg:inline-flex;
+    background: #16A34A;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 5px rgba(37,211,102,0.28), 0 0 26px rgba(37,211,102,0.55);
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  .whatsapp-button:hover { background: #15803D; box-shadow: 0 0 0 7px rgba(37,211,102,0.32), 0 0 34px rgba(37,211,102,0.65); }
+
+  /* ── "What can we make for you?" ── */
+  .welcome-dialog {
+    @apply m-auto w-[calc(100%-1.5rem)] overflow-y-auto overscroll-contain rounded-[1.75rem] border-0 bg-white p-0 text-dark;
+    max-width: 68rem;
+    max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
+  .welcome-dialog[open] { animation: welcome-in 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+  .welcome-dialog::backdrop { background: rgba(19,35,45,0.6); }
+
+  /* ── Browser frame in a picture tile: the largest that fits whole ── */
+  .screen-fit { container-type: size; }
+  .screen-fit-frame { width: min(100cqw, calc((100cqh - 1rem) * 2.075)); }
+
+}
+
+@keyframes caret-blink { 50% { opacity: 0; } }
+@keyframes welcome-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) {
+  .search-caret, .welcome-dialog[open] { animation: none; }
 }
 
 @layer utilities {
@@ -277,6 +347,12 @@
   }
 }
 
+/* The navbar keeps both rows while scrolling on computers, so a jump to a
+   section stops a little lower than its own scroll margin. */
+@media (min-width: 1024px) and (min-height: 421px) {
+  html:has(.site-nav-rows) { scroll-padding-top: 3rem; }
+}
+
 /* Short windows (zoomed in to about 200% or more, or a phone on its side): bars
    fixed to the screen would cover most of it, so they scroll with the page, the
    bottom bar steps aside, and the menu opens at full length. */
@@ -285,8 +361,7 @@
   .site-nav-menu { max-height: none; overflow: visible; }
   .site-subnav { top: 0; }
   .site-action-bar { display: none; }
-  .site-search { padding-top: 0.75rem; }
-  .site-search ul { max-height: none; }
+  .whatsapp-button { display: none; }
 }
 
 /* SNCInn: printing the in-room QR code sheet prints only the sheet. */
@@ -338,3 +413,8 @@
    Its <source> must not count as a box either, or a flex row's gap is added
    before the picture (the footer logo sat 12px right of the text below it). */
 picture.contents > source { display: none; }
+
+/* On navy the buttons turn white when pointed at; navy on navy would vanish.
+   (Attribute selectors: a .bg-dark rule here would clash with @apply bg-dark.) */
+[class~='bg-dark'] .btn-primary:hover, [class~='bg-dark'] .btn-light:hover { background-color: #FFFFFF; color: #233D4D; }
+[class~='bg-dark'] [class~='bg-white'] .btn-primary:hover { background-color: #233D4D; color: #FFFFFF; }

@@ -42,7 +42,7 @@ function Sidebar({ counts, collapsed = false, onToggle, onNavigate }) {
                 return (
                   <li key={p.key}>
                     <NavLink to={p.path} end={p.end} onClick={onNavigate} title={collapsed ? p.label : undefined}
-                      className={({ isActive }) => `group relative flex items-center rounded-lg py-2.5 text-sm uppercase transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.08] font-semibold text-primary' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}`}>
+                      className={({ isActive }) => `group relative flex items-center rounded-lg py-2.5 text-sm transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.08] font-semibold text-primary' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}`}>
                       {({ isActive }) => (
                         <>
                           {isActive && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary" aria-hidden="true" />}
@@ -77,7 +77,7 @@ function Sidebar({ counts, collapsed = false, onToggle, onNavigate }) {
           </button>
         )}
         <button type="button" onClick={() => signOut()} title={collapsed ? (isDemo ? 'Exit demo' : 'Sign out') : undefined}
-          className={`flex w-full items-center rounded-lg py-2.5 text-sm font-semibold uppercase text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200 ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
+          className={`flex w-full items-center rounded-lg py-2.5 text-sm font-semibold text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200 ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
           <LogOut size={collapsed ? 19 : 18} aria-hidden="true" />
           {collapsed ? <span className="sr-only">{isDemo ? 'Exit demo' : 'Sign out'}</span> : (isDemo ? 'Exit demo' : 'Sign out')}
         </button>
@@ -170,7 +170,7 @@ export default function TenantShell() {
               </label>
             )}
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
-              <Link to="/sncinn/stay/book" className="btn-primary h-11 whitespace-nowrap px-4 py-0 text-sm uppercase max-sm:!hidden">
+              <Link to="/sncinn/stay/book" className="btn-primary h-11 whitespace-nowrap px-4 py-0 text-sm max-sm:!hidden">
                 <CalendarPlus size={17} aria-hidden="true" /> Book a stay
               </Link>
               <ProfileMenu name={name} />
@@ -204,7 +204,7 @@ export default function TenantShell() {
             const count = p.count ? counts[p.count] : 0
             return (
               <NavLink key={k} to={p.path} end={p.end}
-                className={({ isActive }) => `relative flex flex-col items-center gap-1 py-2.5 text-[0.7rem] font-semibold ${isActive ? 'text-primary' : 'text-white/60'}`}>
+                className={({ isActive }) => `relative flex flex-col items-center gap-1 py-2.5 text-xs font-semibold ${isActive ? 'text-primary' : 'text-white/60'}`}>
                 <Icon size={20} aria-hidden="true" />
                 {short}
                 {count > 0 && <span className="absolute right-[28%] top-1.5 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />}

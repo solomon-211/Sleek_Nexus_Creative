@@ -31,3 +31,19 @@ export const socials = [
   { label: 'Instagram', icon: 'fa-instagram',   href: 'https://www.instagram.com/sleek_nexus_creative' },
   { label: 'WhatsApp',  icon: 'fa-whatsapp',    href: whatsappUrl() },
 ]
+
+// Office hours in Juba time (UTC+2). Returns { open, row }: row is today's line
+// in `officeHours`.
+export const officeHours = [
+  ['Monday – Friday', '9:00 AM – 6:00 PM'],
+  ['Saturday', '10:00 AM – 4:00 PM'],
+  ['Sunday', 'Closed'],
+]
+export function officeStatus(now = new Date()) {
+  const juba = new Date(now.getTime() + 2 * 60 * 60 * 1000)
+  const day = juba.getUTCDay() // 0 = Sunday
+  const hour = juba.getUTCHours() + juba.getUTCMinutes() / 60
+  if (day === 0) return { open: false, row: 2 }
+  if (day === 6) return { open: hour >= 10 && hour < 16, row: 1 }
+  return { open: hour >= 9 && hour < 18, row: 0 }
+}
