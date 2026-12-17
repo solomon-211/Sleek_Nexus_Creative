@@ -62,10 +62,12 @@
      Use these instead of re-typing the utilities, so pages can't drift. */
   .container-page {
     @apply mx-auto px-4 sm:px-6 lg:px-10;
-    max-width: 1280px;
+    /* Grows with the screen so wide monitors have no large empty sides,
+       up to a limit so lines of text stay readable. */
+    max-width: clamp(1280px, 90vw, 1640px);
   }
   /* The navigation bars hold more side by side, so they run a little wider. */
-  .container-page.container-wide { max-width: 1440px; }
+  .container-page.container-wide { max-width: clamp(1440px, 94vw, 1760px); }
   /* Label above a photo-hero headline: short orange rule, then text. */
   .hero-eyebrow {
     @apply text-accent text-xs font-bold uppercase tracking-widest mb-4 flex items-center gap-3;
