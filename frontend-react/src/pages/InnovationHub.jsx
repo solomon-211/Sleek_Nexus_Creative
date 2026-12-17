@@ -139,7 +139,7 @@ export default function InnovationHub() {
       <SEO {...pageSeo['/innovation-hub']} />
 
       {/* ── HERO ──────────────────────────────────────────────────────── */}
-      <section className="relative min-h-[85vh] flex items-center overflow-hidden bg-dark">
+      <section className="relative min-h-[70vh] flex items-center overflow-hidden bg-dark">
         {/* Static background photo — swap HUB_HERO_IMAGE (top of this file) to change it */}
         <Img
           src={HUB_HERO_IMAGE}
@@ -154,7 +154,7 @@ export default function InnovationHub() {
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-dark via-dark/85 to-dark/50" />
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-dark/80 via-transparent to-dark/30" />
 
-        <div className="relative container-page py-20 sm:py-28 w-full">
+        <div className="relative container-page py-16 sm:py-20 w-full">
           <div className="max-w-4xl">
             <motion.div variants={fadeUp} initial="hidden" animate="show" transition={{ duration: 0.85 }}>
               <p className="hero-eyebrow">SNC Innovation Hub</p>
@@ -162,17 +162,17 @@ export default function InnovationHub() {
                 <span className="text-white">Technology &amp; Innovation</span>{' '}
                 <span className="text-accent">Hub</span>
               </h1>
-              <p className="text-white/75 text-lg leading-relaxed mb-8 max-w-2xl">
+              <p className="text-white/80 text-base sm:text-[1.0625rem] leading-relaxed mb-8 max-w-2xl">
                 Based in Juba, South Sudan, building digital products, delivering software solutions, and driving transformation for organizations at home and abroad, aligned with the UN Sustainable Development Goals.
               </p>
               <div className="flex flex-wrap gap-4">
                 <MagneticButton>
-                  <Link to="/get-started" className="btn-primary text-base px-7 py-3.5">
+                  <Link to="/get-started" className="btn-primary ">
                     Start a project
                   </Link>
                 </MagneticButton>
                 <MagneticButton>
-                  <a href="#vision" className="btn-secondary border-white text-white hover:bg-white hover:text-dark text-base px-7 py-3.5">
+                  <a href="#vision" className="btn-secondary border-white text-white hover:bg-white hover:text-dark ">
                     Explore the Hub
                   </a>
                 </MagneticButton>
@@ -183,14 +183,14 @@ export default function InnovationHub() {
       </section>
 
       {/* ── VISION STATEMENT ─────────────────────────────────────────────── */}
-      <section id="vision" className="relative overflow-hidden bg-gray-50 py-14 sm:py-20 scroll-mt-20">
+      <section id="vision" className="relative overflow-hidden bg-gray-50 py-12 sm:py-16 scroll-mt-20">
         <div className="relative container-page text-center">
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.8 }}>
             <p className="eyebrow">Our vision</p>
             <h2 className="section-title mb-6">
               Built in Juba. Built for anywhere.
             </h2>
-            <p className="rounded-3xl border border-gray-200 bg-white p-6 text-left text-dark-soft text-lg leading-relaxed sm:p-8">
+            <p className="rounded-3xl border border-gray-200 bg-white p-6 text-left text-dark-soft leading-relaxed sm:p-8">
               Sleek Nexus Creative is based in Juba, South Sudan, and that's where our engineering discipline comes from: building for real bandwidth constraints, real device limitations, and real infrastructure gaps. But our work isn't limited to South Sudan. We design and ship digital products for organizations across the region and internationally, bringing that same reliability-first standard to every client, wherever they're based.
             </p>
           </motion.div>
@@ -223,9 +223,9 @@ export default function InnovationHub() {
       </section>
 
       {/* ── SDGs SECTION ──────────────────────────────────────────────── */}
-      <section className="py-14 sm:py-20 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Global alignment</p>
             <h2 className="section-title">SDGs we are addressing</h2>
             <p className="section-subtitle">
@@ -258,16 +258,16 @@ export default function InnovationHub() {
       </section>
 
       {/* ── INNOVATION IN ACTION — real, live proof points ───────────────── */}
-      <section className="py-14 sm:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Not just a vision</p>
             <h2 className="section-title">Innovation in action</h2>
             <p className="section-subtitle">This isn't only a plan. It's already producing real, working platforms today.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-7">
             {flagshipProjects.map(({ badge, icon, title, desc, cta, href, to }, i) => (
-              <motion.div key={title} className="card p-8" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.12 }}>
+              <motion.div key={title} className="card p-7" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.12 }}>
                 <span className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-5 ${badge === 'Live now' ? 'bg-dark text-white' : 'bg-primary/10 text-[#A8420B]'}`}>
                   {badge === 'Live now' && <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />}
                   {badge}
@@ -275,7 +275,7 @@ export default function InnovationHub() {
                 <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-5">
                   <i className={`fas ${icon} text-primary text-2xl`} />
                 </div>
-                <h3 className="text-2xl font-black font-heading text-dark mb-3">{title}</h3>
+                <h3 className="text-xl font-bold font-heading text-dark mb-3">{title}</h3>
                 <p className="text-muted leading-relaxed mb-6">{desc}</p>
                 {href ? (
                   <a href={href} target="_blank" rel="noopener noreferrer" className="text-link">
@@ -293,7 +293,7 @@ export default function InnovationHub() {
       </section>
 
       {/* ── WORK FROM ANYWHERE — remote collaboration, globe on desktop ──── */}
-      <section className="py-14 sm:py-20 bg-white overflow-hidden">
+      <section className="py-12 sm:py-16 bg-white overflow-hidden">
         <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
@@ -328,9 +328,9 @@ export default function InnovationHub() {
       </section>
 
       {/* ── WAYS TO GET INVOLVED — the Hub serves more than just clients ── */}
-      <section className="py-14 sm:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Who the Hub is for</p>
             <h2 className="section-title">Ways to get involved</h2>
             <p className="section-subtitle">The Hub is built for more than clients. Here's how different people engage with it.</p>
@@ -356,9 +356,9 @@ export default function InnovationHub() {
            Matches the visible-content-must-back-structured-data rule noted in
            index.html: this page's FAQPage JSON-LD (see pageSeo['/innovation-hub'])
            needs real rendered FAQ content, not just schema. */}
-      <section className="py-14 sm:py-20 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Questions</p>
             <h2 className="section-title">About the Innovation Hub</h2>
           </div>

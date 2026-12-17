@@ -27,7 +27,7 @@ export default function PageHeader({ label, title, desc, breadcrumb, actions, co
   const hasVideo = dark && video
   return (
     <section
-      className={`relative overflow-hidden ${dark ? 'bg-noise bg-dark text-white' : 'border-b border-gray-200 bg-gray-50'} ${hasVideo ? 'py-16 md:py-24' : compact ? 'py-10 md:py-12' : 'py-12 md:py-16'}`}
+      className={`relative overflow-hidden ${dark ? 'bg-noise bg-dark text-white' : 'border-b border-gray-200 bg-gray-50'} ${hasVideo ? 'py-14 md:py-20' : compact ? 'py-10 md:py-12' : 'py-12 md:py-14'}`}
       aria-label={`${title} page header`}
     >
       {hasVideo && (
@@ -58,9 +58,9 @@ export default function PageHeader({ label, title, desc, breadcrumb, actions, co
             ))}
           </nav>
         )}
-        {label && !breadcrumb && <p className={`mb-3 text-sm font-bold uppercase tracking-widest ${dark ? 'text-accent' : 'text-[#A8420B]'}`}>{label}</p>}
-        <h1 className={`font-heading font-black uppercase leading-[0.95] text-balance mx-auto max-w-4xl ${dark ? 'text-white' : 'text-dark'}`} style={{ fontSize: 'clamp(min(2.5rem, 10vw), 5.5vw, 3.5rem)', letterSpacing: '-0.02em' }}>{title}</h1>
-        {desc && <p className={`mx-auto mt-4 max-w-2xl text-pretty leading-relaxed text-base md:text-lg ${dark ? 'text-white/85' : 'text-muted'}`}>{desc}</p>}
+        {label && !breadcrumb && <p className={`mb-3 text-xs font-bold uppercase tracking-widest ${dark ? 'text-accent' : 'text-[#A8420B]'}`}>{label}</p>}
+        <h1 className={`font-heading font-extrabold uppercase leading-[1.02] text-balance mx-auto max-w-4xl ${dark ? 'text-white' : 'text-dark'}`} style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', letterSpacing: '-0.02em' }}>{title}</h1>
+        {desc && <p className={`mx-auto mt-4 max-w-2xl text-pretty leading-relaxed text-base ${dark ? 'text-white/85' : 'text-muted'}`}>{desc}</p>}
         {children}
         {actions && <div className="mt-6 flex flex-wrap justify-center gap-3">{actions}</div>}
       </div>

@@ -128,7 +128,7 @@ export default function About() {
       </PageHeader>
 
       {/* Mission & Vision */}
-      <section className="relative overflow-hidden py-14 sm:py-20">
+      <section className="relative overflow-hidden py-12 sm:py-16">
         <div className="absolute inset-0 bg-motif opacity-[0.05] pointer-events-none" />
         <div className="relative container-page">
           <div className="grid md:grid-cols-2 gap-8 mb-16">
@@ -137,7 +137,7 @@ export default function About() {
               <div className="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-5">
                 <i className="fas fa-bullseye text-white text-xl" />
               </div>
-              <h2 className="text-xl md:text-2xl font-heading font-black uppercase mb-3">Our mission</h2>
+              <h2 className="text-xl font-heading font-extrabold uppercase mb-3">Our mission</h2>
               <p className="opacity-90 leading-relaxed">To help businesses, organizations and institutions grow through digital solutions, branding and marketing that improve how they work, widen their reach and build lasting trust with their customers, and to give young high school graduates the foundational digital skills for a smooth transition into college and higher education.</p>
             </motion.div>
             <motion.div className="bg-dark text-white rounded-2xl p-7 sm:p-10"
@@ -145,7 +145,7 @@ export default function About() {
               <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center mb-5">
                 <i className="fas fa-eye text-accent text-xl" />
               </div>
-              <h2 className="text-xl md:text-2xl font-heading font-black uppercase mb-3">Our vision</h2>
+              <h2 className="text-xl font-heading font-extrabold uppercase mb-3">Our vision</h2>
               <p className="text-white/70 leading-relaxed">To prove that first-rate technology can be built from Juba, where local talent creates products that compete globally, schools and institutions run on systems built by people who understand their reality, and "Built in South Sudan" becomes a mark of excellence recognized far beyond our borders.</p>
             </motion.div>
           </div>
@@ -167,9 +167,9 @@ export default function About() {
       </section>
 
       {/* Timeline */}
-      <section className="py-14 sm:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Our story so far</p>
             <h2 className="section-title">Where we've been</h2>
             <p className="section-subtitle">Every milestone represents a commitment kept to the people of South Sudan.</p>
@@ -188,7 +188,7 @@ export default function About() {
                   <span className={`relative inline-block text-xs font-black tracking-wide px-3 py-1.5 rounded-full text-white mb-4 ${color}`}>
                     {year}
                   </span>
-                  <h3 className="relative font-heading font-black text-dark text-2xl mb-2">{title}</h3>
+                  <h3 className="relative font-heading font-bold text-dark text-xl mb-2">{title}</h3>
                   <p className="relative text-muted text-sm leading-relaxed">{desc}</p>
                 </div>
               </motion.div>
@@ -203,7 +203,7 @@ export default function About() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {companyStats.map(({ value, suffix, label }) => (
               <div key={label}>
-                <div className="text-4xl font-heading font-black mb-1">
+                <div className="text-3xl font-heading font-extrabold mb-1">
                   {value}{suffix}
                 </div>
                 <div className="text-white text-[0.95rem] font-medium">{label}</div>
@@ -214,9 +214,9 @@ export default function About() {
       </section>
 
       {/* Core Values */}
-      <section className="pattern-soft py-14 sm:py-20 bg-gray-100">
+      <section className="pattern-soft py-12 sm:py-16 bg-gray-100">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">What we stand for</p>
             <h2 className="section-title">Core values</h2>
             <p className="section-subtitle">Six principles that shape every project, every hire, and every line of code we write.</p>
@@ -240,9 +240,9 @@ export default function About() {
 
       {/* Team — local preview only, until switched on (see SHOW_TEAM above) */}
       {SHOW_TEAM && (
-      <section className="py-14 sm:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">The people behind the work</p>
             <h2 className="section-title">Our team</h2>
             <p className="section-subtitle">The people driving technology and impact across South Sudan.</p>

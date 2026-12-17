@@ -28,7 +28,7 @@ export default function Work() {
       />
 
       {/* Live products — one navy panel each, mirrored so the page alternates */}
-      <section className="pattern-soft py-14 sm:py-20 bg-gray-50">
+      <section className="pattern-soft py-12 sm:py-16 bg-gray-50">
         <div className="container-page space-y-8 sm:space-y-10">
           <div className="text-center mb-2 sm:mb-4">
             <p className="eyebrow">Our own products</p>
@@ -116,9 +116,9 @@ export default function Work() {
       </section>
 
       {/* Brand & identity work */}
-      <section id="design" className="scroll-mt-20 py-14 sm:py-20">
+      <section id="design" className="scroll-mt-20 py-12 sm:py-16">
         <div className="container-page">
-          <motion.div className="text-center mb-10 sm:mb-12" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+          <motion.div className="text-center mb-8 sm:mb-10" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
             <p className="eyebrow">Brand &amp; identity</p>
             <h2 className="section-title">Design work</h2>
             <p className="section-subtitle">Logos, clothing and print from our design team. Pick any piece to see it full size.</p>
@@ -161,7 +161,7 @@ export default function Work() {
       </section>
 
       {/* Next steps — links onward rather than repeating other pages */}
-      <section className="py-14 sm:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
           <motion.div
             className="grid sm:grid-cols-3 gap-6"

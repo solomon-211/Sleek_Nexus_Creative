@@ -66,13 +66,13 @@ export default function Contact() {
       />
 
       {/* Contact Form + Info */}
-      <section className="py-14 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="container-page">
           <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
 
             {/* Form */}
             <motion.div className="lg:col-span-3 card p-5 sm:p-8" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5 }}>
-              <h2 className="text-2xl md:text-3xl font-black uppercase font-heading text-dark mb-2">Send us a message</h2>
+              <h2 className="text-xl md:text-2xl font-extrabold uppercase font-heading text-dark mb-2">Send us a message</h2>
               <p className="text-muted mb-6">Fill out the form below and we'll get back to you within 24 hours.</p>
 
               {status === 'success' && (
@@ -154,7 +154,7 @@ export default function Contact() {
             {/* Info */}
             <motion.div className="lg:col-span-2 space-y-6" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }}>
               <div>
-                <h2 className="text-2xl md:text-3xl font-black uppercase font-heading text-dark mb-2">Contact information</h2>
+                <h2 className="text-xl md:text-2xl font-extrabold uppercase font-heading text-dark mb-2">Contact information</h2>
                 <p className="text-muted mb-6">Reach out to us through any of these channels.</p>
                 <div className="space-y-4">
                   {[
@@ -217,9 +217,9 @@ export default function Contact() {
       </section>
 
       {/* FAQs */}
-      <section id="questions" className="scroll-mt-20 py-14 sm:py-20 bg-gray-50">
+      <section id="questions" className="scroll-mt-20 py-12 sm:py-16 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Questions</p>
             <h2 className="section-title">Frequently asked questions</h2>
             <p className="section-subtitle">Find answers to common questions about our services and process.</p>

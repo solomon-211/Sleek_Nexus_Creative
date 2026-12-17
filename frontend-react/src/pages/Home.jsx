@@ -94,7 +94,7 @@ export default function Home() {
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-dark via-dark/80 to-dark/30" />
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-dark/80 via-transparent to-dark/30" />
 
-        <div className="relative container-page py-12 sm:py-16 lg:py-24">
+        <div className="relative container-page py-12 sm:py-16 lg:py-20">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <motion.div variants={fadeUp} initial="hidden" animate="show" transition={{ duration: 0.8 }}>
               <p className="hero-eyebrow">Based in Juba, South Sudan</p>
@@ -110,15 +110,15 @@ export default function Home() {
                   )],
                 ]} />
               </h1>
-              <p className="text-white/90 text-base sm:text-lg leading-relaxed mb-7 sm:mb-8">
+              <p className="text-white/90 text-base sm:text-[1.0625rem] leading-relaxed mb-7 sm:mb-8">
                 Bring us the problem slowing your organization down: paper records, customers you can't reach online, systems that fail when the network drops. We'll design, build, and launch the website, app, or platform that fixes it, train your team to run it, and stay with you after launch.
               </p>
               <div className="flex flex-wrap gap-3">
                 <MagneticButton>
-                  <Link to="/get-started" className="text-base btn-primary">Start your project</Link>
+                  <Link to="/get-started" className="btn-primary">Start your project</Link>
                 </MagneticButton>
                 <MagneticButton>
-                  <Link to="/services" className="text-base btn-secondary border-white text-white hover:bg-white hover:text-dark">View our services</Link>
+                  <Link to="/services" className="btn-secondary border-white text-white hover:bg-white hover:text-dark">View our services</Link>
                 </MagneticButton>
               </div>
             </motion.div>
@@ -149,7 +149,7 @@ export default function Home() {
       </section>
 
       {/* ── Orbital Stats ── */}
-      <section className="pattern-clear py-12 sm:py-16 bg-gray-50 overflow-hidden">
+      <section className="pattern-clear py-10 sm:py-12 bg-gray-50 overflow-hidden">
         <div className="container-page">
           <motion.div
             className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center"
@@ -161,7 +161,7 @@ export default function Home() {
                 <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-3">
                   <i className={`fas ${icon} text-primary text-xl`} />
                 </div>
-                <strong className="block text-3xl sm:text-4xl font-black font-heading text-dark mb-1">
+                <strong className="block text-2xl sm:text-3xl font-extrabold font-heading text-dark mb-1">
                   {value}{suffix}
                 </strong>
                 <span className="text-xs font-bold uppercase tracking-widest text-muted">{label}</span>
@@ -172,9 +172,9 @@ export default function Home() {
       </section>
 
       {/* ── Bento Services Grid ── */}
-      <section className="py-14 sm:py-20 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="container-page">
-          <motion.div className="text-center mb-10 sm:mb-12" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+          <motion.div className="text-center mb-8 sm:mb-10" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
             <p className="eyebrow">What we do</p>
             <h2 className="section-title">Our services</h2>
             <p className="section-subtitle mx-auto">From concept to launch, we design systems that solve real operational and community problems.</p>
@@ -201,7 +201,7 @@ export default function Home() {
                   <i className="fas fa-code text-2xl" />
                 </div>
                 <div>
-                  <h3 className="font-heading font-black text-2xl min-[360px]:text-3xl lg:text-5xl uppercase leading-none text-white mb-3">Software<br />development</h3>
+                  <h3 className="font-heading font-bold text-xl min-[360px]:text-3xl lg:text-5xl uppercase leading-none text-white mb-3">Software<br />development</h3>
                   <p className="text-white/85 text-sm leading-relaxed mb-5 max-w-sm">Systems shaped around how your organization actually works.</p>
                   <RevealLink to="/services#software-dev" className="inline-flex items-center gap-2 text-accent font-bold text-sm after:absolute after:inset-0">
                     Explore
@@ -247,7 +247,7 @@ export default function Home() {
                   <i className="fas fa-laptop-code text-accent text-xl" />
                 </div>
                 <div className="flex-1 min-w-0 max-w-full">
-                  <h3 className="font-heading font-black text-xl min-[360px]:text-2xl uppercase leading-tight text-dark mb-1">IT consulting &amp; digital transformation</h3>
+                  <h3 className="font-heading font-extrabold text-xl uppercase leading-tight text-dark mb-1">IT consulting &amp; digital transformation</h3>
                   <p className="text-muted text-sm">Clear advice on what to build, what to buy, and what to leave alone.</p>
                 </div>
                 <RevealLink to="/services#consulting" className="text-sm font-semibold btn-secondary flex-shrink-0">
@@ -273,7 +273,7 @@ export default function Home() {
 
       {/* What the grid above leaves out, on solid colour. The row moves by
           itself and stops while someone points at it. */}
-      <section className="bg-white pb-14 sm:pb-20">
+      <section className="bg-white pb-12 sm:pb-16">
         <div className="container-page mb-10 text-center sm:mb-12">
           <h2 className="section-title">Branding, clothing and print</h2>
           <p className="section-subtitle mx-auto">The same team also makes what people see, hold and wear.</p>
@@ -296,7 +296,7 @@ export default function Home() {
       </section>
 
       {/* About Preview */}
-      <section className="bg-gray-50 py-14 sm:py-20">
+      <section className="bg-gray-50 py-12 sm:py-16">
         <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <motion.div variants={fadeLeft} initial="hidden" whileInView="show" viewport={{ once: true }}>
@@ -322,9 +322,9 @@ export default function Home() {
       </section>
 
       {/* How we work — process steps */}
-      <section className="py-14 sm:py-20 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Our process</p>
             <h2 className="section-title">How we work</h2>
             <p className="section-subtitle mx-auto">A clear, structured process from your first message to a live product.</p>
@@ -348,7 +348,7 @@ export default function Home() {
       </section>
 
       {/* Live products — proof, before the testimonials */}
-      <section className="relative overflow-hidden py-14 sm:py-20 bg-dark text-white">
+      <section className="relative overflow-hidden py-12 sm:py-16 bg-dark text-white">
         <div className="relative container-page">
           <div className="grid lg:grid-cols-5 gap-10 lg:gap-14 items-center">
             <motion.div className="lg:col-span-2" variants={fadeLeft} initial="hidden" whileInView="show" viewport={{ once: true }}>
@@ -401,7 +401,7 @@ export default function Home() {
       </section>
 
       {/* Recent design work: six pieces that take turns being large */}
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-white py-12 sm:py-16">
         <div className="container-page">
           <div className="mb-10 text-center sm:mb-12">
             <p className="eyebrow">New work</p>
@@ -414,9 +414,9 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-14 sm:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Client stories</p>
             <h2 className="section-title">What our clients say</h2>
             <p className="section-subtitle mx-auto">Trusted by businesses, schools, and organizations across South Sudan.</p>
@@ -445,9 +445,9 @@ export default function Home() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="pattern-soft py-14 sm:py-20 bg-gray-100">
+      <section className="pattern-soft py-12 sm:py-16 bg-gray-100">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Why SNC</p>
             <h2 className="section-title">Why choose us</h2>
             <p className="section-subtitle mx-auto">We're based here, we understand the context, and we stay involved after launch.</p>

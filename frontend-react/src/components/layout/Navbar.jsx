@@ -171,7 +171,7 @@ export default function Navbar() {
       }`}
     >
       {/* ── Row 1 ── */}
-      <div className="container-page flex h-[4.5rem] items-center gap-2 lg:h-[4.75rem] lg:gap-4 lg:max-xl:gap-3 lg:max-xl:px-6">
+      <div className="container-page container-wide flex h-[4.5rem] items-center gap-2 lg:h-[4.75rem] lg:gap-4 lg:max-xl:gap-3 lg:max-xl:px-6">
         <Link to="/" className="mr-auto flex min-w-0 flex-shrink-0 items-center gap-2 sm:gap-3" aria-label="Sleek Nexus Creative, home">
           <Img src="/images/snc-mark.png" alt="" sizes="96px" loading="eager" className="h-[1.625rem] xl:h-[1.875rem] w-auto flex-shrink-0 object-contain" />
           {/* The full name, always on one line; it only gets smaller on narrow phones. */}
@@ -236,7 +236,7 @@ export default function Navbar() {
         <div className="container-page h-[3.75rem] lg:hidden"><SearchBox autoFocus={searchRow} /></div>
       )}
       <div className="hidden bg-[#13232D] lg:block">
-        <div className="container-page flex h-12 items-stretch justify-between gap-4 lg:max-xl:px-6">
+        <div className="container-page container-wide flex h-12 items-stretch justify-between gap-4 lg:max-xl:px-6">
           <ul className="-ml-2.5 flex items-stretch xl:-ml-3">
             {catalog.map((g) => (
               <li key={g.id} className="flex">
@@ -269,7 +269,7 @@ export default function Navbar() {
             onPointerEnter={() => clearTimeout(timer.current)}
             className="absolute inset-x-0 top-full hidden max-h-[calc(100vh-8rem)] overflow-y-auto rounded-b-3xl bg-white shadow-[0_24px_40px_-24px_rgba(19,35,45,0.4)] lg:block"
           >
-            <div className="container-page py-8 lg:max-xl:px-6">
+            <div className="container-page container-wide py-8 lg:max-xl:px-6">
               {panel === ALL ? <AllPanel /> : group && <GroupPanel key={group.id} group={group} />}
             </div>
           </motion.div>

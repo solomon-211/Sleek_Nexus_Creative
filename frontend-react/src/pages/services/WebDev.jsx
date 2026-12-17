@@ -25,7 +25,7 @@ export default function WebDev() {
       <SEO {...pageSeo['/services/web-dev']} />
       <PageHeader label="Services" title="Web development" desc="Fast, secure websites and web applications engineered around your goals and built to perform for every visitor, on every device, wherever they are." />
 
-      <section className="py-14 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5 }}>
@@ -51,9 +51,9 @@ export default function WebDev() {
       </section>
 
       {/* Process */}
-      <section className="pattern-soft py-14 sm:py-20 bg-gray-50">
+      <section className="pattern-soft py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">How we work</p>
             <h2 className="section-title">Our development process</h2>
           </div>

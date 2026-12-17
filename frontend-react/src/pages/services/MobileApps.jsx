@@ -23,7 +23,7 @@ export default function MobileApps() {
       <SEO {...pageSeo['/services/mobile-apps']} />
       <PageHeader label="Services" title="Mobile app development" desc="Native and cross-platform mobile apps that are lightweight, work offline, and are ready for real users from the first release." />
 
-      <section className="py-14 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5 }}>
@@ -48,9 +48,9 @@ export default function MobileApps() {
         </div>
       </section>
 
-      <section className="pattern-soft py-14 sm:py-20 bg-gray-50">
+      <section className="pattern-soft py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Built for real conditions</p>
             <h2 className="section-title">Key capabilities</h2>
           </div>

@@ -51,7 +51,7 @@ function ScoreRing({ score, color }) {
         />
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-heading font-black text-2xl leading-none text-dark">{score}</span>
+        <span className="font-heading font-bold text-xl leading-none text-dark">{score}</span>
         <span className="text-muted text-xs font-semibold">/ 100</span>
       </span>
     </div>

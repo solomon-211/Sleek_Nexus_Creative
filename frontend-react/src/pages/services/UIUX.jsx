@@ -23,7 +23,7 @@ export default function UIUX() {
       <SEO {...pageSeo['/services/ui-ux']} />
       <PageHeader label="Services" title="UI/UX design" desc="Human-centered design that makes digital products intuitive, accessible, and built for your users, not just aesthetics." />
 
-      <section className="py-14 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }}>
@@ -48,9 +48,9 @@ export default function UIUX() {
         </div>
       </section>
 
-      <section className="pattern-soft py-14 sm:py-20 bg-gray-50">
+      <section className="pattern-soft py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Our approach</p>
             <h2 className="section-title">Design principles we live by</h2>
           </div>

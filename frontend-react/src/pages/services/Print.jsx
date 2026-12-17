@@ -26,7 +26,7 @@ const steps = [
 function Range({ id, title, desc, flip }) {
   const g = group(id)
   return (
-    <section id={id} className={`scroll-mt-20 py-14 sm:py-20 ${flip ? 'bg-gray-50' : 'bg-white'}`}>
+    <section id={id} className={`scroll-mt-20 py-12 sm:py-16 ${flip ? 'bg-gray-50' : 'bg-white'}`}>
       <div className="container-page grid gap-8 lg:grid-cols-12 lg:gap-14">
         <div className={`relative min-h-[22rem] overflow-hidden rounded-3xl lg:col-span-5 ${flip ? 'lg:order-2' : ''} ${TONES[g.tile.tone].bg}`}>
           <TilePicture {...g.tile} sizes="(min-width: 1024px) 40vw, 100vw" />
@@ -72,9 +72,9 @@ export default function Print() {
       <Range id="print" title="Print, signs and stationery" desc="For events, shops, campaigns and offices. Tell us where it will be seen and we design for that." />
       <Range id="clothing" flip title="Clothing and gifts" desc="For staff, teams, launches and national days. One design can run across every piece." />
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-white py-12 sm:py-16">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Our work</p>
             <h2 className="section-title">Pieces we have made</h2>
           </div>
@@ -84,9 +84,9 @@ export default function Print() {
         </div>
       </section>
 
-      <section className="pattern-soft bg-gray-50 py-14 sm:py-20">
+      <section className="pattern-soft bg-gray-50 py-12 sm:py-16">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">How we work</p>
             <h2 className="section-title">How an order works</h2>
           </div>
@@ -101,9 +101,9 @@ export default function Print() {
         </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Questions</p>
             <h2 className="section-title">Common questions</h2>
           </div>

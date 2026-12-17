@@ -53,7 +53,7 @@ export default class ErrorBoundary extends Component {
             <span className="text-gray-400 font-normal ml-1">Error</span>
           </div>
 
-          <h1 className="text-2xl md:text-3xl font-black uppercase font-heading text-dark mb-3">{notLoaded ? 'This page did not load' : 'Something went wrong'}</h1>
+          <h1 className="text-xl md:text-2xl font-extrabold uppercase font-heading text-dark mb-3">{notLoaded ? 'This page did not load' : 'Something went wrong'}</h1>
           <p className="text-muted text-sm leading-relaxed mb-2">
             {notLoaded
               ? 'The connection dropped before the page arrived.'

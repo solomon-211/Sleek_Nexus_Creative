@@ -142,7 +142,7 @@ export default function GetStarted() {
       </section>
 
       {/* Ways to reach us, then the brief with office hours beside it. */}
-      <section id="brief" className="relative z-10 -mt-28 scroll-mt-20 pb-14 sm:-mt-32 sm:pb-20">
+      <section id="brief" className="relative z-10 -mt-28 scroll-mt-20 pb-14 sm:-mt-32 sm:pb-16">
         <div className="container-page">
                     {/* Ways to reach us — the same four channels, for anyone who'd rather talk first */}
           <motion.div
@@ -173,7 +173,7 @@ export default function GetStarted() {
 
             {/* The brief — a plain form, nothing clever */}
             <motion.div id="project-form" className="lg:col-span-3 card p-6 sm:p-10 scroll-mt-24" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5 }}>
-              <h2 className="text-2xl md:text-3xl font-black uppercase font-heading text-dark mb-2">Tell us about your project</h2>
+              <h2 className="text-xl md:text-2xl font-extrabold uppercase font-heading text-dark mb-2">Tell us about your project</h2>
               <p className="text-muted mb-8">A few honest sentences are enough. We'll reply within 24 hours.</p>
 
               {offer && status !== 'success' && (
@@ -367,9 +367,9 @@ export default function GetStarted() {
         </div>
       </section>
       {/* FAQ */}
-      <section className="py-14 sm:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Before you reach out</p>
             <h2 className="section-title">Common questions</h2>
             <p className="section-subtitle">Answers to what people usually ask before starting a project with us.</p>

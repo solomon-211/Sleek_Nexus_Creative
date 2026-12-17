@@ -28,7 +28,7 @@ export default function Consulting() {
       <SEO {...pageSeo['/services/consulting']} />
       <PageHeader label="Services" title="Digital consulting" desc="Strategic technology advisory to help your organization navigate digital transformation with confidence and clarity." />
 
-      <section className="py-14 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.5 }}>
@@ -53,9 +53,9 @@ export default function Consulting() {
         </div>
       </section>
 
-      <section className="pattern-soft py-14 sm:py-20 bg-gray-50">
+      <section className="pattern-soft py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Why us</p>
             <h2 className="section-title">What sets our consulting apart</h2>
           </div>
@@ -73,16 +73,16 @@ export default function Consulting() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Engagement types</p>
             <h2 className="section-title">How we work together</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {engagements.map(({ type, duration, desc }, i) => (
-              <motion.div key={type} className="card p-8" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.1 }}>
-                <h3 className="font-heading font-black text-2xl text-dark mb-2">{type}</h3>
+              <motion.div key={type} className="card p-7" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.1 }}>
+                <h3 className="font-heading font-bold text-xl text-dark mb-2">{type}</h3>
                 <div className="inline-flex items-center gap-1.5 text-sm text-muted bg-gray-50 rounded-full px-3 py-1 mb-4">
                   <i className="fas fa-clock text-primary" /> {duration}
                 </div>

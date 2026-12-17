@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <>
       <SEO title="404 — page not found" description="The page you're looking for doesn't exist or has been moved." canonical="/404" />
-      <div className="pattern-soft flex min-h-[70vh] items-center justify-center bg-gray-50 py-14 sm:py-20">
+      <div className="pattern-soft flex min-h-[70vh] items-center justify-center bg-gray-50 py-12 sm:py-16">
         <div className="text-center px-6">
           <div className="text-8xl font-black font-heading text-primary mb-4" aria-hidden="true">404</div>
           <h1 className="section-title">Page not found</h1>

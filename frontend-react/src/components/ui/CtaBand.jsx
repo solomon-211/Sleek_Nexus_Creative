@@ -19,7 +19,7 @@ import { fadeUp } from '../../lib/animations'
  */
 export default function CtaBand({ label, title, desc, primary, secondary }) {
   return (
-    <section className="relative overflow-hidden bg-noise bg-dark text-white py-14 sm:py-20">
+    <section className="relative overflow-hidden bg-noise bg-dark text-white py-12 sm:py-16">
       <div className="absolute inset-0 bg-motif-light opacity-[0.04] pointer-events-none" />
       {/* Two solid, slanted orange bars on the right, running into the orange
           band below. On phones they shrink to a corner accent so the text keeps
@@ -34,9 +34,9 @@ export default function CtaBand({ label, title, desc, primary, secondary }) {
         variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.6 }}
       >
         <div className="max-w-2xl">
-          {label && <p className="mb-2 text-sm font-bold uppercase tracking-widest text-accent">{label}</p>}
+          {label && <p className="mb-2 text-xs font-bold uppercase tracking-widest text-accent">{label}</p>}
           <h2 className="cta-heading mb-4">{title}</h2>
-          {desc && <p className="text-white/85 text-base sm:text-lg leading-relaxed">{desc}</p>}
+          {desc && <p className="text-white/85 text-base leading-relaxed">{desc}</p>}
 
           {/* Actions sit under the text they follow: heading, reason, then what to do */}
           <div className="flex flex-wrap items-center gap-3 mt-8">

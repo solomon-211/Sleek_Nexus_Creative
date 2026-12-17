@@ -21,7 +21,7 @@ const navItems = [
 
 const Section = ({ id, icon, title, children }) => (
   <section id={id} className="mb-10 scroll-mt-24">
-    <h2 className="text-2xl font-heading font-black text-dark mb-4 flex items-center gap-2 uppercase">
+    <h2 className="text-xl font-heading font-extrabold text-dark mb-4 flex items-center gap-2 uppercase">
       <span className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
         <i className={`fas ${icon} text-primary text-xs`} />
       </span>
@@ -55,7 +55,7 @@ export default function Terms() {
         <p className="text-accent italic mt-4">"Clear Terms, Fair Practices, Mutual Respect"</p>
       </PageHeader>
 
-      <section className="py-14 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="container-page">
           <div className="grid lg:grid-cols-[17.5rem_1fr] gap-12">
 

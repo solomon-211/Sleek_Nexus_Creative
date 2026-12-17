@@ -32,7 +32,7 @@ export default function FooterBand() {
       <div className="relative container-page py-8 sm:py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest mb-1">{v.label}</p>
-          <h2 className="font-heading font-black uppercase text-2xl sm:text-3xl leading-tight">
+          <h2 className="font-heading font-extrabold uppercase text-xl sm:text-2xl leading-tight">
             {v.title}
           </h2>
         </div>

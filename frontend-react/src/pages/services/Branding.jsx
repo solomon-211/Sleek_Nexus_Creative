@@ -81,7 +81,7 @@ export default function Branding() {
       />
 
       {/* INTRO SECTION */}
-      <section className="py-14 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
             <motion.div className="lg:h-full"
@@ -131,9 +131,9 @@ export default function Branding() {
       </section>
 
       {/* BRAND WORK GALLERY — moves on its own; click a card for the full image */}
-      <section className="pattern-soft py-14 sm:py-20 bg-gray-50">
+      <section className="pattern-soft py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Our work</p>
             <h2 className="section-title">Brand showcase</h2>
             <p className="section-subtitle">
@@ -146,9 +146,9 @@ export default function Branding() {
       </section>
 
       {/* PROCESS */}
-      <section className="py-14 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">How we work</p>
             <h2 className="section-title">Our branding process</h2>
             <p className="section-subtitle">A structured process that turns your story into a brand people recognize and trust.</p>
@@ -171,9 +171,9 @@ export default function Branding() {
       </section>
 
       {/* DELIVERABLES */}
-      <section className="py-14 sm:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">What you get</p>
             <h2 className="section-title">Brand deliverables</h2>
             <p className="section-subtitle">Every branding package includes a complete set of assets you'll actually use.</p>
@@ -198,9 +198,9 @@ export default function Branding() {
       </section>
 
       {/* BRAND DIRECTION FINDER */}
-      <section className="py-14 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Not sure where to start?</p>
             <h2 className="section-title">Find your brand direction</h2>
             <p className="section-subtitle">Pick whichever feels closest to how you want your organization to be seen. We'll shape it from there.</p>
@@ -246,9 +246,9 @@ export default function Branding() {
       </section>
 
       {/* FAQ */}
-      <section className="py-14 sm:py-20 bg-gray-50">
+      <section className="py-12 sm:py-16 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Questions</p>
             <h2 className="section-title">Common branding questions</h2>
           </div>

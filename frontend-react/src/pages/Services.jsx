@@ -111,7 +111,7 @@ export default function Services() {
 
       {/* Services */}
       {services.map(({ id, icon, title, img, intro, offers, process, features, benefits }, idx) => (
-        <section key={id} id={id} className={`py-14 sm:py-20 ${idx % 2 !== 0 ? 'bg-gray-50' : ''}`}>
+        <section key={id} id={id} className={`py-12 sm:py-16 ${idx % 2 !== 0 ? 'bg-gray-50' : ''}`}>
           <div className="container-page">
             <div className={`grid lg:grid-cols-2 gap-16 items-center ${idx % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
               <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ duration: 0.75 }} className={idx % 2 !== 0 ? 'lg:order-2' : ''}>
@@ -173,9 +173,9 @@ export default function Services() {
       ))}
 
       {/* The design side: each has its own page */}
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-white py-12 sm:py-16">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">The design side</p>
             <h2 className="section-title">Design, print and clothing</h2>
             <p className="section-subtitle">The same team gives your organization its look, on screen, on paper and on people.</p>
@@ -198,9 +198,9 @@ export default function Services() {
       <PricingEstimator />
 
       {/* Packages */}
-      <section id="all-packages" className="py-14 sm:py-20 bg-gray-50">
+      <section id="all-packages" className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Service packages</p>
             <h2 className="section-title">Every package</h2>
             <p className="section-subtitle">Every project is unique. Browse our packages to understand what's included, then contact us for a quote based on your needs.</p>
@@ -217,7 +217,7 @@ export default function Services() {
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                     <i className={`fas ${icon} text-primary text-lg`} />
                   </div>
-                  <h3 className="text-2xl font-black font-heading text-dark mt-1 mb-2">{label}</h3>
+                  <h3 className="text-xl font-bold font-heading text-dark mt-1 mb-2">{label}</h3>
                   <p className="text-muted text-sm mb-4">{desc}</p>
                   <div className="inline-flex items-center gap-1.5 text-sm text-muted bg-gray-50 rounded-full px-3 py-1 mb-5">
                     <i className="fas fa-clock text-primary" /> {timeline} delivery
