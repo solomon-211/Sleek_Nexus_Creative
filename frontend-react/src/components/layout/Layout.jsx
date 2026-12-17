@@ -4,7 +4,6 @@ import ScrollToTop from '../ui/ScrollToTop'
 import CookieBanner from '../ui/CookieBanner'
 import MobileActionBar from './MobileActionBar'
 import WhatsAppButton from './WhatsAppButton'
-import WelcomeDialog from '../ui/WelcomeDialog'
 import PageViewTracker from './PageViewTracker'
 import { TransitionProvider } from '../ui/TransitionOverlay'
 import { motion } from 'framer-motion'
@@ -36,7 +35,6 @@ export default function Layout({ children }) {
         <Footer />
         <MobileActionBar />
         <WhatsAppButton />
-        <WelcomeDialog />
         <CookieBanner />
       </div>
     </TransitionProvider>

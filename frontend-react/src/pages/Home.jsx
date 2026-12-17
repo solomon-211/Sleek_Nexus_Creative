@@ -10,10 +10,8 @@ import Img from '../components/ui/Img'
 import { liveProducts, brandWork } from '../lib/work-data'
 import { companyStats } from '../lib/site'
 import TilePicture from '../components/ui/TilePicture'
-import MarqueeGallery from '../components/ui/MarqueeGallery'
 import StudioShowcase from '../components/ui/StudioShowcase'
 import CtaBand from '../components/ui/CtaBand'
-import { TONES } from '../lib/catalog'
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -23,19 +21,9 @@ const HERO_IMAGE = '/images/hero-tech.jpg'
 
 const counters = companyStats
 
-// The moving row of colour panels: what we design besides software.
-const panels = [
-  { title: 'Clothing & gifts',     to: '/services/print#clothing', tone: 'orange', src: '/images/independence-heart-hoodie.png', alt: 'Black Independence Day hoodie with a finger heart' },
-  { title: 'Branding & design',    to: '/services/branding',       tone: 'navy',   src: '/images/rise-leadership-academy.png',   alt: 'Logo designed for Rise Leadership Academy' },
-  { title: 'Flyers & print',       to: '/services/print#print',    tone: 'red',    src: '/images/snc-roll-up-banner.jpg',        alt: 'Roll-up banner designed by Sleek Nexus Creative' },
-  { title: 'T-shirts & uniforms',  to: '/services/print#clothing', tone: 'navy',   src: '/images/honoring-excellence.png',       alt: 'White sweatshirt with the map of South Sudan' },
-]
-
-// "Fresh from our studio": six pieces that take turns being large, never one
-// that is already in the moving row above. The social media cover is only on
-// the Our work page.
-const notHere = [...panels.map((p) => p.src), '/images/snc-social-banner.jpg']
-const newWork = brandWork.filter((w) => !notHere.includes(w.src)).slice(0, 6)
+// "Fresh from our studio": six recent pieces. The social media cover is only
+// on the Our work page.
+const newWork = brandWork.filter((w) => w.src !== '/images/snc-social-banner.jpg').slice(0, 6)
 
 const processSteps = [
   { num: '01', icon: 'fa-comments', title: 'Discovery call', desc: 'We listen to your goals, challenges, and requirements to understand exactly what you need.' },
@@ -56,6 +44,9 @@ const productPictures = {
 // `photo` is optional: put the file in public/images and set e.g.
 // photo: '/images/akol-mading.jpg'. Without one, the first letter of the
 // name is shown instead.
+// Client quotes stay hidden until each person has agreed to be quoted by name.
+const SHOW_TESTIMONIALS = false
+
 const testimonials = [
   { photo: '', name: 'Akol Mading', role: 'Director, Juba Learning Centre', text: 'SNC built our online course platform from scratch. The team was communicative, delivered on time, and trained our staff to manage it independently. Exactly what we needed.' },
   { photo: '', name: 'Rebecca Chol', role: 'Owner, RC Retail Store', text: 'They built us a simple inventory system that actually works on our local network. No unnecessary complexity, just a clean solution that saves us hours every week.' },
@@ -271,30 +262,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What the grid above leaves out, on solid colour. The row moves by
-          itself and stops while someone points at it. */}
-      <section className="bg-white pb-12 sm:pb-16">
-        <div className="container-page mb-10 text-center sm:mb-12">
-          <h2 className="section-title">Branding, clothing and print</h2>
-          <p className="section-subtitle mx-auto">The same team also makes what people see, hold and wear.</p>
-        </div>
-        <MarqueeGallery speed={36}>
-          {panels.map(({ title, to, tone, src, alt }) => (
-            <Link
-              key={title}
-              to={to}
-              className={`group relative flex h-80 w-[17rem] flex-shrink-0 items-end overflow-hidden rounded-3xl p-3 sm:h-[26rem] sm:w-[max(24rem,24vw)] ${TONES[tone].bg}`}
-            >
-              <TilePicture src={src} alt={alt} sizes="(min-width: 640px) 24rem, 17rem" className="!pb-16 transition-transform duration-300 group-hover:scale-[1.04]" />
-              <span className="relative inline-flex max-w-full items-center gap-2 rounded-full bg-white px-4 py-2 text-[0.95rem] font-semibold leading-tight text-dark">
-                {title}
-                <i className="fas fa-arrow-right text-xs" aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
-        </MarqueeGallery>
-      </section>
-
       {/* About Preview */}
       <section className="bg-gray-50 py-12 sm:py-16">
         <div className="container-page">
@@ -414,6 +381,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
+      {SHOW_TESTIMONIALS && (
       <section className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
           <div className="text-center mb-8 sm:mb-10">
@@ -443,6 +411,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Why Choose Us */}
       <section className="pattern-soft py-12 sm:py-16 bg-gray-100">

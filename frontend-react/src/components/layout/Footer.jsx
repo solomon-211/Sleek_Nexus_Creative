@@ -1,20 +1,11 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Img from '../ui/Img'
-import FooterBand from './FooterBand'
 import { GA_ID, OPEN_SETTINGS_EVENT } from '../../lib/analytics'
 import { socials, EMAIL, PHONE_DISPLAY, PHONE_E164, whatsappUrl, officeHours, officeStatus } from '../../lib/site'
 import { HEALTHHUB_URL } from '../../lib/work-data'
 
 // ── Data ──────────────────────────────────────────────────────────────────────
-
-// What every client gets, whatever they order.
-const promises = [
-  { icon: 'fa-clock',          title: 'Reply in 24 hours',  desc: 'To every brief, Monday to Friday' },
-  { icon: 'fa-comments',       title: 'Free first call',    desc: 'A consultation before you commit' },
-  { icon: 'fa-folder-open',    title: 'Your files are yours', desc: 'Every design and source file, to keep' },
-  { icon: 'fa-graduation-cap', title: 'Training included',  desc: 'Your team can run what we build' },
-]
 
 const navColumns = [
   {
@@ -84,23 +75,8 @@ export default function Footer() {
 
   return (
     <footer className="relative z-[1] -mt-0.5 bg-[#13232D] text-white" aria-label="Site footer">
-      <FooterBand />
-
-      {/* ── What every client gets ── */}
-      <ul className="container-page grid gap-x-8 gap-y-6 pt-12 sm:grid-cols-2 lg:grid-cols-4">
-        {promises.map(({ icon, title, desc }) => (
-          <li key={title} className="flex items-center gap-4">
-            <i className={`fas ${icon} w-8 flex-shrink-0 text-center text-2xl text-primary`} aria-hidden="true" />
-            <span>
-              <span className="block font-bold text-white">{title}</span>
-              <span className="block text-sm text-white/70">{desc}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      <div className="container-page pt-10 pb-8">
-        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-12 border-y border-white/10 py-12">
+      <div className="container-page pt-4 pb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-12 border-b border-white/10 py-12">
 
           {/* ── Brand ── */}
           <div className="col-span-2 lg:col-span-4 flex flex-col gap-6">

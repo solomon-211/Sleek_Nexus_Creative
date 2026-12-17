@@ -6,7 +6,6 @@ import TilePicture from '../ui/TilePicture'
 import SearchBox from './SearchBox'
 import { catalog, briefLink, TONES } from '../../lib/catalog'
 import { SNCINN_LIVE } from '../../lib/sncinn-live'
-import { PHONE_DISPLAY, PHONE_E164, officeStatus } from '../../lib/site'
 
 const pages = [
   { label: 'Our work', to: '/work' },
@@ -97,7 +96,6 @@ export default function Navbar() {
   const [section, setSection] = useState(null)      // open section in the phone menu
   const [scrolled, setScrolled] = useState(false)
   const [searchRow, setSearchRow] = useState(false) // phone search, reopened after scrolling
-  const [office] = useState(() => officeStatus())
 
   // Any navigation closes whatever is open.
   const [lastKey, setLastKey] = useState(location.key)
@@ -252,11 +250,6 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <a href={`tel:${PHONE_E164}`} className="hidden items-center gap-2 whitespace-nowrap text-[0.8125rem] uppercase tracking-wide text-white/75 transition-colors hover:text-white xl:flex">
-            <span className={`h-2 w-2 rounded-full ${office.open ? 'bg-green-400' : 'bg-white/40'}`} aria-hidden="true" />
-            <span className="max-[1400px]:hidden">{office.open ? 'Open now' : 'Closed now'}</span>
-            <span className="font-bold text-white">{PHONE_DISPLAY}</span>
-          </a>
         </div>
       </div>
 
