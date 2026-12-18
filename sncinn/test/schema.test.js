@@ -90,8 +90,21 @@ test('check-in, check-out, cleaning: rooms and tasks follow the booking', async 
   room = await t.as(owner, ({ one }) => one('select status from rooms where id = $1', [room102]))
   assert.equal(room.status, 'available')
 
-  const b = await t.as(owner, ({ one }) => one('select checked_in_at, checked_out_at from bookings where id = $1', [id]))
+  const b = await t.as(owner, ({ one }) => one('select checked_in_at, checked_out_at, checked_in_by, checked_out_by from bookings where id = $1', [id]))
   assert.ok(b.checked_in_at && b.checked_out_at)
+  // The owner sees which manager checked the guest in and out.
+  assert.equal(b.checked_in_by, manager)
+  assert.equal(b.checked_out_by, manager)
+})
+
+test('nobody can write who checked a guest in or out by hand', async () => {
+  const id = await book(manager, room102, '2028-01-10', '2028-01-12')
+  await t.as(manager, ({ q }) => q(`update bookings set checked_in_by = $2 where id = $1`, [id, owner]))
+  let b = await t.as(owner, ({ one }) => one('select checked_in_by from bookings where id = $1', [id]))
+  assert.equal(b.checked_in_by, null)
+  await t.as(manager, ({ q }) => q(`update bookings set status = 'checked_in', checked_in_by = $2 where id = $1`, [id, owner]))
+  b = await t.as(owner, ({ one }) => one('select checked_in_by from bookings where id = $1', [id]))
+  assert.equal(b.checked_in_by, manager)
 })
 
 test('booking status only moves forward', async () => {

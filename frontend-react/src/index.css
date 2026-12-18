@@ -85,6 +85,9 @@
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
+  /* When the block wraps onto two lines, leave a clear gap between them so
+     each line stands on its own (the heading's tight leading made them touch). */
+  h1:has(.highlight-block), h2:has(.highlight-block), p:has(> .highlight-block) { line-height: 1.38; }
   /* Small orange label above a section heading. */
   .eyebrow {
     @apply text-xs font-bold uppercase tracking-widest mb-3;

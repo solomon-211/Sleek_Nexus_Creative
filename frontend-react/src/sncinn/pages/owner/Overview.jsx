@@ -1,14 +1,15 @@
 // The owner's overview: tracking the hotel. How full it is, what came in this
 // month against last month, what guests still owe, where bookings come from,
-// guests waiting for an answer, the manager and the services. Running the
+// guests waiting for an answer, the managers (and which one checked each
+// guest in and out) and the services. Running the
 // hotel is the manager's portal; plans and pricing are on the website.
 import { Link } from 'react-router-dom'
 import { ArrowRight } from '../../icons'
 import { useSession } from '../../lib/session'
 import { useQuery } from '../../lib/offline'
 import { read } from '../../lib/api'
-import { isoDate, addDays, usd, ssp, SOURCES } from '../../lib/format'
-import { Card, Loading, PageHead, Stat } from '../../ui'
+import { isoDate, addDays, usd, ssp, dateTime, SOURCES } from '../../lib/format'
+import { Avatar, Badge, Card, Loading, PageHead, Stat } from '../../ui'
 
 const pct = (a, b) => (b ? Math.round(((a - b) / b) * 100) : null)
 
@@ -52,6 +53,14 @@ export default function Overview() {
   const waiting = (team.data ?? []).filter((m) => !m.role).length
   const open = (requests.data ?? []).filter((r) => r.status !== 'done')
   const unanswered = open.filter((r) => !r.response)
+  // Every check-in and check-out this month, newest first, with the manager
+  // who did it (the database records the signed-in account).
+  const nameOf = (id) => (team.data ?? []).find((m) => m.user_id === id)?.full_name ?? (id ? 'A former team member' : 'Not recorded')
+  const desk = (books.data ?? []).flatMap((b) => [
+    b.checked_in_at && { key: `${b.id}-in`, kind: 'in', at: b.checked_in_at, by: b.checked_in_by, b },
+    b.checked_out_at && { key: `${b.id}-out`, kind: 'out', at: b.checked_out_at, by: b.checked_out_by, b },
+  ]).filter((e) => e && e.at.slice(0, 10) >= monthStart).sort((a, b) => b.at.localeCompare(a.at))
+  const perManager = members.map((m) => ({ m, ins: desk.filter((e) => e.kind === 'in' && e.by === m.user_id).length, outs: desk.filter((e) => e.kind === 'out' && e.by === m.user_id).length }))
 
   return (
     <>
@@ -86,7 +95,7 @@ export default function Overview() {
           <Link to="/sncinn/owner/requests" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#A8420B]">See and reply <ArrowRight size={14} aria-hidden="true" /></Link>
         </Card>
 
-        <Card title="Your manager" actions={<Link to="/sncinn/owner/team" className="text-sm font-semibold text-[#A8420B]">Manage</Link>}>
+        <Card title={members.length > 1 ? 'Your managers' : 'Your manager'} actions={<Link to="/sncinn/owner/team" className="text-sm font-semibold text-[#A8420B]">Manage</Link>}>
           <ul className="space-y-2 text-sm">
             {members.map((m) => <li key={m.user_id} className="flex justify-between gap-3"><span className="truncate">{m.full_name}</span><span className={`text-gray-500 ${m.active === false ? 'line-through' : ''}`}>{roleName(m.role)}</span></li>)}
           </ul>
@@ -105,6 +114,34 @@ export default function Overview() {
             <div className="flex justify-between"><dt className="text-gray-500">All of last month</dt><dd className="font-bold">{usd(sum(payments.filter((p) => p.created_at.slice(0, 10) < monthStart)))}</dd></div>
           </dl>
           <Link to="/sncinn/owner/reports" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#A8420B]">Full reports <ArrowRight size={14} aria-hidden="true" /></Link>
+        </Card>
+
+        <Card title="Check-ins and check-outs" subtitle="This month, with the manager who did each one" className="lg:col-span-3" padded={false}>
+          {members.length > 1 && (
+            <ul className="grid gap-3 border-b border-gray-100 p-5 sm:grid-cols-2 xl:grid-cols-3">
+              {perManager.map(({ m, ins, outs }) => (
+                <li key={m.user_id} className="flex items-center gap-3 rounded-xl bg-gray-50 px-4 py-3">
+                  <Avatar name={m.full_name} />
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold text-dark">{m.full_name}</span>
+                    <span className="block text-xs text-gray-500">{ins} check-in{ins === 1 ? '' : 's'} · {outs} check-out{outs === 1 ? '' : 's'}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {desk.length === 0 ? <p className="p-5 text-sm text-gray-500">No check-ins or check-outs yet this month.</p> : (
+            <ul className="divide-y divide-gray-100">
+              {desk.slice(0, 10).map((e) => (
+                <li key={e.key} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 text-sm">
+                  <Badge tone={e.kind === 'in' ? 'blue' : 'green'}>{e.kind === 'in' ? 'Checked in' : 'Checked out'}</Badge>
+                  <span className="min-w-0 flex-1"><span className="font-semibold text-dark">{e.b.guests?.full_name}</span> <span className="text-gray-500">· Room {e.b.rooms?.number}</span></span>
+                  <span className="text-gray-600">by <strong className="text-dark">{nameOf(e.by)}</strong></span>
+                  <span className="w-full text-xs text-gray-500 sm:w-auto">{dateTime(e.at)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       </div>
     </>

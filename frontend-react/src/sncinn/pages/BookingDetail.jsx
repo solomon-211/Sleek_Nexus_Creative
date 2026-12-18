@@ -14,6 +14,9 @@ export default function BookingDetail() {
   const online = useOnline()
   const booking = useQuery(`booking:${id}`, () => read.booking(id))
   const folio = useQuery(`folio:${id}`, () => read.folio(id))
+  // Who checked the guest in and out (the owner sees this on every stay).
+  const team = useQuery(`members:${hotel.id}`, () => read.members(hotel.id))
+  const nameOf = (uid) => (team.data ?? []).find((m) => m.user_id === uid)?.full_name ?? (uid ? 'a former team member' : 'not recorded')
   const [modal, setModal] = useState(null)
   const [photoUrl, setPhotoUrl] = useState(null)
 
@@ -98,8 +101,8 @@ export default function BookingDetail() {
               <Info label="Booked via">{SOURCES[b.source]}</Info>
               <Info label="Rate">{both(b.rate_usd, rate)} / night</Info>
               {b.company && <Info label="Company / NGO">{b.company}</Info>}
-              <Info label="Checked in">{dateTime(b.checked_in_at)}</Info>
-              <Info label="Checked out">{dateTime(b.checked_out_at)}</Info>
+              <Info label="Checked in">{dateTime(b.checked_in_at)}{b.checked_in_at && <span className="block text-xs text-gray-500">by {nameOf(b.checked_in_by)}</span>}</Info>
+              <Info label="Checked out">{dateTime(b.checked_out_at)}{b.checked_out_at && <span className="block text-xs text-gray-500">by {nameOf(b.checked_out_by)}</span>}</Info>
               {b.notes && <Info label="Notes" wide>{b.notes}</Info>}
             </dl>
             {b.status === 'reserved' && (

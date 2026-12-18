@@ -63,7 +63,7 @@ export default function SiteLayout() {
           </ul>
 
           <div className="hidden flex-shrink-0 items-center gap-2 lg:flex xl:gap-4">
-            <Link to="/sncinn/login" className="flex items-center whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold uppercase text-dark transition-colors hover:bg-gray-100">Sign in</Link>
+            <Link to="/sncinn/login" className="flex items-center gap-2 whitespace-nowrap rounded-md bg-dark px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:bg-[#2C4A5C]"><i className="fas fa-right-to-bracket text-xs text-primary" aria-hidden="true" />Sign in</Link>
             {/* Navy while you are on the contact page it opens. */}
             <NavLink to="/sncinn/contact" className={({ isActive }) => `btn-primary whitespace-nowrap px-6 py-2.5 text-sm font-bold uppercase tracking-wide ${isActive ? '!bg-dark !text-white' : ''}`}>Get started</NavLink>
           </div>

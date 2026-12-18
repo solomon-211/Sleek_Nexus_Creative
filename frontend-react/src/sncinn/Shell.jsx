@@ -225,10 +225,10 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
       <div className={`space-y-1 border-t border-white/10 ${collapsed ? 'p-2' : 'p-3'}`}>
         {!collapsed && <SyncStatus />}
         {onToggle && (
-          <button type="button" onClick={onToggle} title={collapsed ? 'Expand menu' : 'Collapse menu'}
+          <button type="button" onClick={onToggle} title={collapsed ? 'Expand' : 'Collapse'}
             className={`flex w-full items-center rounded-lg py-2.5 text-sm font-medium uppercase text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
             {collapsed ? <PanelLeftOpen size={19} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
-            {collapsed ? <span className="sr-only">Expand menu</span> : 'Collapse menu'}
+            {collapsed ? <span className="sr-only">Expand menu</span> : 'Collapse'}
           </button>
         )}
         <button type="button" onClick={leave} title={collapsed ? 'Log out' : undefined}

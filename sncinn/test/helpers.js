@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto'
 import { PGlite } from '@electric-sql/pglite'
 import { btree_gist } from '@electric-sql/pglite/contrib/btree_gist'
 
-const MIGRATIONS = ['001_sncinn.sql', '002_access_and_sign_in.sql', '003_owner_manager_tenant.sql', '004_three_accounts.sql', '005_guest_portal.sql']
+const MIGRATIONS = ['001_sncinn.sql', '002_access_and_sign_in.sql', '003_owner_manager_tenant.sql', '004_three_accounts.sql', '005_guest_portal.sql', '006_checked_in_by.sql']
   .map((f) => readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), 'utf8'))
 
 const SUPABASE_STUB = `

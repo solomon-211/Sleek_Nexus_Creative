@@ -11,10 +11,10 @@ import {
 } from './icons'
 import { useSession } from './lib/session'
 import { useTenant } from './lib/tenant'
-import { TENANT_PAGES, TENANT_GROUPS } from './lib/access'
-import { Avatar, Loading, Notice } from './ui'
+import { TENANT_PAGES, TENANT_GROUPS, SECTIONS, condense } from './lib/access'
+import { Avatar, Loading, Notice, SectionTabs } from './ui'
 
-const ICONS = { stay: LayoutDashboard, order: ConciergeBell, bill: Receipt, book: CalendarPlus, myBookings: CalendarDays, profile: UserRound }
+const ICONS = { stay: LayoutDashboard, order: ConciergeBell, bill: Receipt, book: CalendarPlus, myBookings: CalendarDays, guestBookings: CalendarDays, profile: UserRound }
 // The four a guest reaches for most, on the phone's bottom bar.
 const BOTTOM = { stay: 'Overview', order: 'Services', bill: 'Bill', myBookings: 'Bookings' }
 const COLLAPSE_KEY = 'sncinn-guest-sidebar-collapsed'
@@ -25,6 +25,7 @@ export const useStay = () => useContext(TenantContext)
 
 function Sidebar({ counts, collapsed = false, onToggle, onNavigate }) {
   const { signOut } = useSession()
+  const { pathname } = useLocation()
   return (
     <div className="flex h-full flex-col bg-[#13232D] text-white">
       <div className="h-5" />
@@ -35,14 +36,15 @@ function Sidebar({ counts, collapsed = false, onToggle, onNavigate }) {
               ? <div className="mx-3 mb-2 border-t border-white/10" aria-hidden="true" />
               : <p className="mb-1.5 px-3 text-[0.65rem] font-bold uppercase tracking-widest text-white/50">{g}</p>}
             <ul className="space-y-0.5">
-              {TENANT_PAGES.filter((p) => p.group === g).map((p) => {
+              {condense(TENANT_PAGES.filter((p) => p.group === g)).map((p) => {
                 const Icon = ICONS[p.key]
-                const count = p.count ? counts[p.count] : 0
+                const count = p.members ? p.members.reduce((n, m) => n + (m.count ? counts[m.count] ?? 0 : 0), 0) : p.count ? counts[p.count] : 0
+                const sectionOn = p.members ? p.members.some((m) => pathname.startsWith(m.path)) : undefined
                 return (
                   <li key={p.key}>
                     <NavLink to={p.path} end={p.end} onClick={onNavigate} title={collapsed ? p.label : undefined}
-                      className={({ isActive }) => `group relative flex items-center rounded-lg py-2.5 text-sm transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.08] font-semibold text-primary' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}`}>
-                      {({ isActive }) => (
+                      className={({ isActive: own }) => { const isActive = sectionOn ?? own; return `group relative flex items-center rounded-lg py-2.5 text-sm transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.08] font-semibold text-primary' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}` }}>
+                      {({ isActive: own }) => { const isActive = sectionOn ?? own; return (
                         <>
                           {isActive && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary" aria-hidden="true" />}
                           <Icon size={collapsed ? 20 : 18} className={isActive ? 'text-primary' : 'text-white/60 group-hover:text-white'} aria-hidden="true" />
@@ -58,7 +60,7 @@ function Sidebar({ counts, collapsed = false, onToggle, onNavigate }) {
                             </>
                           )}
                         </>
-                      )}
+                      ) }}
                     </NavLink>
                   </li>
                 )
@@ -69,10 +71,10 @@ function Sidebar({ counts, collapsed = false, onToggle, onNavigate }) {
       </nav>
       <div className={`space-y-1 border-t border-white/10 ${collapsed ? 'p-2' : 'p-3'}`}>
         {onToggle && (
-          <button type="button" onClick={onToggle} title={collapsed ? 'Expand menu' : 'Collapse menu'}
+          <button type="button" onClick={onToggle} title={collapsed ? 'Expand' : 'Collapse'}
             className={`flex w-full items-center rounded-lg py-2.5 text-sm font-medium uppercase text-white/80 transition-colors hover:bg-white/[0.08] hover:text-white ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
             {collapsed ? <PanelLeftOpen size={19} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
-            {collapsed ? <span className="sr-only">Expand menu</span> : 'Collapse menu'}
+            {collapsed ? <span className="sr-only">Expand menu</span> : 'Collapse'}
           </button>
         )}
         <button type="button" onClick={() => signOut()} title={collapsed ? 'Log out' : undefined}
@@ -192,6 +194,11 @@ export default function TenantShell() {
 
         <main key={location.pathname} className="mx-auto max-w-none px-4 py-7 sm:px-6 lg:px-8 lg:py-9 print:max-w-none print:p-0 motion-safe:animate-[fade-in-up_0.35s_ease]">
           {data.error && <div className="mb-4"><Notice>{data.error.message}</Notice></div>}
+          {(() => {
+            const here = TENANT_PAGES.find((p) => p.section && p.path === location.pathname)
+            const tabs = here ? TENANT_PAGES.filter((p) => p.section === here.section) : []
+            return tabs.length > 1 ? <SectionTabs label={SECTIONS[here.section].label} tabs={tabs.map((t) => ({ to: t.path, label: t.tab ?? t.label, count: t.count ? counts[t.count] : 0 }))} /> : null
+          })()}
           <Outlet />
         </main>
 

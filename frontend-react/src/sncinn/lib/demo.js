@@ -112,12 +112,19 @@ function seed() {
     return g
   })
   const rateOf = (room) => db.room_types.find((t) => t.id === room.room_type_id).base_rate_usd
+  // Two managers share the desk; each past check-in/out names the one who did
+  // it. Stored as 'day' / 'night' and turned into the right person when read,
+  // because the demo's seats change with the account and plan you pick.
+  let shift = 0
   const B = (guest, room, inOff, outOff, status, extra = {}) => {
+    const by = shift++ % 3 === 2 ? 'night' : 'day'
+    const outBy = shift % 2 ? 'night' : 'day'
     const b = {
       id: uuid(), hotel_id: hotelId, room_id: room.id, guest_id: guest.id, check_in: dayOffset(inOff), check_out: dayOffset(outOff),
       adults: extra.adults ?? 1, children: 0, source: extra.source ?? 'walk_in', status, rate_usd: extra.rate ?? rateOf(room),
       company: extra.company ?? null, notes: null, checked_in_at: ['checked_in', 'checked_out'].includes(status) ? tsOffset(inOff, 14, 20) : null,
       checked_out_at: status === 'checked_out' ? tsOffset(outOff, 10, 45) : null, created_by: james.user_id, created_at: tsOffset(inOff - 3, 9),
+      checked_in_by: ['checked_in', 'checked_out'].includes(status) ? by : null, checked_out_by: status === 'checked_out' ? outBy : null,
     }
     db.bookings.push(b)
     return b
@@ -401,6 +408,15 @@ export function createDemoClient() {
       if (mine.role === 'owner') { owner.role = 'manager'; owner.full_name = 'Achol Deng' }
     }
   }
+  // 'day' = the day manager (you, or Achol Deng when you are the owner);
+  // 'night' = Grace, the night manager, where the plan has a second manager.
+  const whoDid = (v) => {
+    if (v !== 'day' && v !== 'night') return v ?? null
+    const managers = db.memberships.filter((m) => m.role === 'manager')
+    const day = managers.find((m) => m.user_id === DEMO_USER.id) ?? managers[0]
+    const night = managers.find((m) => m.seed_name?.startsWith('Grace')) ?? day
+    return (v === 'night' ? night : day)?.user_id ?? null
+  }
   // The guest's account is not staff: it has no role, so no staff table opens.
   const myRole = () => (db.who === 'tenant' ? null : me()?.role)
   const roomStatus = (id, status, only) => {
@@ -450,7 +466,7 @@ export function createDemoClient() {
   // ── inserts / updates / deletes with the database's rules
   const DEFAULTS = {
     rooms: () => ({ status: 'available', qr_token: code(12), notes: null, floor: null }),
-    bookings: () => ({ status: 'reserved', adults: 1, children: 0, source: 'walk_in', created_by: DEMO_USER.id, checked_in_at: null, checked_out_at: null }),
+    bookings: () => ({ status: 'reserved', adults: 1, children: 0, source: 'walk_in', created_by: DEMO_USER.id, checked_in_at: null, checked_out_at: null, checked_in_by: null, checked_out_by: null }),
     charges: () => ({ quantity: 1, created_by: DEMO_USER.id }),
     payments: () => ({ received_by: DEMO_USER.id }),
     service_requests: () => ({ status: 'open', source: 'staff', urgency: 'normal', assigned_to: null, acknowledged_at: null, completed_at: null }),
@@ -486,13 +502,16 @@ export function createDemoClient() {
   }
 
   function bookingFlow(old, next) {
+    // Only check-in / check-out write who did it (as the database does).
+    next.checked_in_by = old.checked_in_by ?? null
+    next.checked_out_by = old.checked_out_by ?? null
     if (next.status === old.status) return null
     if (next.status === 'checked_in') {
       if (old.status !== 'reserved') return raise(`Only a reserved booking can be checked in (this one is ${old.status})`)
-      next.checked_in_at = new Date().toISOString(); roomStatus(next.room_id, 'occupied')
+      next.checked_in_at = new Date().toISOString(); next.checked_in_by = DEMO_USER.id; roomStatus(next.room_id, 'occupied')
     } else if (next.status === 'checked_out') {
       if (old.status !== 'checked_in') return raise(`Only a checked-in booking can be checked out (this one is ${old.status})`)
-      next.checked_out_at = new Date().toISOString(); roomStatus(next.room_id, 'dirty')
+      next.checked_out_at = new Date().toISOString(); next.checked_out_by = DEMO_USER.id; roomStatus(next.room_id, 'dirty')
       db.housekeeping_tasks.push({ id: uuid(), hotel_id: next.hotel_id, room_id: next.room_id, booking_id: next.id, kind: 'checkout_clean', status: 'pending', assigned_to: null, due_date: dayOffset(0), notes: null, created_at: new Date().toISOString(), completed_at: null })
     } else if (['checked_out', 'cancelled', 'no_show'].includes(old.status)) {
       return raise(`A ${old.status} booking cannot be changed back`)
@@ -631,6 +650,7 @@ export function createDemoClient() {
     }
     if (q.limit) rows = rows.slice(0, q.limit)
     rows = JSON.parse(JSON.stringify(rows)) // callers get copies, like a real response
+    if (q.table === 'bookings') for (const b of rows) { b.checked_in_by = whoDid(b.checked_in_by); b.checked_out_by = whoDid(b.checked_out_by) }
     if (q.single) {
       if (rows.length === 1) return { data: rows[0], error: null }
       if (q.single === 'maybe' && rows.length === 0) return { data: null, error: null }
