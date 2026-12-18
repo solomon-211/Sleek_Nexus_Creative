@@ -186,7 +186,7 @@ export default function Home() {
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover object-top origin-top transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/80 to-dark/40" />
+              <div className="absolute inset-0 bg-gradient-to-t from-dark from-25% via-dark/70 to-transparent" />
               <div className="relative h-full flex flex-col justify-between p-6 sm:p-8">
                 <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
                   <i className="fas fa-code text-2xl" />

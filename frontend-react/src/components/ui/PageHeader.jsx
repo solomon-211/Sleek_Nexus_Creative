@@ -32,9 +32,9 @@ export default function PageHeader({ label, title, desc, breadcrumb, actions, co
     >
       {hasVideo && (
         <>
-          {poster && <img src={poster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />}
+          {poster && <img src={poster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-105 object-cover blur-[3px]" />}
           <video
-            className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+            className="absolute inset-0 h-full w-full scale-105 object-cover blur-[3px] motion-reduce:hidden"
             src={video} poster={poster}
             autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
           />

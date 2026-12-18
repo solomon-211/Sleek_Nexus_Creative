@@ -413,3 +413,8 @@ picture.contents > source { display: none; }
    (Attribute selectors: a .bg-dark rule here would clash with @apply bg-dark.) */
 [class~='bg-dark'] .btn-primary:hover, [class~='bg-dark'] .btn-light:hover { background-color: #FFFFFF; color: #233D4D; }
 [class~='bg-dark'] [class~='bg-white'] .btn-primary:hover { background-color: #233D4D; color: #FFFFFF; }
+
+/* ── Clear colour ─────────────────────────────────────────────────────────────
+   Plain light sections: no dots behind the stats strip and the grey sections.
+   (The navy bands and page headers keep their grain and diamond pattern.) */
+.pattern-soft, .pattern-clear { background-image: none !important; }

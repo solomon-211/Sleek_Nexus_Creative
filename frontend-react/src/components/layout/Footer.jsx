@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Img from '../ui/Img'
+import FooterBand from './FooterBand'
 import { GA_ID, OPEN_SETTINGS_EVENT } from '../../lib/analytics'
 import { socials, EMAIL, PHONE_DISPLAY, PHONE_E164, whatsappUrl, officeHours, officeStatus } from '../../lib/site'
 import { HEALTHHUB_URL } from '../../lib/work-data'
@@ -75,7 +76,8 @@ export default function Footer() {
 
   return (
     <footer className="relative z-[1] -mt-0.5 bg-[#13232D] text-white" aria-label="Site footer">
-      <div className="container-page pt-4 pb-8">
+      <FooterBand />
+      <div className="container-page pt-10 pb-8">
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-12 border-b border-white/10 py-12">
 
           {/* ── Brand ── */}
