@@ -3,29 +3,31 @@
 // top bar (search, alerts, quick actions), connection/sync status, live
 // alerts when a guest sends a request.
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate, matchPath } from 'react-router-dom'
 import {
-  LayoutDashboard, CalendarRange, BookOpenCheck, Users, BellRing, Sparkles, Wrench, DoorOpen,
-  BarChart3, ShieldCheck, Settings, LogOut, Search, Plus, Menu, Hotel, CloudOff, RefreshCw,
-  TriangleAlert, X, Bell, Download, ClipboardList, PanelLeftClose, PanelLeftOpen, Lock, CircleCheck, ConciergeBell, KeyRound, Clock3, Globe, BadgeCheck,
+  LayoutDashboard, CalendarRange, BookOpenCheck, Users, BellRing, Sparkles, Wrench,
+  BarChart3, Settings, LogOut, Search, Plus, Menu, Hotel, CloudOff, RefreshCw,
+  TriangleAlert, X, Bell, Download, ClipboardList, PanelLeftClose, PanelLeftOpen, Lock, CircleCheck, KeyRound, Clock3, Globe, BadgeCheck,
+  UsersGear, Tags, BedDouble,
 } from './icons'
 import { supabase, isDemo } from './lib/client'
 import { useSession } from './lib/session'
 import { signOutHere, LAST_ACTIVE_KEY } from './lib/auth'
-import { GROUPS, READ, DOORS, menuFor, canRead, SECURITY } from './lib/access'
+import { GROUPS, READ, DOORS, PAGES, SECTIONS, menuFor, condense, canRead, SECURITY } from './lib/access'
 import { useOnline, useOutbox, useQuery, changed } from './lib/offline'
 import { read } from './lib/api'
 import { REQUEST_KINDS, ago } from './lib/format'
-import { Avatar } from './ui'
+import { Avatar, SectionTabs } from './ui'
 
 // The menu is lib/access.js PAGES (the same list the routes are guarded by),
 // with an icon for each screen.
 const ICONS = {
   dashboard: LayoutDashboard, calendar: CalendarRange, bookings: BookOpenCheck, guests: Users,
-  work: ClipboardList, requests: BellRing, housekeeping: Sparkles, maintenance: Wrench, rooms: DoorOpen,
-  reports: BarChart3, staff: ShieldCheck, settings: Settings, services: ConciergeBell,
-  overview: LayoutDashboard, ownerReports: BarChart3, ownerRooms: DoorOpen, ownerServices: ConciergeBell,
-  ownerListing: Globe, ownerTeam: ShieldCheck, ownerPlan: BadgeCheck, ownerSecurity: KeyRound, ownerRequests: BellRing,
+  work: ClipboardList, requests: BellRing, housekeeping: Sparkles, maintenance: Wrench, rooms: BedDouble,
+  reports: BarChart3, staff: UsersGear, settings: Settings, services: Tags,
+  frontDesk: CalendarRange, roomsUpkeep: BedDouble, setup: Settings, ownerHotel: Hotel, ownerAccount: UsersGear,
+  overview: LayoutDashboard, ownerReports: BarChart3, ownerRooms: BedDouble, ownerServices: Tags,
+  ownerListing: Globe, ownerTeam: UsersGear, ownerPlan: BadgeCheck, ownerSecurity: KeyRound, ownerRequests: BellRing,
 }
 
 const COLLAPSE_KEY = 'sncinn-sidebar-collapsed'
@@ -147,8 +149,15 @@ function SyncStatus() {
   return null // all saved and online: nothing to say
 }
 
+// The screens of a section this account can open, in menu order.
+function sectionPages(section, portal, role, has, solo) {
+  return PAGES.filter((p) => p.section === section && p.portal === portal && p.roles.includes(role) && has(p.feature) && !(solo && p.team))
+}
+const isOn = (p, pathname) => Boolean(matchPath({ path: p.path, end: p.end ?? false }, pathname))
+
 function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
   const { role, has, access } = useSession()
+  const { pathname } = useLocation()
   const leave = useLeave()
   const staff = !['owner', 'manager'].includes(role)
   // Small (one account): no team page, and no locked extras, so the one
@@ -161,7 +170,7 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
       <nav className={`flex-1 space-y-5 overflow-y-auto pb-4 ${collapsed ? 'px-2' : 'px-3'}`} aria-label="SNCInn">
         {GROUPS[portal].map((group) => {
           // Only what this hotel has: no locked extras (plans live on the website).
-          const items = menuFor(role).filter((n) => n.portal === portal && n.group === group && has(n.feature) && !(solo && n.team))
+          const items = condense(menuFor(role).filter((n) => n.portal === portal && n.group === group && has(n.feature) && !(solo && n.team)))
             .map((n) => ({ ...n, to: n.path, icon: ICONS[n.key] }))
           if (!items.length) return null
           return (
@@ -173,13 +182,17 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
                 {items.map((n) => {
                   const Icon = n.icon
                   const locked = n.feature && !has(n.feature)
-                  const count = n.count && !locked ? counts[n.count] : 0
+                  const count = n.members
+                    ? n.members.reduce((sum, m) => sum + (m.count ? counts[m.count] ?? 0 : 0), 0)
+                    : n.count && !locked ? counts[n.count] : 0
                   const label = staff && n.staffLabel ? n.staffLabel : n.label
+                  // A section is lit on any of its screens (and their detail pages).
+                  const sectionOn = n.members ? sectionPages(n.section, portal, role, has, solo).some((m) => isOn(m, pathname)) : undefined
                   return (
                     <li key={n.to}>
                       <NavLink to={n.to} end={n.end} onClick={onNavigate} title={collapsed ? label : undefined}
-                        className={({ isActive }) => `group relative flex items-center rounded-lg py-2.5 text-sm transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.08] font-semibold text-primary' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}`}>
-                        {({ isActive }) => (
+                        className={({ isActive: own }) => { const isActive = sectionOn ?? own; return `group relative flex items-center rounded-lg py-2.5 text-sm transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.08] font-semibold text-primary' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}` }}>
+                        {({ isActive: own }) => { const isActive = sectionOn ?? own; return (
                           <>
                             {isActive && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary" aria-hidden="true" />}
                             <Icon size={collapsed ? 20 : 18} className={isActive ? 'text-primary' : 'text-white/60 group-hover:text-white'} aria-hidden="true" />
@@ -198,7 +211,7 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
                               </>
                             )}
                           </>
-                        )}
+                        ) }}
                       </NavLink>
                     </li>
                   )
@@ -218,14 +231,27 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
             {collapsed ? <span className="sr-only">Expand menu</span> : 'Collapse menu'}
           </button>
         )}
-        <button type="button" onClick={leave} title={collapsed ? (isDemo ? 'Exit demo' : 'Log out') : undefined}
+        <button type="button" onClick={leave} title={collapsed ? 'Log out' : undefined}
           className={`flex w-full items-center rounded-lg py-2.5 text-sm font-semibold text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200 ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
           <LogOut size={collapsed ? 19 : 18} aria-hidden="true" />
-          {collapsed ? <span className="sr-only">{isDemo ? 'Exit demo' : 'Log out'}</span> : (isDemo ? 'Exit demo' : 'Log out')}
+          {collapsed ? <span className="sr-only">Log out</span> : 'Log out'}
         </button>
       </div>
     </div>
   )
+}
+
+// Tabs for the section the open screen belongs to (only on the section's own
+// screens, not on detail pages such as one booking).
+function SectionNav({ portal, counts }) {
+  const { role, has, access } = useSession()
+  const { pathname } = useLocation()
+  const solo = access.accounts === 1
+  const here = PAGES.find((p) => p.portal === portal && p.section && matchPath({ path: p.path, end: true }, pathname))
+  if (!here) return null
+  const tabs = sectionPages(here.section, portal, role, has, solo)
+  if (tabs.length < 2) return null
+  return <SectionTabs label={SECTIONS[here.section].label} tabs={tabs.map((t) => ({ to: t.path, label: t.tab ?? t.label, count: t.count ? counts[t.count] : 0 }))} />
 }
 
 // "Install app": offered when the browser allows installing the app.
@@ -296,7 +322,7 @@ function ProfileMenu({ portal }) {
           )}
           <div className="p-1.5">
             {(portal === 'owner'
-              ? [['/sncinn/owner/listing', Globe, 'Hotel & website'], ['/sncinn/owner/team', ShieldCheck, 'Your manager'], ['/sncinn/owner/security', KeyRound, 'Sign-in & security']]
+              ? [['/sncinn/owner/listing', Globe, 'Hotel & website'], ['/sncinn/owner/team', UsersGear, 'Your manager'], ['/sncinn/owner/security', KeyRound, 'Sign-in & security']]
               : [
                   ...(can('manager') ? [['/sncinn/app/settings', Settings, 'Hotel settings']] : []),
                   ['/sncinn/app/security', KeyRound, 'Sign-in & security'], ['/sncinn/app/sync', RefreshCw, 'Offline & sync'],
@@ -306,7 +332,7 @@ function ProfileMenu({ portal }) {
               </Link>
             ))}
             <button role="menuitem" type="button" onClick={leave} className="mt-1 flex w-full items-center gap-3 rounded-xl border-t border-gray-100 px-3 py-2.5 text-left text-sm font-semibold text-red-600 hover:bg-red-50">
-              <LogOut size={16} aria-hidden="true" /> {isDemo ? 'Exit demo' : 'Sign out'}
+              <LogOut size={16} aria-hidden="true" /> Log out
             </button>
           </div>
         </div>
@@ -465,6 +491,7 @@ export default function Shell({ portal = 'manager' }) {
       <IdleGuard />
 
       <main key={location.pathname} className="mx-auto max-w-none px-4 py-7 sm:px-6 lg:px-8 lg:py-9 motion-safe:animate-[fade-in-up_0.35s_ease]">
+        <SectionNav portal={portal} counts={counts} />
         <Outlet />
       </main>
 

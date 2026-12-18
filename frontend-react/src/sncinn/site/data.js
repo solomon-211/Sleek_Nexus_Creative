@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import {
   CalendarRange, LogIn, Receipt, BellRing, Sparkles, Wrench, ClipboardList, BarChart3, ShieldCheck, WifiOff,
-  QrCode, Building2, FileSpreadsheet, History, Users, Banknote, BedDouble,
+  UserRound, Building2, FileSpreadsheet, History, Users, Banknote, BedDouble,
 } from '../icons'
 import { publicClient } from '../lib/client'
 
@@ -27,7 +27,7 @@ export const FEATURE_GROUPS = [
   {
     id: 'guests', title: 'Guest experience', blurb: 'Guests ask, staff answer, nobody waits.',
     items: [
-      { icon: QrCode, title: 'In-room QR portal', desc: 'Guests scan the code in their room to see their stay and bill and ask for towels, cleaning, food or repairs. No app to install.' },
+      { icon: UserRound, title: 'Guest portal', desc: 'Guests sign in on their own phone to see their stay and bill and to report a problem or ask for towels, cleaning, food or repairs. Nothing in the room to scan or lose.' },
       { icon: BellRing, title: 'Instant alerts', desc: 'Requests pop up on staff screens the moment they are sent, and are flagged if nobody answers within 15 minutes.' },
       { icon: Building2, title: 'Online booking page', desc: 'Your hotel listed on the SNCInn website with rooms and rates. Booking requests land straight on your calendar.' },
     ],
@@ -45,7 +45,7 @@ export const FEATURE_GROUPS = [
     items: [
       { icon: BarChart3, title: 'Dashboard & reports', desc: 'Occupancy, money in, the next seven nights, average rate and revenue per room, exportable to Excel.' },
       { icon: History, title: 'Audit trail', desc: 'Who changed what and when: every booking, rate, payment and staff change is recorded.' },
-      { icon: ShieldCheck, title: 'Access that fits your hotel', desc: 'Small: one manager account. Medium: a manager and staff. Custom: owner, manager, reception, housekeeping and maintenance, each seeing only what they need. Tenants use the room QR code on every plan.' },
+      { icon: ShieldCheck, title: 'Access that fits your hotel', desc: 'Small: one manager account. Medium: a manager and staff. Custom: owner, manager, reception, housekeeping and maintenance, each seeing only what they need. Guests use their own guest portal on every plan.' },
     ],
   },
   {

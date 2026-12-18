@@ -18,8 +18,6 @@ export function HotelCard({ hotel }) {
   return (
     <Link to={`/sncinn/hotels/${hotel.slug}`} className="card group flex h-full flex-col overflow-hidden hover:-translate-y-1">
       <div className={`relative flex h-48 items-end overflow-hidden p-5 ${coverFor(hotel.slug)}`}>
-        {/* The website's solid dot pattern over the hotel's colour */}
-        <span className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.14)_1.2px,transparent_1.4px)] bg-[length:18px_18px]" aria-hidden="true" />
         {hotel.photos?.[0] && (
           <>
             <img src={hotel.photos[0].url} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />

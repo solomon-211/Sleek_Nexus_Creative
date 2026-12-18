@@ -64,7 +64,8 @@ export default function SiteLayout() {
 
           <div className="hidden flex-shrink-0 items-center gap-2 lg:flex xl:gap-4">
             <Link to="/sncinn/login" className="flex items-center whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold uppercase text-dark transition-colors hover:bg-gray-100">Sign in</Link>
-            <Link to="/sncinn/contact" className="btn-primary whitespace-nowrap px-5 py-2.5 text-sm uppercase">Get started</Link>
+            {/* Navy while you are on the contact page it opens. */}
+            <NavLink to="/sncinn/contact" className={({ isActive }) => `btn-primary whitespace-nowrap px-6 py-2.5 text-sm font-bold uppercase tracking-wide ${isActive ? '!bg-dark !text-white' : ''}`}>Get started</NavLink>
           </div>
 
           {/* Hamburger, as on the SNC navbar */}
@@ -111,7 +112,6 @@ export default function SiteLayout() {
         {/* The orange band, as on the Sleek Nexus Creative footer. The slanted
             orange bars of the call-to-action above run down into it. */}
         <section className="relative overflow-hidden bg-primary text-white" aria-label="Not ready yet?">
-          <div className="pointer-events-none absolute inset-0 bg-motif-light opacity-[0.12]" />
           <div className="container-page relative flex flex-col items-start justify-between gap-6 py-10 sm:flex-row sm:items-center sm:py-12">
             <div>
               <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[#13232D]">Not ready yet?</p>

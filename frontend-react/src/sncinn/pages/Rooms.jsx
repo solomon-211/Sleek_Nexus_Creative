@@ -1,7 +1,7 @@
-// Rooms: live status board for everyone; room types, rooms and the printable
-// in-room QR codes for owners and managers.
-import { useEffect, useState } from 'react'
-import QRCode from 'qrcode'
+// Rooms: live status board for everyone; room types and rooms for owners and
+// managers. Guests report problems from their own guest portal, so nothing in
+// the room has to be printed, scanned or kept from getting lost.
+import { useState } from 'react'
 import { useSession } from '../lib/session'
 import { PLANS } from '../lib/plans'
 import { useQuery } from '../lib/offline'
@@ -26,7 +26,6 @@ export default function Rooms() {
   return (
     <>
       <PageHead eyebrow="Operations" title="Rooms" subtitle={admin ? 'Every room and its status right now. Tap a room to change it.' : 'Every room and its status right now. Your manager sets room status.'} actions={admin && <>
-        <Button variant="outline" icon="fa-qrcode" onClick={() => setModal({ kind: 'qr' })} disabled={!rooms.data?.length}>Print QR codes</Button>
         <Button variant="outline" icon="fa-layer-group" onClick={() => setModal({ kind: 'type' })}>Add room type</Button>
         <Button icon="fa-plus" onClick={() => setModal({ kind: 'room' })} disabled={!types.data?.length || atLimit}>Add room</Button>
       </>} />
@@ -90,7 +89,6 @@ export default function Rooms() {
       )}
       {modal?.kind === 'type' && <TypeModal hotel={hotel} type={modal.type} onClose={() => setModal(null)} />}
       {modal?.kind === 'room' && <RoomModal hotel={hotel} room={modal.room} types={types.data ?? []} onClose={() => setModal(null)} />}
-      {modal?.kind === 'qr' && <QrSheet hotel={hotel} rooms={rooms.data ?? []} onClose={() => setModal(null)} />}
     </>
   )
 }
@@ -139,34 +137,6 @@ function RoomModal({ hotel, room, types, onClose }) {
         <Field label="Notes"><Textarea name="notes" defaultValue={room?.notes ?? ''} /></Field>
         <Button type="submit" className="w-full" disabled={act.busy}>Save</Button>
       </Form>
-    </Modal>
-  )
-}
-
-// A printable sheet: one card per room with its QR code. Guests scan it to
-// reach /sncinn/r/<code> and send a request.
-function QrSheet({ hotel, rooms, onClose }) {
-  const [codes, setCodes] = useState({})
-  useEffect(() => {
-    Promise.all(rooms.map(async (r) => [r.id, await QRCode.toDataURL(`${window.location.origin}/sncinn/r/${r.qr_token}`, { margin: 1, width: 360 })]))
-      .then((pairs) => setCodes(Object.fromEntries(pairs)))
-  }, [rooms])
-  return (
-    <Modal title="In-room QR codes" onClose={onClose} wide>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <p className="text-sm text-gray-600">Print, cut out, and place one in each room.</p>
-        <Button icon="fa-print" onClick={() => window.print()}>Print</Button>
-      </div>
-      <div className="qr-sheet grid grid-cols-2 gap-4 sm:grid-cols-3">
-        {rooms.map((r) => (
-          <div key={r.id} className="break-inside-avoid rounded-xl border-2 border-dashed border-gray-300 p-4 text-center">
-            <p className="text-xs font-bold uppercase tracking-wide text-primary">{hotel.name}</p>
-            <p className="font-heading text-xl font-black">Room {r.number}</p>
-            {codes[r.id] ? <img src={codes[r.id]} alt={`QR code for room ${r.number}`} className="mx-auto my-2 w-full max-w-[160px]" /> : <Loading label="" />}
-            <p className="text-xs text-gray-600">Need something? Scan to ask, no app needed.</p>
-          </div>
-        ))}
-      </div>
     </Modal>
   )
 }

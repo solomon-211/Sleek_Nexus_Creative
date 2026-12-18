@@ -1,15 +1,16 @@
 // Today at a glance, only what needs doing: tonight's occupancy, four
 // numbers to act on, who is arriving / staying / leaving (one tap to act),
-// open guest requests and a live board of every room. Trends and money
-// breakdowns live in Reports.
+// open guest requests, the next seven nights, and a live board of every room
+// (tap a room to change its status right here). Trends and money breakdowns
+// live in Reports.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, LogIn, LogOut } from '../icons'
 import { useSession } from '../lib/session'
 import { useQuery } from '../lib/offline'
-import { read } from '../lib/api'
+import { read, write, useAction } from '../lib/api'
 import { isoDate, addDays, shortDay, usd, ssp, ago, REQUEST_KINDS, ROOM_STATUS } from '../lib/format'
-import { Avatar, Badge, Card, Empty, Loading, QueryState, Stat, Tabs, toneClass } from '../ui'
+import { Avatar, Badge, Card, Empty, Loading, Modal, Notice, QueryState, Stat, Tabs, toneClass } from '../ui'
 
 export default function Dashboard() {
   const { hotel, membership } = useSession()
@@ -22,6 +23,7 @@ export default function Dashboard() {
   const stays = useQuery(`dash-bookings:${h}:${today}`, () => read.bookings(h, { from: addDays(today, -1), to: addDays(today, 1) }))
   const money = useQuery(`dash-pay:${h}:${monthStart}`, () => read.payments(h, monthStart, addDays(today, 1)))
   const requests = useQuery(`requests:${h}`, () => read.requests(h))
+  const week = useQuery(`dash-week:${h}:${today}`, () => read.bookingsBetween(h, today, addDays(today, 7)))
   const inHouseIds = (stays.data ?? []).filter((b) => b.status === 'checked_in').map((b) => b.id)
   const folios = useQuery(inHouseIds.length ? `dash-folios:${inHouseIds.join(',').slice(0, 200)}:${inHouseIds.length}` : null, () => read.folios(inHouseIds))
 
@@ -78,12 +80,12 @@ export default function Dashboard() {
       {/* ── What needs you ── */}
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Link to="/sncinn/app/requests" className="block rounded-2xl transition-transform hover:-translate-y-0.5">
-          <Stat label="Open guest requests" value={open.length} sub={overdue ? `${overdue} waiting too long` : open.length ? 'All within time' : 'All caught up'} icon="fa-bell" tone={overdue ? 'red' : open.length ? 'orange' : 'green'} />
+          <Stat label="Open guest requests" value={open.length} sub={overdue ? `${overdue} waiting too long` : open.length ? 'All within time' : 'All caught up'} icon="fa-bell-concierge" tone={overdue ? 'red' : open.length ? 'orange' : 'green'} />
         </Link>
         <Link to="/sncinn/app/rooms" className="block rounded-2xl transition-transform hover:-translate-y-0.5">
-          <Stat label="Rooms to clean" value={toClean} sub={cleaning ? `${cleaning} being cleaned now` : toClean ? 'Waiting for housekeeping' : 'Every room is ready'} icon="fa-broom" tone={toClean ? 'orange' : 'green'} />
+          <Stat label="Rooms to clean" value={toClean} sub={cleaning ? `${cleaning} being cleaned now` : toClean ? 'Waiting for housekeeping' : 'Every room is ready'} icon="fa-spray-can-sparkles" tone={toClean ? 'orange' : 'green'} />
         </Link>
-        <Stat label="Money in today" value={usd(todayPaid)} sub={`${ssp(todayPaid * rate)} · ${usd(monthPaid)} this month`} icon="fa-money-bill-wave" tone="navy" />
+        <Stat label="Money in today" value={usd(todayPaid)} sub={`${ssp(todayPaid * rate)} · ${usd(monthPaid)} this month`} icon="fa-hand-holding-dollar" tone="navy" />
         <Stat label="Owed by guests in house" value={usd(owed)} sub={owed > 0 ? ssp(owed * rate) : 'All in-house bills are paid'} icon="fa-file-invoice-dollar" tone={owed > 0 ? 'red' : 'green'} />
       </div>
 
@@ -122,7 +124,7 @@ export default function Dashboard() {
         </Card>
 
         {/* ── Guest requests ── */}
-        <Card className="xl:col-span-2" padded={false} title="Guest requests" subtitle="From guests' accounts and the room QR codes"
+        <Card className="xl:col-span-2" padded={false} title="Guest requests" subtitle="Sent from guests' portals and logged at the desk"
           actions={<Link to="/sncinn/app/requests" className="text-sm font-semibold text-[#A8420B] hover:underline">All</Link>}>
           {open.length === 0 ? <Empty icon="fa-bell" title="All caught up">New requests appear here instantly.</Empty> : (
             <ul className="divide-y divide-gray-100 p-2">
@@ -145,10 +147,16 @@ export default function Dashboard() {
           )}
         </Card>
 
+        {/* ── Next seven nights ── */}
+        <Card className="xl:col-span-5" title="Next 7 nights" subtitle="Rooms booked each night, with arrivals and departures"
+          actions={<Link to="/sncinn/app/calendar" className="text-sm font-semibold text-[#A8420B] hover:underline">Open calendar</Link>}>
+          <WeekAhead bookings={week.data ?? []} sellable={sellable} today={today} />
+        </Card>
+
         {/* ── Room board ── */}
         <Card className="xl:col-span-5" title="Room board" subtitle="Every room, live. Tap one to change its status."
           actions={<Link to="/sncinn/app/rooms" className="text-sm font-semibold text-[#A8420B] hover:underline">Manage rooms</Link>}>
-          <RoomBoard rooms={roomList} />
+          <RoomBoard rooms={roomList} bookings={inHouse} />
         </Card>
 
       </div>
@@ -177,25 +185,32 @@ function OccupancyRing({ pct, occupied, sellable }) {
 }
 
 const BOARD_TONES = { available: 'green', occupied: 'blue', dirty: 'orange', cleaning: 'yellow', out_of_service: 'red' }
+const SHORT = { available: 'Free', occupied: 'In use', dirty: 'Dirty', cleaning: 'Cleaning', out_of_service: 'Out' }
 
-function RoomBoard({ rooms }) {
+function RoomBoard({ rooms, bookings }) {
+  const [room, setRoom] = useState(null)
+  const setStatus = useAction((id, status) => write.setRoomStatus(id, status))
   const floors = [...new Set(rooms.map((r) => r.floor ?? ''))].sort()
   const counts = rooms.reduce((acc, r) => ({ ...acc, [r.status]: (acc[r.status] ?? 0) + 1 }), {})
+  const guestIn = (r) => bookings.find((b) => b.room_id === r.id || b.rooms?.number === r.number)
   return (
     <div>
       <div className="space-y-3">
         {floors.map((f) => (
           <div key={f} className="flex items-start gap-3">
-            <span className="w-14 flex-shrink-0 pt-4 text-[0.7rem] font-bold uppercase tracking-wider text-gray-400">{f ? `Floor ${f}` : '—'}</span>
+            <span className="w-14 flex-shrink-0 pt-5 text-[0.7rem] font-bold uppercase tracking-wider text-gray-400">{f ? `Floor ${f}` : '—'}</span>
             <div className="flex flex-1 flex-wrap gap-2">
               {rooms.filter((r) => (r.floor ?? '') === f).map((r) => {
                 const tone = BOARD_TONES[r.status]
+                const g = r.status === 'occupied' ? guestIn(r) : null
                 return (
-                  <Link key={r.id} to="/sncinn/app/rooms" title={`Room ${r.number}: ${ROOM_STATUS[r.status].label}`} aria-label={`Room ${r.number}: ${ROOM_STATUS[r.status].label}`}
-                    className={`relative flex h-12 w-16 items-center justify-center rounded-xl border transition-transform hover:-translate-y-0.5 ${toneClass(tone, 'soft')}`}>
+                  <button key={r.id} type="button" onClick={() => setRoom(r)}
+                    title={`Room ${r.number} · ${r.room_types?.name ?? ''} · ${ROOM_STATUS[r.status].label}${g ? ` · ${g.guests?.full_name}` : ''}`}
+                    aria-label={`Room ${r.number}: ${ROOM_STATUS[r.status].label}. Change status`}
+                    className={`flex h-14 w-[4.5rem] flex-col items-center justify-center gap-0.5 rounded-xl border transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${toneClass(tone, 'soft')}`}>
                     <span className="font-heading text-base font-black leading-none">{r.number}</span>
-                    <span className={`absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full ${toneClass(tone, 'dot')}`} aria-hidden="true" />
-                  </Link>
+                    <span className="flex items-center gap-1 text-[0.65rem] font-semibold leading-none opacity-80"><span className={`h-1.5 w-1.5 rounded-full ${toneClass(tone, 'dot')}`} aria-hidden="true" />{SHORT[r.status]}</span>
+                  </button>
                 )
               })}
             </div>
@@ -210,6 +225,64 @@ function RoomBoard({ rooms }) {
           </span>
         ))}
       </div>
+
+      {room && (
+        <Modal title={`Room ${room.number}`} subtitle={[room.room_types?.name, guestIn(room)?.guests?.full_name && `${guestIn(room).guests.full_name} is staying`].filter(Boolean).join(' · ')} onClose={() => setRoom(null)}>
+          {setStatus.error && <div className="mb-3"><Notice>{setStatus.error}</Notice></div>}
+          <div className="grid gap-2">
+            {Object.entries(ROOM_STATUS).map(([k, v]) => (
+              <button key={k} type="button" disabled={setStatus.busy || room.status === k}
+                onClick={async () => { if ((await setStatus.run(room.id, k)).ok) setRoom(null) }}
+                className={`flex items-center gap-3 rounded-xl border-2 px-4 py-3 text-left font-semibold disabled:cursor-default ${room.status === k ? 'border-primary bg-primary/5' : 'border-gray-200 hover:border-gray-300'}`}>
+                <span className={`h-2.5 w-2.5 rounded-full ${toneClass(BOARD_TONES[k], 'dot')}`} aria-hidden="true" />
+                <span className="flex-1">{v.label}</span>
+                {room.status === k && <span className="text-xs font-semibold text-gray-500">Now</span>}
+              </button>
+            ))}
+          </div>
+          {room.status === 'occupied' && <p className="mt-3 text-xs text-gray-500">Check-in and check-out set this automatically. Change it here only to correct a mistake.</p>}
+        </Modal>
+      )}
+    </div>
+  )
+}
+
+// One bar per night: how many sellable rooms are booked. Single series, so no
+// legend; today and the busiest night carry their number, every bar shows it on
+// hover, and a hidden table reads it all out for screen readers.
+function WeekAhead({ bookings, sellable, today }) {
+  const live = bookings.filter((b) => b.status === 'reserved' || b.status === 'checked_in')
+  const nights = Array.from({ length: 7 }, (_, i) => {
+    const d = addDays(today, i)
+    const booked = new Set(live.filter((b) => b.check_in <= d && b.check_out > d).map((b) => b.room_id)).size
+    return {
+      d, booked,
+      pct: sellable ? Math.min(100, Math.round((booked / sellable) * 100)) : 0,
+      arrive: live.filter((b) => b.check_in === d).length,
+      leave: bookings.filter((b) => b.check_out === d && b.status !== 'cancelled').length,
+    }
+  })
+  const peak = nights.reduce((m, n, i) => (n.pct > nights[m].pct ? i : m), 0)
+  return (
+    <div>
+      <div className="grid grid-cols-7 gap-2 sm:gap-4">
+        {nights.map((n, i) => (
+          <div key={n.d} className="group flex flex-col items-center">
+            <div className="relative flex h-36 w-full items-end justify-center rounded-lg bg-gray-50">
+              <span className={`absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md px-1.5 text-xs font-bold text-dark ${i === 0 || i === peak ? '' : 'opacity-0 group-hover:opacity-100'}`}>{n.pct}%</span>
+              <div className="w-3/5 max-w-[3rem] rounded-t bg-dark transition-[height] duration-700" style={{ height: `${Math.max(n.pct, 2)}%` }}
+                title={`${shortDay(n.d)}: ${n.booked} of ${sellable} rooms booked (${n.pct}%), ${n.arrive} arriving, ${n.leave} leaving`} />
+            </div>
+            <p className={`mt-2 text-xs font-bold ${i === 0 ? 'text-[#A8420B]' : 'text-dark'}`}>{i === 0 ? 'Tonight' : new Date(`${n.d}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' })}</p>
+            <p className="mt-0.5 text-[0.7rem] text-gray-500">{n.arrive} in · {n.leave} out</p>
+          </div>
+        ))}
+      </div>
+      <table className="sr-only">
+        <caption>Rooms booked over the next seven nights</caption>
+        <thead><tr><th>Night</th><th>Rooms booked</th><th>Occupancy</th><th>Arriving</th><th>Leaving</th></tr></thead>
+        <tbody>{nights.map((n) => <tr key={n.d}><td>{shortDay(n.d)}</td><td>{n.booked} of {sellable}</td><td>{n.pct}%</td><td>{n.arrive}</td><td>{n.leave}</td></tr>)}</tbody>
+      </table>
     </div>
   )
 }

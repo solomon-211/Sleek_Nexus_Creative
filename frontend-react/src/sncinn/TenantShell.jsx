@@ -9,7 +9,6 @@ import {
   LayoutDashboard, ConciergeBell, Receipt, CalendarPlus, CalendarDays, UserRound, LogOut, Menu, X,
   PanelLeftClose, PanelLeftOpen, Hotel, KeyRound, ChevronDown,
 } from './icons'
-import { isDemo } from './lib/client'
 import { useSession } from './lib/session'
 import { useTenant } from './lib/tenant'
 import { TENANT_PAGES, TENANT_GROUPS } from './lib/access'
@@ -76,10 +75,10 @@ function Sidebar({ counts, collapsed = false, onToggle, onNavigate }) {
             {collapsed ? <span className="sr-only">Expand menu</span> : 'Collapse menu'}
           </button>
         )}
-        <button type="button" onClick={() => signOut()} title={collapsed ? (isDemo ? 'Exit demo' : 'Sign out') : undefined}
+        <button type="button" onClick={() => signOut()} title={collapsed ? 'Log out' : undefined}
           className={`flex w-full items-center rounded-lg py-2.5 text-sm font-semibold text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200 ${collapsed ? 'justify-center' : 'gap-3 px-3'}`}>
           <LogOut size={collapsed ? 19 : 18} aria-hidden="true" />
-          {collapsed ? <span className="sr-only">{isDemo ? 'Exit demo' : 'Sign out'}</span> : (isDemo ? 'Exit demo' : 'Sign out')}
+          {collapsed ? <span className="sr-only">Log out</span> : 'Log out'}
         </button>
       </div>
     </div>
@@ -121,7 +120,7 @@ function ProfileMenu({ name }) {
               </Link>
             ))}
             <button role="menuitem" type="button" onClick={() => signOut()} className="mt-1 flex w-full items-center gap-3 rounded-xl border-t border-gray-100 px-3 py-2.5 text-left text-sm font-semibold text-red-600 hover:bg-red-50">
-              <LogOut size={16} aria-hidden="true" /> {isDemo ? 'Exit demo' : 'Sign out'}
+              <LogOut size={16} aria-hidden="true" /> Log out
             </button>
           </div>
         </div>

@@ -21,7 +21,7 @@ export const FEATURES = {
 const MEDIUM = ['housekeeping', 'maintenance', 'work_orders', 'staff_reports', 'audit', 'exports']
 
 // Who can sign in, by plan. Tenants (hotel guests) never need an account:
-// they use the in-room QR portal on every plan. The database enforces the
+// they use the guest portal on every plan. The database enforces the
 // same rules (plan_roles / plan_account_limit in the migration).
 //   Every plan: three kinds of account, each with its own sign-in: the owner
 //           (tracks how the hotel is doing), the manager (runs the hotel and
@@ -51,7 +51,7 @@ export const PLANS = {
   small: {
     name: 'Small', rooms: 15, price: '$49', period: '/month', subtitle: 'Up to 15 rooms',
     features: [],
-    sells: ['Owner + manager accounts, each with their own sign-in', 'Guest accounts + room QR portal', 'Your services on your website, ordered by guests', 'Unlimited bookings', 'Check-in / check-out', 'Billing & receipts (USD + SSP)', 'Guest service requests', 'Manager dashboard', 'Email support'],
+    sells: ['Owner + manager accounts, each with their own sign-in', 'Guest accounts + guest portal', 'Your services on your website, ordered by guests', 'Unlimited bookings', 'Check-in / check-out', 'Billing & receipts (USD + SSP)', 'Guest service requests', 'Manager dashboard', 'Email support'],
   },
   medium: {
     name: 'Medium', rooms: 50, price: '$99', period: '/month', subtitle: 'Up to 50 rooms', popular: true,

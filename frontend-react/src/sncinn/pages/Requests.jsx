@@ -34,7 +34,7 @@ export default function Requests() {
   return (
     <>
       <PageHead eyebrow={owner ? 'Guests' : 'Guest services'} title="Requests & orders"
-        subtitle="What guests send from their account or the QR code in their room. Reply, and the guest sees your answer in their account."
+        subtitle="What guests report and ask for from their guest portal. Reply, and the guest sees your answer in their account."
         actions={!owner && <Button icon="fa-plus" onClick={() => setAdding(true)}>Log a request</Button>} />
       <QueryState query={q} />
       {act.error && <div className="mb-4"><Notice>{act.error}</Notice></div>}

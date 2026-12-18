@@ -66,7 +66,7 @@ export default function Contact() {
       />
 
       {/* Contact Form + Info */}
-      <section className="py-12 sm:py-16">
+      <section id="message" className="py-12 sm:py-16">
         <div className="container-page">
           <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
 

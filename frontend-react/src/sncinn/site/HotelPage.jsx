@@ -4,9 +4,9 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { MapPin, Phone, Mail, Clock3, Users, Check, Loader2, CircleCheck, ArrowLeft, BedDouble, Images } from '../icons'
-import PhotoGallery from './PhotoGallery'
+import PhotoGallery, { PhotoViewer } from './PhotoGallery'
 import { publicClient, isConfigured } from '../lib/client'
-import { isoDate, addDays, nightsBetween, usd, ssp, day, SERVICE_CATEGORIES } from '../lib/format'
+import { isoDate, addDays, nightsBetween, usd, ssp, day, SERVICE_CATEGORIES, roomPhotos, servicePhotos } from '../lib/format'
 import { useHotels, coverFor } from './data'
 
 export default function HotelPage() {
@@ -19,6 +19,7 @@ export default function HotelPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const [done, setDone] = useState(null)
+  const [viewer, setViewer] = useState(null)
 
   if (hotels === undefined) return <div className="flex justify-center py-32"><Loader2 className="animate-spin text-gray-400" aria-label="Loading" /></div>
   if (!hotel) {
@@ -58,7 +59,6 @@ export default function HotelPage() {
       </Helmet>
 
       <section className={`relative overflow-hidden text-white ${coverFor(hotel.slug)}`}>
-        <span className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.14)_1.2px,transparent_1.4px)] bg-[length:18px_18px]" aria-hidden="true" />
         {hotel.photos?.[0] && <img src={hotel.photos[0].url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />}
         <div className={`absolute inset-0 ${hotel.photos?.[0] ? 'bg-gradient-to-r from-dark/90 via-dark/70 to-dark/30' : 'bg-dark/40'}`} aria-hidden="true" />
         <div className="container-page relative pb-20 pt-10 sm:pb-28">
@@ -84,7 +84,7 @@ export default function HotelPage() {
 
           <section>
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="font-heading text-2xl font-black text-dark">Rooms & grounds</h2>
+              <h2 className="font-heading text-2xl font-black text-dark">Photos</h2>
               {hotel.photos?.length > 0 && <span className="flex items-center gap-1.5 text-sm text-gray-500"><Images size={15} aria-hidden="true" /> {hotel.photos.length} photo{hotel.photos.length === 1 ? '' : 's'}</span>}
             </div>
             <PhotoGallery photos={hotel.photos ?? []} hotelName={hotel.name} demo={isDemoHotel} />
@@ -103,23 +103,35 @@ export default function HotelPage() {
           <section>
             <h2 className="font-heading text-2xl font-black text-dark">Rooms & rates</h2>
             <div className="mt-4 grid gap-4">
-              {hotel.room_types.map((t) => (
-                <button key={t.id} type="button" onClick={() => setTypeId(t.id)} aria-pressed={type.id === t.id}
-                  className={`flex flex-wrap items-center gap-4 overflow-hidden rounded-2xl border-2 bg-white p-3 pr-5 text-left transition-all sm:flex-nowrap ${type.id === t.id ? 'border-primary shadow-[0_10px_30px_rgba(254,127,45,0.15)]' : 'border-gray-200 hover:border-gray-300'}`}>
-                  {t.photo_url
-                    ? <img src={t.photo_url} alt={`${t.name} room`} className="h-28 w-full flex-shrink-0 rounded-xl object-cover sm:w-40" />
-                    : <span className="flex h-28 w-full flex-shrink-0 flex-col items-center justify-center gap-1 rounded-xl bg-gray-100 text-xs text-gray-400 sm:w-40"><BedDouble size={26} aria-hidden="true" />Photo coming soon</span>}
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-heading text-lg font-black text-dark">{t.name}</span>
-                    {t.description && <span className="block text-sm text-gray-600">{t.description}</span>}
-                    <span className="mt-1 flex items-center gap-1.5 text-sm text-gray-500"><Users size={14} aria-hidden="true" /> Sleeps {t.capacity}</span>
-                  </span>
-                  <span className="ml-auto text-right">
-                    <span className="block font-heading text-2xl font-black text-dark">{usd(t.rate_usd)}</span>
-                    <span className="block text-xs text-gray-500">per night · {ssp(t.rate_usd * rate)}</span>
-                  </span>
-                </button>
-              ))}
+              {hotel.room_types.map((t) => {
+                const pics = [...(t.photo_url ? [{ url: t.photo_url, caption: `${t.name} room` }] : []), ...roomPhotos(hotel.photos, t.name)]
+                const on = type.id === t.id
+                return (
+                  <div key={t.id} className={`flex flex-wrap items-stretch gap-4 overflow-hidden rounded-2xl border-2 bg-white p-3 transition-all sm:flex-nowrap ${on ? 'border-primary shadow-[0_10px_30px_rgba(254,127,45,0.15)]' : 'border-gray-200 hover:border-gray-300'}`}>
+                    {pics.length > 0
+                      ? <button type="button" onClick={() => setViewer({ photos: pics, title: `${t.name} · ${hotel.name}` })} className="group relative h-40 w-full flex-shrink-0 overflow-hidden rounded-xl sm:h-auto sm:min-h-[9rem] sm:w-56" aria-label={`See ${pics.length} photo${pics.length === 1 ? '' : 's'} of the ${t.name} room`}>
+                          <img src={pics[0].url} alt={pics[0].caption || `${t.name} room`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                          <span className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-full bg-dark/75 px-2.5 py-1 text-xs font-semibold text-white"><Images size={13} aria-hidden="true" />{pics.length} photo{pics.length === 1 ? '' : 's'}</span>
+                        </button>
+                      : <span className="flex h-40 w-full flex-shrink-0 flex-col items-center justify-center gap-1 rounded-xl bg-gray-100 text-xs text-gray-400 sm:h-auto sm:min-h-[9rem] sm:w-56"><BedDouble size={26} aria-hidden="true" />Photos coming soon</span>}
+                    <div className="flex min-w-0 flex-1 flex-col py-1 pr-2">
+                      <span className="block font-heading text-lg font-black text-dark">{t.name}</span>
+                      {t.description && <span className="block text-sm text-gray-600">{t.description}</span>}
+                      <span className="mt-1 flex items-center gap-1.5 text-sm text-gray-500"><Users size={14} aria-hidden="true" /> Sleeps {t.capacity}</span>
+                      <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-3">
+                        <span>
+                          <span className="block font-heading text-2xl font-black text-dark">{usd(t.rate_usd)}</span>
+                          <span className="block text-xs text-gray-500">per night · {ssp(t.rate_usd * rate)}</span>
+                        </span>
+                        <button type="button" onClick={() => setTypeId(t.id)} aria-pressed={on}
+                          className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-bold transition-colors ${on ? 'bg-dark text-white' : 'border border-gray-300 text-dark hover:border-dark'}`}>
+                          {on ? <><Check size={15} aria-hidden="true" /> Selected</> : 'Choose this room'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
             </div>
           </section>
 
@@ -127,17 +139,28 @@ export default function HotelPage() {
             <section>
               <h2 className="font-heading text-2xl font-black text-dark">Services</h2>
               <p className="mt-1 text-sm text-gray-500">Order any of these during your stay from your SNCInn guest account, or at the front desk.</p>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {hotel.services.map((x) => (
-                  <li key={x.name} className="flex items-start gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_8px_24px_rgba(16,24,40,0.08)]">
-                    <span className="icon-tile h-10 w-10"><i className={`fas ${SERVICE_CATEGORIES[x.category]?.icon ?? 'fa-concierge-bell'}`} aria-hidden="true" /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-bold text-dark">{x.name}</span>
-                      {x.description && <span className="block text-sm text-gray-600">{x.description}</span>}
-                    </span>
-                    <span className="text-right font-heading font-black text-dark">{x.price_usd == null ? <span className="text-sm text-gray-500">Ask</span> : usd(x.price_usd)}{x.unit && <span className="block text-xs font-medium text-gray-500">{x.unit}</span>}</span>
-                  </li>
-                ))}
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {hotel.services.map((x) => {
+                  const pics = servicePhotos(hotel.photos, x.name)
+                  const icon = SERVICE_CATEGORIES[x.category]?.icon ?? 'fa-concierge-bell'
+                  return (
+                    <li key={x.name} className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_8px_24px_rgba(16,24,40,0.08)]">
+                      {pics.length > 0
+                        ? <button type="button" onClick={() => setViewer({ photos: pics, title: `${x.name} · ${hotel.name}` })} className="group relative aspect-[16/9] overflow-hidden bg-gray-100" aria-label={`See ${pics.length} photo${pics.length === 1 ? '' : 's'} of ${x.name}`}>
+                            <img src={pics[0].url} alt={pics[0].caption || x.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                            {pics.length > 1 && <span className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-full bg-dark/75 px-2.5 py-1 text-xs font-semibold text-white"><Images size={13} aria-hidden="true" />{pics.length}</span>}
+                          </button>
+                        : <span className="flex aspect-[16/9] flex-col items-center justify-center gap-1.5 bg-gray-100 text-xs text-gray-400"><i className={`fas ${icon} text-2xl`} aria-hidden="true" />Photo coming soon</span>}
+                      <div className="flex flex-1 flex-col p-4">
+                        <span className="flex items-start justify-between gap-3">
+                          <span className="font-bold text-dark">{x.name}</span>
+                          <span className="whitespace-nowrap text-right font-heading font-black text-dark">{x.price_usd == null ? <span className="text-sm text-gray-500">Ask</span> : usd(x.price_usd)}{x.unit && <span className="block text-xs font-medium text-gray-500">{x.unit}</span>}</span>
+                        </span>
+                        {x.description && <span className="mt-1 block text-sm text-gray-600">{x.description}</span>}
+                      </div>
+                    </li>
+                  )
+                })}
               </ul>
             </section>
           )}
@@ -198,6 +221,7 @@ export default function HotelPage() {
           </div>
         </aside>
       </div>
+      {viewer && <PhotoViewer photos={viewer.photos} title={viewer.title} onClose={() => setViewer(null)} />}
     </>
   )
 }

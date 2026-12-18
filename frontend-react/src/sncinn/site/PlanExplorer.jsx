@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  Check, Lock, Sparkles, CalendarRange, LogIn, Users, Receipt, Banknote, QrCode, BellRing, Building2,
+  Check, Lock, Sparkles, CalendarRange, LogIn, Users, Receipt, Banknote, UserRound, BellRing, Building2,
   ClipboardList, Wrench, BarChart3, History, ShieldCheck, WifiOff, Download, Briefcase, LineChart, Headphones, GraduationCap, Plug, Hotel,
 } from '../icons'
 import { PLANS } from '../lib/plans'
@@ -37,7 +37,7 @@ const GROUPS = [
   {
     title: 'Guest experience',
     items: [
-      { icon: QrCode, title: 'In-room QR portal', from: 'small', desc: 'Guests scan a code in the room to see their stay and bill and to ask for anything. No app to install.' },
+      { icon: UserRound, title: 'Guest portal', from: 'small', desc: 'Guests sign in on their own phone to see their stay and bill and to report a problem or ask for anything. Nothing in the room to scan or lose.' },
       { icon: BellRing, title: 'Live guest requests', from: 'small', desc: 'Requests pop up on staff screens instantly and are flagged if nobody answers within 15 minutes.' },
       { icon: Building2, title: 'Listing on the SNCInn website', from: 'small', desc: 'Your hotel\'s page with rooms and rates; booking requests land straight on your calendar.' },
     ],
@@ -54,7 +54,7 @@ const GROUPS = [
     title: 'Management',
     items: [
       { icon: BarChart3, title: 'Manager dashboard', from: 'small', desc: 'Today\'s arrivals and departures, occupancy, money in and the next seven nights at a glance.' },
-      { icon: ShieldCheck, title: 'Manager account + tenant portal', from: 'small', desc: 'One sign-in runs the whole hotel. Tenants need no account: they scan the QR code in their room.' },
+      { icon: ShieldCheck, title: 'Manager account + tenant portal', from: 'small', desc: 'One sign-in runs the whole hotel. Guests report and order from their own guest portal.' },
       { icon: Users, title: 'Staff accounts', from: 'medium', desc: 'Your team gets their own sign-in. The manager hands out work, and each person sees only their own jobs.' },
       { icon: ShieldCheck, title: 'Full role-based access', from: 'large', desc: 'Owner, manager, reception, housekeeping and maintenance, each seeing only what they need.' },
       { icon: Users, title: 'Staff activity reports', from: 'medium', desc: 'See who did what, how much, and when, across your whole team.' },

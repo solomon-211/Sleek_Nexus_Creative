@@ -6,7 +6,7 @@ import { Helmet } from 'react-helmet-async'
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
-  ArrowRight, WifiOff, Banknote, Clock3, Crown, ConciergeBell, UserRound, Check, Search, Hotel, CalendarCheck, BellRing, QrCode,
+  ArrowRight, WifiOff, Banknote, Clock3, Crown, ConciergeBell, UserRound, Check, Search, Hotel, CalendarCheck, BellRing,
   ShieldCheck, Coins, Sparkles, LayoutDashboard, GraduationCap, LogIn, LogOut, Globe, Moon,
 } from '../icons'
 import { fadeUp, fadeRight, staggerContainer, staggerItem, revealUp } from '../../lib/animations'
@@ -30,7 +30,7 @@ const STEPS = [
   { icon: Hotel, title: 'Register your hotel', desc: 'Your rooms, rates and staff, set up in under a day.' },
   { icon: ConciergeBell, title: 'We train your team', desc: 'On site, in person, and we stay for the first week.' },
   { icon: CalendarCheck, title: 'Go live', desc: 'Take bookings and check guests in from day one.' },
-  { icon: QrCode, title: 'Guests get the QR', desc: 'A code in every room for requests and their bill.' },
+  { icon: UserRound, title: 'Guests get a portal', desc: 'Requests, problems and their bill, on their own phone.' },
 ]
 
 // Why SNCInn (from the first SNCInn site).
@@ -49,7 +49,7 @@ const DAY = [
   { time: '09:00', who: 'Housekeeping', icon: Sparkles, title: 'The cleaning list builds itself', desc: 'Every room that checked out is already on the housekeeping list. Finish a room and it is back on sale.' },
   { time: '11:30', who: 'The website', icon: Globe, title: 'A booking request arrives online', desc: 'A guest finds the hotel on the SNCInn website and asks for a deluxe room. It lands on the calendar; reception calls to confirm.' },
   { time: '14:00', who: 'Reception', icon: LogIn, title: 'Check-in in under three minutes', desc: 'ID recorded with a photo, room assigned, deposit taken. The room board turns blue the moment the key is handed over.' },
-  { time: '16:20', who: 'Room 301', icon: BellRing, title: 'A guest asks for towels', desc: 'Scanned from the QR code in the room. The alert pops up for staff; the guest watches it go from sent to done.' },
+  { time: '16:20', who: 'Room 301', icon: BellRing, title: 'A guest asks for towels', desc: 'Sent from the guest portal on their phone. The alert pops up for staff; the guest watches it go from sent to done.' },
   { time: '19:00', who: 'Power cut', icon: WifiOff, title: 'The lights go out. SNCInn keeps going', desc: 'Reception keeps checking guests in and taking payments on battery. Everything syncs the moment the connection returns.' },
   { time: '22:00', who: 'The owner', icon: Moon, title: 'The day, closed from anywhere', desc: 'Occupancy, money in by method, what each person did: the owner checks it all from home before bed.' },
 ]
@@ -97,11 +97,7 @@ export default function Home() {
                 <KineticHeadline lines={[
                   ['Run', 'Your', 'Whole', 'Hotel'],
                   ['From', (
-                    <span key="one-screen" className="relative inline-block">
-                      <span className="text-accent">One Screen</span>
-                      <motion.span className="absolute -bottom-1 left-0 right-0 h-[4px] origin-left rounded-full bg-primary"
-                        initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.9, duration: 0.7, ease: 'easeOut' }} />
-                    </span>
+                    <span key="one-screen" className="highlight-block">One Screen</span>
                   )],
                 ]} />
               </h1>
@@ -201,23 +197,23 @@ export default function Home() {
       </section>
 
       {/* ── Three points of view ── */}
-      <section className="pattern-dark relative overflow-hidden py-16 text-white sm:py-24">
+      <section className="bg-dark relative overflow-hidden py-16 text-white sm:py-24">
         <div className="container-page relative">
           <motion.div className="mb-12 max-w-2xl" variants={fadeUp} {...reveal}>
             <p className="eyebrow">Three Accounts, Three Sign-ins</p>
             <h2 className="display-heading-sm mb-4">One System, Three Points of View</h2>
-            <p className="text-lg text-white/70">The owner tracks the hotel, the manager runs it, and guests book, order and get answers. Each signs in on their own.</p>
+            <p className="text-lg text-white/85">The owner tracks the hotel, the manager runs it, and guests book, order and get answers. Each signs in on their own.</p>
           </motion.div>
           <motion.div className="grid gap-6 md:grid-cols-3" variants={staggerContainer} {...reveal}>
             {AUDIENCES.map(({ icon: Icon, title, points }, i) => (
               <motion.div key={title} variants={staggerItem}
-                className={`rounded-[1.375rem] p-8 ${i === 0 ? 'bg-primary text-dark' : 'border border-white/10 bg-white/[0.05]'}`}>
-                <span className={"icon-tile h-12 w-12"}><Icon size={22} aria-hidden="true" /></span>
+                className={`rounded-[1.375rem] p-8 ${i === 0 ? 'bg-primary text-[#13232D]' : 'border border-white/15 bg-[#2C4A5C]'}`}>
+                <span className={`icon-tile h-12 w-12 ${i === 0 ? '!bg-[#13232D] !text-white' : ''}`}><Icon size={22} aria-hidden="true" /></span>
                 <h3 className="mt-5 font-heading text-xl font-black uppercase">{title}</h3>
                 <ul className="mt-4 space-y-3">
                   {points.map((p) => (
-                    <li key={p} className={`flex items-start gap-2.5 ${i === 0 ? 'text-dark/80' : 'text-white/75'}`}>
-                      <Check size={17} className={`mt-0.5 flex-shrink-0 ${i === 0 ? 'text-dark' : 'text-primary'}`} aria-hidden="true" />{p}
+                    <li key={p} className={`flex items-start gap-2.5 ${i === 0 ? 'font-medium text-[#13232D]' : 'text-white/90'}`}>
+                      <Check size={17} className={`mt-0.5 flex-shrink-0 ${i === 0 ? 'text-[#13232D]' : 'text-primary'}`} aria-hidden="true" />{p}
                     </li>
                   ))}
                 </ul>

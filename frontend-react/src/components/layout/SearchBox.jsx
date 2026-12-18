@@ -1,76 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useReducedMotion } from 'framer-motion'
 import { search } from '../../lib/search-index'
-import { searchPrompts, findOffer, briefLink } from '../../lib/catalog'
+import { findOffer, briefLink } from '../../lib/catalog'
 import { whatsappUrl } from '../../lib/site'
 
 const POPULAR = ['Business website', 'Logo design', 'Flyers', 'Hoodies', 'Mobile app', 'Roll-up banners']
   .map(findOffer)
   .map((o) => ({ title: o.name, desc: o.note, icon: o.group.icon, to: briefLink(o.name) }))
 
-const pen = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d')
-
-// The first prompt from `start` on that fits whole in the space beside the
-// search button, so a word is never cut off in a narrow window.
-function fitting(start, el) {
-  if (!el || !pen) return start
-  pen.font = getComputedStyle(el).font
-  const room = el.parentElement.clientWidth - 6 // the typing line and a little air
-  for (let k = 0; k < searchPrompts.length; k++) {
-    const i = (start + k) % searchPrompts.length
-    if (pen.measureText(searchPrompts[i]).width <= room) return i
-  }
-  return start
-}
-
-// Types out one service after another. Its own component, so only these few
-// letters re-render and not the whole navbar.
-function TypedPrompt() {
-  const ref = useRef(null)
-  const still = useReducedMotion()
-  const [{ word, length, erasing }, setState] = useState({ word: 0, length: searchPrompts[0].length, erasing: false })
-  const text = searchPrompts[word]
-
-  useEffect(() => {
-    // The window became narrower than this word: take one that fits.
-    const refit = () => setState((s) => {
-      const word = fitting(s.word, ref.current)
-      return word === s.word ? s : { word, length: still ? searchPrompts[word].length : 0, erasing: false }
-    })
-    const watch = new ResizeObserver(refit)
-    watch.observe(ref.current.parentElement)
-    return () => watch.disconnect()
-  }, [still])
-
-  useEffect(() => {
-    const next = fitting((word + 1) % searchPrompts.length, ref.current)
-    let delay, step
-    if (still) {
-      delay = 3500
-      step = { word: next, length: searchPrompts[next].length, erasing: false }
-    } else if (!erasing && length < text.length) {
-      delay = 65
-      step = { word, length: length + 1, erasing: false }
-    } else if (!erasing) {
-      delay = 1900
-      step = { word, length, erasing: true }
-    } else if (length > 0) {
-      delay = 30
-      step = { word, length: length - 1, erasing: true }
-    } else {
-      delay = 220
-      step = { word: next, length: 0, erasing: false }
-    }
-    const t = setTimeout(() => setState(step), delay)
-    return () => clearTimeout(t)
-  }, [word, length, erasing, text, still])
-
-  return <span ref={ref} className="font-semibold text-dark">{text.slice(0, length)}<span className="search-caret" /></span>
-}
-
 /**
- * SearchBox: "Search for …". Finds services, pages and answers as the visitor
+ * SearchBox: a plain search field. Finds services, pages and answers as the visitor
  * types. Picking a service opens the project brief with it filled in, and any
  * search can be sent to the team on WhatsApp instead.
  */
@@ -122,7 +61,6 @@ export default function SearchBox({ autoFocus = false, className = '' }) {
       onBlur={(e) => { if (e.relatedTarget && !boxRef.current.contains(e.relatedTarget)) setOpen(false) }}
     >
       <form role="search" onSubmit={onSubmit} className={`search-field ${open ? 'is-open' : ''}`}>
-        <span className="search-lead pointer-events-none select-none whitespace-nowrap pl-5 text-[0.95rem] text-muted" aria-hidden="true">Search for</span>
         <span className="relative min-w-0 flex-1">
           <input
             ref={inputRef}
@@ -139,13 +77,9 @@ export default function SearchBox({ autoFocus = false, className = '' }) {
             onChange={(e) => { setQuery(e.target.value); setActive(-1); setOpen(true) }}
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
-            className="search-input"
+            placeholder="Search…"
+            className="search-input pl-5 font-medium placeholder:font-normal placeholder:text-gray-500"
           />
-          {!query && (
-            <span className="pointer-events-none absolute inset-y-0 left-1.5 right-2 flex items-center overflow-hidden whitespace-nowrap text-[0.95rem]" aria-hidden="true">
-              {open ? <span className="text-gray-500">websites, logos, flyers…</span> : <TypedPrompt />}
-            </span>
-          )}
         </span>
         <button type="submit" aria-label="Search" className="mr-1 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary text-[#13232D] transition-colors hover:bg-dark hover:text-white">
           <i className="fas fa-magnifying-glass text-sm" aria-hidden="true" />

@@ -128,7 +128,7 @@ export default function About() {
       </PageHeader>
 
       {/* Mission & Vision */}
-      <section className="relative overflow-hidden py-12 sm:py-16">
+      <section id="mission" className="relative overflow-hidden py-12 sm:py-16">
         <div className="absolute inset-0 bg-motif opacity-[0.05] pointer-events-none" />
         <div className="relative container-page">
           <div className="grid md:grid-cols-2 gap-8 mb-16">
@@ -167,7 +167,7 @@ export default function About() {
       </section>
 
       {/* Timeline */}
-      <section className="py-12 sm:py-16 bg-gray-50">
+      <section id="journey" className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
           <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Our story so far</p>
@@ -214,7 +214,7 @@ export default function About() {
       </section>
 
       {/* Core Values */}
-      <section className="pattern-soft py-12 sm:py-16 bg-gray-100">
+      <section id="values" className="pattern-soft py-12 sm:py-16 bg-gray-100">
         <div className="container-page">
           <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">What we stand for</p>
@@ -240,7 +240,7 @@ export default function About() {
 
       {/* Team — local preview only, until switched on (see SHOW_TEAM above) */}
       {SHOW_TEAM && (
-      <section className="py-12 sm:py-16 bg-gray-50">
+      <section id="team" className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
           <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">The people behind the work</p>

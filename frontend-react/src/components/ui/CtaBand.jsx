@@ -19,7 +19,7 @@ import { fadeUp } from '../../lib/animations'
  */
 export default function CtaBand({ label, title, desc, primary, secondary }) {
   return (
-    <section className="relative overflow-hidden bg-noise bg-dark text-white py-12 sm:py-16">
+    <section className="cta-band relative overflow-hidden bg-noise bg-dark text-white py-12 sm:py-16">
       <div className="absolute inset-0 bg-motif-light opacity-[0.04] pointer-events-none" />
       {/* Two solid, slanted orange bars on the right, running into the orange
           band below. On phones they shrink to a corner accent so the text keeps

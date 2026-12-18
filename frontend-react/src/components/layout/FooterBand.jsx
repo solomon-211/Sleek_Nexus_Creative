@@ -28,7 +28,6 @@ export default function FooterBand() {
 
   return (
     <section className="relative overflow-hidden bg-primary text-white" aria-label={v.label}>
-      <div className="absolute inset-0 bg-motif-light opacity-[0.12] pointer-events-none" />
       <div className="relative container-page py-8 sm:py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest mb-1">{v.label}</p>

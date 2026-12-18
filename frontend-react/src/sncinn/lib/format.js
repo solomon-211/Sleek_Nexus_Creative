@@ -64,7 +64,7 @@ export const ROOM_STATUS = {
 export const SOURCES = { walk_in: 'Walk-in', phone: 'Phone', online: 'Online', corporate: 'Corporate / NGO' }
 export const METHODS = { cash: 'Cash', mobile_money: 'Mobile money', bank_transfer: 'Bank transfer', card: 'Card' }
 export const REQUEST_KINDS = {
-  cleaning: { label: 'Room cleaning', icon: 'fa-broom' },
+  cleaning: { label: 'Room cleaning', icon: 'fa-spray-can-sparkles' },
   towels: { label: 'Fresh towels', icon: 'fa-bath' },
   maintenance: { label: 'Something is broken', icon: 'fa-screwdriver-wrench' },
   room_service: { label: 'Food or drinks', icon: 'fa-utensils' },
@@ -80,6 +80,19 @@ export const SERVICE_CATEGORIES = {
   tours: { label: 'Tours & trips', icon: 'fa-map-location-dot' },
   other: { label: 'Other', icon: 'fa-concierge-bell' },
 }
+// What a hotel photo shows: the tabs of the gallery on the hotel's public page.
+// A photo can also belong to one room type (`room`) or one service (`service`),
+// by name; it then shows on that room's or service's card as well.
+// Stored in hotels.photos as { url, caption, category, room, service }.
+export const PHOTO_CATEGORIES = {
+  rooms: { label: 'Rooms', icon: 'fa-bed' },
+  dining: { label: 'Restaurant & bar', icon: 'fa-utensils' },
+  services: { label: 'Services', icon: 'fa-bell-concierge' },
+  grounds: { label: 'Compound & pool', icon: 'fa-tree' },
+  events: { label: 'Meetings & events', icon: 'fa-people-group' },
+}
+export const roomPhotos = (photos = [], name) => photos.filter((p) => p.room === name)
+export const servicePhotos = (photos = [], name) => photos.filter((p) => p.service === name)
 export const URGENCY = {
   low: { label: 'Can wait', tone: 'gray' },
   normal: { label: 'Normal', tone: 'blue' },

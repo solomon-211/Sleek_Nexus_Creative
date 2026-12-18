@@ -11,7 +11,7 @@ export default function Features() {
     <>
       <Helmet>
         <title>Features — SNCInn</title>
-        <meta name="description" content="Everything SNCInn does for a hotel: bookings, check-in, USD and SSP billing, the guest QR portal, work orders, housekeeping, maintenance, reports and offline working." />
+        <meta name="description" content="Everything SNCInn does for a hotel: bookings, check-in, USD and SSP billing, the guest portal, work orders, housekeeping, maintenance, reports and offline working." />
       </Helmet>
 
       <PageHeader

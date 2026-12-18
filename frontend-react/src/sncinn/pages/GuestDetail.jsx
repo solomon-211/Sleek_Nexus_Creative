@@ -86,7 +86,7 @@ export default function GuestDetail() {
               { value: 'cancelled', label: 'Cancelled', count: groups.cancelled.length },
             ]} />
           </div>
-          <Table head={['Booking', 'Stay', 'Room', 'How', 'Bill', 'Status', '']} empty={shown.length === 0 && <Empty icon="fa-calendar" title="No bookings here" />}>
+          <Table head={['Booking', 'Stay', 'Room', 'How', 'Bill', 'Status', '']} empty={shown.length === 0 && <Empty icon="fa-calendar-check" title="No bookings here" />}>
             {shown.map((b) => {
               const f = folioOf(b.id)
               const n = nightsBetween(b.check_in, b.check_out)

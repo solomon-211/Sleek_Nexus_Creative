@@ -20,6 +20,24 @@ const REQ_STATUS = { open: ['Sent', 'orange'], acknowledged: ['On the way', 'blu
 const today = () => isoDate()
 const daysUntil = (iso) => nightsBetween(today(), iso)
 
+// The guest's way to report a problem or ask for something: one tap per kind,
+// from their own phone. (Nothing printed in the room that can go missing.)
+const QUICK = ['maintenance', 'cleaning', 'towels', 'room_service', 'other']
+function QuickReport({ value, onPick, linkTo }) {
+  return (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+      {QUICK.map((k) => {
+        const on = value === k
+        const cls = `flex flex-col items-center justify-center gap-2 rounded-xl border-2 px-2 py-4 text-center text-sm font-semibold transition-colors ${on ? 'border-primary bg-primary/5 text-dark' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:text-dark'}`
+        const inner = <><span className={`icon-tile h-10 w-10 ${k === 'maintenance' ? 'icon-tile-red' : ''}`}><i className={`fas ${REQUEST_KINDS[k].icon}`} aria-hidden="true" /></span>{k === 'maintenance' ? 'Report a problem' : REQUEST_KINDS[k].label}</>
+        return linkTo
+          ? <Link key={k} to={`${linkTo}?ask=${k}`} className={cls}>{inner}</Link>
+          : <button key={k} type="button" aria-pressed={on} onClick={() => onPick(k)} className={cls}>{inner}</button>
+      })}
+    </div>
+  )
+}
+
 // Nothing linked yet: book, or add a booking made elsewhere.
 function NoStay() {
   return (
@@ -66,6 +84,12 @@ export function MyStay() {
           <Stat label="Requests & orders" value={open} icon="fa-bell-concierge" tone={unread ? 'orange' : 'navy'}
             sub={unread ? `${unread} new repl${unread === 1 ? 'y' : 'ies'} from the hotel` : open ? 'the hotel is on it' : 'nothing open'} />
         </div>
+      )}
+
+      {inHouse && (
+        <Card className="mt-6" title="Report a problem or ask for something" subtitle="Goes straight to the hotel's staff. Their reply appears here.">
+          <QuickReport linkTo="/sncinn/stay/services" />
+        </Card>
       )}
 
       {stay ? (
@@ -153,6 +177,8 @@ export function ServicesAndRequests() {
   const [ordering, setOrdering] = useState(null)
   const [sent, setSent] = useState(false)
   const [view, setView] = useState('open')
+  const [params] = useSearchParams()
+  const [kind, setKind] = useState(REQUEST_KINDS[params.get('ask')] ? params.get('ask') : 'maintenance')
   const ask = useAction((f) => tenant.request(current.hotel.id, f.get('kind'), String(f.get('note') ?? ''), f.get('urgency')))
   // Opening this page reads the hotel's replies.
   useEffect(() => { markRepliesSeen() }, [markRepliesSeen])
@@ -163,8 +189,10 @@ export function ServicesAndRequests() {
   return (
     <>
       <PageHead eyebrow={current.hotel.name} title="Services & requests"
-        subtitle="Order from the hotel, or ask for anything else. It reaches the hotel straight away, and their reply appears here. Orders go on your bill when delivered." />
+        subtitle="Report a problem in your room, ask for anything, or order from the hotel. It reaches the staff straight away, and their reply appears here. Orders go on your bill when delivered." />
       {!inHouse && <div className="mb-6"><Notice tone="blue">Orders and requests open once you have checked in. Until then, this is what the hotel offers.</Notice></div>}
+
+      {inHouse && <div className="mb-6"><QuickReport value={kind} onPick={setKind} /></div>}
 
       <div className="grid gap-6 lg:grid-cols-5">
         <Card className="lg:col-span-3" title="Your requests and orders">
@@ -174,13 +202,13 @@ export function ServicesAndRequests() {
           ]} />
           {shown.length === 0 ? <p className="py-4 text-sm text-gray-500">{view === 'open' ? 'Nothing open. Order something below, or ask for anything.' : 'Nothing finished yet.'}</p> : <RequestList list={shown} />}
         </Card>
-        <Card className="lg:col-span-2" title="Ask for something">
+        <Card className="lg:col-span-2" title="Report or ask" subtitle="From your phone, wherever you are in the hotel">
           {!inHouse ? <p className="text-sm text-gray-500">Available once you have checked in.</p> : (
             <Form onSubmit={async (f) => { setSent(false); if ((await ask.run(f)).ok) { setSent(true); setView('open') } }} busy={ask.busy} error={ask.error}>
               {sent && <Notice tone="green">Sent. The hotel's reply will appear in your requests.</Notice>}
-              <Field label="What do you need?"><Select name="kind" options={Object.fromEntries(Object.entries(REQUEST_KINDS).map(([k, v]) => [k, v.label]))} /></Field>
+              <Field label="What is it?"><Select name="kind" value={kind} onChange={(e) => setKind(e.target.value)} options={Object.fromEntries(Object.entries(REQUEST_KINDS).map(([k, v]) => [k, v.label]))} /></Field>
               <Field label="How urgent"><Select name="urgency" defaultValue="normal" options={Object.fromEntries(Object.entries(URGENCY).map(([k, v]) => [k, v.label]))} /></Field>
-              <Field label="Details"><Textarea name="note" maxLength={500} /></Field>
+              <Field label="Details" hint={kind === 'maintenance' ? 'What is broken and where, e.g. "The AC in the bedroom is dripping".' : undefined}><Textarea name="note" maxLength={500} required={kind === 'maintenance' || kind === 'other'} /></Field>
               <Button type="submit" disabled={ask.busy} icon="fa-paper-plane">Send</Button>
             </Form>
           )}

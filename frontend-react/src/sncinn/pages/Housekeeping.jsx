@@ -36,7 +36,7 @@ export default function Housekeeping() {
         { value: 'done', label: 'Done today', count: done.length },
       ]} />
 
-      {view !== 'done' && (todo.length === 0 ? <Card><Empty icon="fa-broom" title="All rooms are clean">Rooms appear here when guests check out.</Empty></Card> : (
+      {view !== 'done' && (todo.length === 0 ? <Card><Empty icon="fa-spray-can-sparkles" title="All rooms are clean">Rooms appear here when guests check out.</Empty></Card> : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {todo.map((t) => (
             <div key={t.id} className={`rounded-2xl border bg-white p-4 shadow-sm ${t.due_date < today ? 'border-red-200' : 'border-gray-200'}`}>
@@ -63,7 +63,7 @@ export default function Housekeeping() {
 
       {view === 'done' && (
         <Card padded={false}>
-          {done.length === 0 && <Empty icon="fa-broom" title="Nothing finished yet today" />}
+          {done.length === 0 && <Empty icon="fa-spray-can-sparkles" title="Nothing finished yet today" />}
           <ul className="divide-y divide-gray-100 text-sm">
             {done.map((t) => <li key={t.id} className="flex justify-between px-5 py-3 text-gray-600"><span>Room {t.rooms?.number} · {TASK_KINDS[t.kind]}</span><span>{t.completed_at ? `done ${new Date(t.completed_at).toTimeString().slice(0, 5)}` : ''}</span></li>)}
           </ul>

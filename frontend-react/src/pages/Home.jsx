@@ -94,10 +94,7 @@ export default function Home() {
                   ['We', 'build', 'digital', 'products'],
                   ['that', 'work', 'in'],
                   ['the', (
-                    <span key="real-world" className="relative inline-block">
-                      <span className="text-accent">real world</span>
-                      <span className="absolute -bottom-1 left-0 right-0 h-[3px] bg-primary rounded-full" />
-                    </span>
+                    <span key="real-world" className="highlight-block">real world</span>
                   )],
                 ]} />
               </h1>

@@ -6,7 +6,7 @@
 // states (always with a text label, never colour alone).
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { FEATURES, PLANS, planFor } from './lib/plans'
 
 // ─── Buttons ─────────────────────────────────────────────────────────────────
@@ -144,16 +144,16 @@ export function PageHead({ title, subtitle, eyebrow, actions }) {
 
 export function Stat({ label, value, sub, icon, tone = 'navy', progress }) {
   const icons = {
-    navy: '',
+    navy: 'icon-tile-navy',
     orange: '',
-    green: '',
+    green: 'icon-tile-green',
     red: 'icon-tile-red',
   }
   return (
     <div className="card-still h-full p-5">
       <div className="flex items-start justify-between gap-3">
         <p className="text-[0.8rem] font-semibold text-gray-500">{label}</p>
-        {icon && <span className={`icon-tile h-11 w-11 ${icons[tone]}`}><i className={`fas ${icon} text-[0.8rem]`} aria-hidden="true" /></span>}
+        {icon && <span className={`icon-tile h-11 w-11 ${icons[tone] ?? ''}`}><i className={`fas ${icon} text-base`} aria-hidden="true" /></span>}
       </div>
       <p className="mt-1 break-words font-heading text-[1.75rem] font-black leading-none tracking-tight text-dark">{value}</p>
       {progress !== undefined && (
@@ -304,6 +304,28 @@ export function Tabs({ tabs, value, onChange, className = '', label = 'View' }) 
         )
       })}
     </div>
+  )
+}
+
+/**
+ * The tabs across the top of a menu section (Front desk: Room calendar ·
+ * Bookings · Guests). Each tab is its own page; tabs: [{ to, label, end?, count? }]
+ */
+export function SectionTabs({ tabs, label }) {
+  return (
+    <nav className="-mt-2 mb-7 overflow-x-auto border-b border-[#DCE1E8]" aria-label={label}>
+      <ul className="flex min-w-max gap-1">
+        {tabs.map((t) => (
+          <li key={t.to}>
+            <NavLink to={t.to} end={t.end ?? true}
+              className={({ isActive }) => `relative flex items-center gap-2 whitespace-nowrap px-4 pb-3 pt-1 text-sm font-semibold transition-colors ${isActive ? 'text-dark after:absolute after:inset-x-2 after:-bottom-px after:h-[3px] after:rounded-t after:bg-primary' : 'text-gray-500 hover:text-dark'}`}>
+              {t.label}
+              {t.count > 0 && <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-[0.7rem] font-bold text-[#A8420B]">{t.count}</span>}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }
 

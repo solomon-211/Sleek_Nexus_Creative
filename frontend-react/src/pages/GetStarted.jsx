@@ -133,7 +133,7 @@ export default function GetStarted() {
         <div className="container-page relative">
           <div className="max-w-2xl">
             <p className="hero-eyebrow">Free consultation, reply within 24 hours</p>
-            <h1 className="display-heading mb-5">Let’s build <span className="text-accent">something that works</span></h1>
+            <h1 className="display-heading mb-5">Let’s build <span className="highlight-block">something that works</span></h1>
             <p className="max-w-xl text-white/90 md:text-lg">
               Tell us about your project and we’ll come back with a free discovery call and a proposal made for you. No commitment.
             </p>

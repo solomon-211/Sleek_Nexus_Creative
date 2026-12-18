@@ -76,6 +76,15 @@
     content: '';
     @apply block w-8 h-px bg-accent flex-shrink-0;
   }
+  /* A key word in a hero headline, in white on a solid orange block. Each
+     line of a wrapped phrase gets its own block. */
+  .highlight-block {
+    @apply bg-primary text-white;
+    padding: 0.02em 0.22em 0.04em;
+    line-height: 1.25;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
   /* Small orange label above a section heading. */
   .eyebrow {
     @apply text-xs font-bold uppercase tracking-widest mb-3;
@@ -114,14 +123,14 @@
   .bento-cell { @apply overflow-hidden rounded-3xl bg-white; }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-[0.95rem] font-semibold text-[#13232D] transition-colors duration-200 hover:bg-dark hover:text-white touch-manipulation;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-[0.95rem] font-semibold text-[#13232D] transition-colors duration-200 hover:bg-dark hover:text-white touch-manipulation;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-dark px-5 py-2.5 text-[0.95rem] font-semibold text-dark transition-colors duration-200 hover:bg-dark hover:text-white touch-manipulation;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border-[1.5px] border-dark px-5 py-2.5 text-[0.95rem] font-semibold text-dark transition-colors duration-200 hover:bg-dark hover:text-white touch-manipulation;
   }
   /* White button — the primary action when the background is navy or orange. */
   .btn-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-[0.95rem] font-semibold text-dark transition-colors duration-200 hover:bg-dark hover:text-white touch-manipulation;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-white px-5 py-2.5 text-[0.95rem] font-semibold text-dark transition-colors duration-200 hover:bg-dark hover:text-white touch-manipulation;
   }
   /* A plain text link that leads onward. */
   .text-link { @apply inline-flex items-center gap-2 py-2 font-semibold text-dark underline-offset-4 hover:underline; }
@@ -202,6 +211,8 @@
     border-radius: 28%;
   }
   .icon-tile-red { background-color: #DC2626; }
+  .icon-tile-navy { background-color: #233D4D; }
+  .icon-tile-green { background-color: #059669; }
   /* Every icon tile on the site (a centred flex box with the faint orange
      fill) reads as an iOS app icon: solid orange squircle, white glyph, soft
      lift. One rule, so no page can end up with the old style. */
@@ -346,6 +357,8 @@
    section stops a little lower than its own scroll margin. */
 @media (min-width: 1024px) and (min-height: 421px) {
   html:has(.site-nav-rows) { scroll-padding-top: 3rem; }
+  /* Sections the menus link to stop below the fixed navbar. */
+  main section[id] { scroll-margin-top: 5rem; }
 }
 
 /* Short windows (zoomed in to about 200% or more, or a phone on its side): bars
@@ -415,6 +428,11 @@ picture.contents > source { display: none; }
 [class~='bg-dark'] [class~='bg-white'] .btn-primary:hover { background-color: #233D4D; color: #FFFFFF; }
 
 /* ── Clear colour ─────────────────────────────────────────────────────────────
-   Plain light sections: no dots behind the stats strip and the grey sections.
-   (The navy bands and page headers keep their grain and diamond pattern.) */
-.pattern-soft, .pattern-clear { background-image: none !important; }
+   Plain, solid backgrounds everywhere (SNC and SNCInn): no dots, grids, grain
+   or diamond lattice. Two exceptions keep their grain and diamond pattern:
+   the page heroes (PageHeader, .hero-pattern) and the navy call-to-action
+   just above the footer (CtaBand, .cta-band). */
+.pattern, .pattern-dark, .pattern-soft, .pattern-clear,
+.bg-dots, .bg-dots-light, .bg-grid, .bg-grid-light,
+:not(.cta-band, .hero-pattern) > .bg-motif, :not(.cta-band, .hero-pattern) > .bg-motif-light { background-image: none !important; }
+.bg-noise:not(.cta-band, .hero-pattern)::before { display: none; }

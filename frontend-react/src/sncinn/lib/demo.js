@@ -57,7 +57,7 @@ function seed() {
       listed: true, slug: 'nile-breeze-hotel',
       description: 'A calm 16-room hotel a short walk from the Nile, with river-view suites, a garden restaurant and reliable power and Wi-Fi. A sample hotel for the SNCInn demo.',
       amenities: ['Free Wi-Fi', '24-hour power', 'Air conditioning', 'Restaurant', 'Airport pickup', 'Secure parking', 'Laundry', 'Mobile money accepted'],
-      photos: [{ url: '/images/sncinn-courtyard.jpg', caption: 'The courtyard and pool by the river at sunset' }],
+      photos: [{ url: '/images/sncinn-courtyard.jpg', caption: 'The courtyard and pool by the river at sunset', category: 'grounds' }],
     }],
     // seed_role: the person's role on the Custom plan, restored when switching back
     memberships: staff.map((s, i) => ({ hotel_id: hotelId, ...s, seed_role: s.role, seed_name: s.full_name, active: true, created_at: tsOffset(-120 + i * 3) })),
@@ -1010,7 +1010,7 @@ export function getDemoClient() {
 
 export function exitDemo() {
   try { sessionStorage.removeItem(SAVE_KEY); sessionStorage.removeItem('sncinn-demo') } catch { /* ignore */ }
-  window.location.assign('/sncinn') // back to the SNCInn website
+  window.location.assign('/sncinn/login') // logged out: back to the sign-in doors
 }
 
 export function resetDemo() {

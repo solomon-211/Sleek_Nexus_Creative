@@ -79,7 +79,7 @@ export default function Staff() {
               <dd className="text-gray-600">{menuFor(k).filter((p) => has(p.feature)).map((p) => (k === 'owner' || k === 'manager' ? p.label : p.staffLabel ?? p.label)).join(' · ')}{EXTRA[k] ? `. ${EXTRA[k]}` : ''}</dd>
             </div>
           ))}
-          <div><dt className="font-semibold">Tenants</dt><dd className="text-gray-600">No account needed: the QR code in their room shows their stay and bill, and sends requests.</dd></div>
+          <div><dt className="font-semibold">Tenants</dt><dd className="text-gray-600">Their own guest portal shows their stay and bill, and sends requests and problem reports.</dd></div>
         </dl>
       </Card>
     </>

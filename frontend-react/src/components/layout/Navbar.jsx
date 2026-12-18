@@ -1,97 +1,42 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
 import Img from '../ui/Img'
-import TilePicture from '../ui/TilePicture'
 import SearchBox from './SearchBox'
-import { catalog, briefLink, TONES } from '../../lib/catalog'
+import { catalog, briefLink } from '../../lib/catalog'
 import { SNCINN_LIVE } from '../../lib/sncinn-live'
 
+// Pages that stand alone: plain links, no dropdown.
 const pages = [
-  { label: 'Our work', to: '/work' },
+  { label: 'Home',     to: '/' },
   { label: 'About',    to: '/about' },
+  { label: 'Our work', to: '/work' },
   { label: 'Hub',      to: '/innovation-hub' },
   // Shown only once SNCInn is launched (lib/sncinn-live.js).
   ...(SNCINN_LIVE ? [{ label: 'SNCInn', to: '/sncinn' }] : []),
   { label: 'Contact',  to: '/contact' },
 ]
 
-const ALL = 'all'
-
-// ── Desktop panels ────────────────────────────────────────────────────────────
-
-// One kind of work: everything in it, and a picture of it on its solid colour.
-function GroupPanel({ group }) {
-  return (
-    <div className="grid grid-cols-[1fr_18rem] gap-10 xl:grid-cols-[1fr_24rem]">
-      <div>
-        <p className="text-xl font-black uppercase tracking-tight text-dark">{group.title}</p>
-        <p className="mt-1 text-muted">{group.line} Pick one to start a short brief.</p>
-        <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-1 xl:grid-cols-3">
-          {group.items.map((item) => (
-            <li key={item.name}>
-              <Link to={briefLink(item.name)} className="-mx-3 block rounded-2xl px-3 py-2.5 transition-colors hover:bg-gray-100">
-                <span className="block font-semibold text-dark">{item.name}</span>
-                <span className="block text-sm text-muted">{item.note}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <Link to={group.to} className={`group relative flex min-h-[16rem] flex-col justify-end overflow-hidden rounded-3xl ${TONES[group.tile.tone].bg}`}>
-        <TilePicture {...group.tile} sizes="24rem" className={group.tile.kind === 'object' ? '!pb-20' : ''} />
-        <span className="relative m-3 flex items-center justify-between gap-3 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-dark">
-          See how we do it
-          <i className="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true" />
-        </span>
-      </Link>
-    </div>
-  )
-}
-
-// Everything at once.
-function AllPanel() {
-  return (
-    <ul className="grid grid-cols-4 gap-x-8 gap-y-7">
-      {catalog.map((g) => (
-        <li key={g.id}>
-          <Link to={g.to} className="flex items-center gap-3 text-[0.9rem] font-bold uppercase tracking-wide text-dark hover:text-[#A8420B]">
-            <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-[28%] bg-primary text-white"><i className={`fas ${g.icon} text-sm`} aria-hidden="true" /></span>
-            {g.title}
-          </Link>
-          <ul className="mt-1.5 pl-12">
-            {g.items.slice(0, 5).map((item) => (
-              <li key={item.name}>
-                <Link to={briefLink(item.name)} className="block py-1 text-[0.95rem] text-muted hover:text-[#A8420B]">{item.name}</Link>
-              </li>
-            ))}
-            {g.items.length > 5 && <li><Link to={g.to} className="block py-1 text-[0.95rem] font-semibold text-[#A8420B] hover:underline">And {g.items.length - 5} more</Link></li>}
-          </ul>
-        </li>
-      ))}
-      <li className="self-start rounded-3xl bg-gray-100 p-5">
-        <p className="font-bold text-dark">Not on the list?</p>
-        <p className="mt-1 text-[0.95rem] text-muted">Tell us in your own words. We’ll say honestly if we can help.</p>
-        <Link to="/get-started" className="btn-primary mt-4 px-5 py-2.5 text-[0.95rem]">Describe it</Link>
-        <Link to="/services" className="text-link mt-4 block text-[0.95rem]">Open the services page</Link>
-      </li>
-    </ul>
-  )
+// Services on computers: one line per kind of work, each with its own menu.
+const servicesMenu = {
+  label: 'Services', to: '/services',
+  menu: [
+    // Each kind of work opens its page; its arrow opens what is in it, and
+    // picking one of those starts a brief with it filled in.
+    ...catalog.map((g) => ({ label: g.title, to: g.to, sub: g.items.map((i) => ({ label: i.name, to: briefLink(i.name) })) })),
+    { label: 'All services', to: '/services' },
+  ],
 }
 
 // ── Navbar ────────────────────────────────────────────────────────────────────
 
 /**
- * Two rows, both always on screen on computers: logo, search, services and pages,
- * then the kinds of work. On phones the second row is the search box, which
- * folds away once the visitor scrolls, so it never takes reading space.
+ * One row on computers: logo, search, then Services and the pages, each with a
+ * dropdown. On phones a second row holds the search box, which folds away once
+ * the visitor scrolls, so it never takes reading space.
  */
 export default function Navbar() {
   const location = useLocation()
   const navRef = useRef(null)
-  const timer = useRef(null)
-  const lastPointer = useRef('mouse')
-  const [panel, setPanel] = useState(null)          // null, ALL, or a group id
   const [menuOpen, setMenuOpen] = useState(false)   // phone menu
   const [section, setSection] = useState(null)      // open section in the phone menu
   const [scrolled, setScrolled] = useState(false)
@@ -101,7 +46,7 @@ export default function Navbar() {
   const [lastKey, setLastKey] = useState(location.key)
   if (lastKey !== location.key) {
     setLastKey(location.key)
-    setPanel(null); setMenuOpen(false); setSection(null); setSearchRow(false)
+    setMenuOpen(false); setSection(null); setSearchRow(false)
   }
 
   useEffect(() => {
@@ -115,15 +60,9 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    const outside = (e) => { if (!navRef.current?.contains(e.target)) setPanel(null) }
-    const escape = (e) => { if (e.key === 'Escape') { setPanel(null); setMenuOpen(false) } }
-    document.addEventListener('pointerdown', outside)
+    const escape = (e) => { if (e.key === 'Escape') setMenuOpen(false) }
     document.addEventListener('keydown', escape)
-    return () => {
-      document.removeEventListener('pointerdown', outside)
-      document.removeEventListener('keydown', escape)
-      clearTimeout(timer.current)
-    }
+    return () => document.removeEventListener('keydown', escape)
   }, [])
 
   // The page behind must not scroll under the phone menu.
@@ -134,37 +73,13 @@ export default function Navbar() {
     return () => { document.body.style.overflow = overflow }
   }, [menuOpen])
 
-  // Hover opens a panel after a moment, so crossing the bar doesn't flash every
-  // menu, and leaving waits a little too. Tap and keyboard toggle it.
-  const hover = (e, next) => {
-    lastPointer.current = e.pointerType
-    if (e.pointerType !== 'mouse') return
-    clearTimeout(timer.current)
-    const delay = next === null ? 220 : panel ? 60 : 130
-    timer.current = setTimeout(() => setPanel(next), delay)
-  }
-  const press = (e, next) => {
-    clearTimeout(timer.current)
-    const byMouse = e.detail > 0 && lastPointer.current === 'mouse'
-    setPanel((now) => (now === next && !byMouse ? null : next))
-  }
-
-  const group = catalog.find((g) => g.id === panel)
-
-  // The kind of work this page is about, if any. Two groups can share a page
-  // (/services/print#print and #clothing); then the hash decides.
-  const here = catalog.filter((g) => g.to.split('#')[0] === location.pathname)
-  const current = here.find((g) => g.to === location.pathname + location.hash)
-    || (location.pathname === '/services' ? undefined : here[0])
-
   const pageClass = ({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`
 
   return (
     <nav
       ref={navRef}
       aria-label="Main"
-      onPointerLeave={(e) => hover(e, null)}
-      className={`site-nav site-nav-rows fixed inset-x-0 top-0 z-[9999] bg-white transition-shadow duration-200 ${
+      className={`site-nav fixed inset-x-0 top-0 z-[9999] bg-white transition-shadow duration-200 ${
         scrolled ? 'shadow-[0_1px_0_#DDE1E6,0_10px_24px_-18px_rgba(19,35,45,0.45)] lg:shadow-[0_10px_24px_-18px_rgba(19,35,45,0.45)]' : 'max-lg:shadow-[0_1px_0_#EAECF0]'
       }`}
     >
@@ -181,30 +96,42 @@ export default function Navbar() {
         <SearchBox className="hidden min-w-0 flex-1 lg:block" />
 
         <ul className="hidden flex-shrink-0 items-center lg:flex">
-          <li>
-            <button
-              type="button"
-              onClick={(e) => press(e, ALL)} onPointerEnter={(e) => hover(e, ALL)}
-              aria-expanded={panel === ALL} aria-controls="services-panel"
-              className={`nav-line relative mr-1.5 flex items-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[0.8125rem] font-semibold uppercase transition-colors xl:mr-2 ${
-                panel === ALL ? 'bg-primary text-[#13232D]' : 'bg-dark text-white hover:bg-primary hover:text-[#13232D]'
-              } ${location.pathname.startsWith('/services') ? 'is-active' : ''}`}
-            >
-              <i className="fas fa-shapes" aria-hidden="true" />
-              Services
-              <i className={`fas fa-chevron-down text-[0.65rem] transition-transform ${panel === ALL ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-          </li>
-          {pages.map(({ label, to }) => (
-            <li key={to}><NavLink to={to} className={pageClass}>{label}</NavLink></li>
+          {[pages[0], pages[1], servicesMenu, ...pages.slice(2)].map(({ label, to, menu }) => (
+            <li key={label} className="group relative">
+              <NavLink to={to} end={to === '/'} className={({ isActive }) => `${pageClass({ isActive })} ${menu ? 'flex items-center gap-1' : ''}`}>
+                {label}
+                {menu && <i className="fas fa-caret-down text-[0.7rem] text-dark/50 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />}
+              </NavLink>
+              {menu && (
+                <ul className="invisible absolute left-0 top-full z-10 min-w-[13rem] translate-y-1 border-t-[3px] border-primary bg-white py-2 opacity-0 shadow-[0_16px_32px_-12px_rgba(19,35,45,0.35)] transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  {menu.map((m) => (
+                    <li key={m.label} className="group/sub relative">
+                      <Link to={m.to} className="flex items-center justify-between gap-6 whitespace-nowrap px-5 py-2.5 text-[0.9375rem] font-medium text-dark transition-colors hover:bg-gray-50 hover:text-[#A8420B] group-hover/sub:bg-gray-50 group-hover/sub:text-[#A8420B]">
+                        {m.label}
+                        {m.sub && <i className="fas fa-caret-right text-[0.75rem] text-dark/60 group-hover/sub:text-[#A8420B]" aria-hidden="true" />}
+                      </Link>
+                      {m.sub && (
+                        <ul className="invisible absolute left-full top-0 -mt-2 min-w-[14rem] border-l-[3px] border-primary bg-white py-2 opacity-0 shadow-[0_16px_32px_-12px_rgba(19,35,45,0.35)] transition-opacity duration-150 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100">
+                          {m.sub.map((x) => (
+                            <li key={x.label}>
+                              <Link to={x.to} className="block whitespace-nowrap px-5 py-2 text-[0.9375rem] text-muted transition-colors hover:bg-gray-50 hover:text-[#A8420B]">{x.label}</Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
           ))}
         </ul>
         {/* `hidden` sits on a wrapper: .btn-primary sets its own display. */}
         <span className={`hidden flex-shrink-0 ${SNCINN_LIVE ? 'min-[1380px]:block' : 'xl:block'}`}>
-          <Link to="/get-started" className="btn-primary whitespace-nowrap group px-5 py-3 text-[0.8125rem] uppercase">
+          {/* Navy while you are on the Get Started page. */}
+          <NavLink to="/get-started" className={({ isActive }) => `btn-primary whitespace-nowrap rounded-md px-6 py-3 text-[0.8125rem] font-bold uppercase tracking-wide ${isActive ? '!bg-dark !text-white' : ''}`}>
             Start a project
-            <i className="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
+          </NavLink>
         </span>
 
         {/* Phones */}
@@ -233,41 +160,6 @@ export default function Navbar() {
       {(!scrolled || searchRow) && !menuOpen && (
         <div className="container-page h-[3.75rem] lg:hidden"><SearchBox autoFocus={searchRow} /></div>
       )}
-      <div className="hidden bg-[#13232D] lg:block">
-        <div className="container-page container-wide flex h-12 items-stretch justify-between gap-4 lg:max-xl:px-6">
-          <ul className="-ml-2.5 flex items-stretch xl:-ml-3">
-            {catalog.map((g) => (
-              <li key={g.id} className="flex">
-                <button
-                  type="button"
-                  onClick={(e) => press(e, g.id)} onPointerEnter={(e) => hover(e, g.id)}
-                  aria-expanded={panel === g.id} aria-controls="services-panel"
-                  className={`nav-link on-navy ${(panel ? panel === g.id : current === g) ? 'is-active' : ''}`}
-                >
-                  <i className={`fas ${g.icon} mr-2 text-xs text-primary max-xl:hidden`} aria-hidden="true" />
-                  {g.nav}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      {/* ── Desktop panel ── */}
-      <AnimatePresence>
-        {panel && (
-          <motion.div
-            id="services-panel"
-            initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.15 }}
-            onPointerEnter={() => clearTimeout(timer.current)}
-            className="absolute inset-x-0 top-full hidden max-h-[calc(100vh-8rem)] overflow-y-auto rounded-b-3xl bg-white shadow-[0_24px_40px_-24px_rgba(19,35,45,0.4)] lg:block"
-          >
-            <div className="container-page container-wide py-8 lg:max-xl:px-6">
-              {panel === ALL ? <AllPanel /> : group && <GroupPanel key={group.id} group={group} />}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* ── Phone menu ── */}
       {menuOpen && (
@@ -300,7 +192,7 @@ export default function Navbar() {
             <ul className="grid grid-cols-2 gap-2 py-5">
               {pages.map(({ label, to }) => (
                 <li key={to}>
-                  <NavLink to={to} className={({ isActive }) => `block border-b-[3px] bg-gray-100 px-4 py-3 text-[0.9rem] font-semibold uppercase tracking-wide text-dark ${isActive ? 'border-primary' : 'border-transparent'}`}>{label}</NavLink>
+                  <NavLink to={to} end={to === '/'} className={({ isActive }) => `block border-b-[3px] bg-gray-100 px-4 py-3 text-[0.9rem] font-semibold uppercase tracking-wide text-dark ${isActive ? 'border-primary' : 'border-transparent'}`}>{label}</NavLink>
                 </li>
               ))}
             </ul>

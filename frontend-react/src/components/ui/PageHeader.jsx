@@ -27,14 +27,14 @@ export default function PageHeader({ label, title, desc, breadcrumb, actions, co
   const hasVideo = dark && video
   return (
     <section
-      className={`relative overflow-hidden ${dark ? 'bg-noise bg-dark text-white' : 'border-b border-gray-200 bg-gray-50'} ${hasVideo ? 'py-14 md:py-20' : compact ? 'py-10 md:py-12' : 'py-12 md:py-14'}`}
+      className={`hero-pattern relative overflow-hidden ${dark ? 'bg-noise bg-dark text-white' : 'border-b border-gray-200 bg-gray-50'} ${hasVideo ? 'py-14 md:py-20' : compact ? 'py-10 md:py-12' : 'py-12 md:py-14'}`}
       aria-label={`${title} page header`}
     >
       {hasVideo && (
         <>
-          {poster && <img src={poster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-105 object-cover blur-[3px]" />}
+          {poster && <img src={poster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover blur-[12px]" />}
           <video
-            className="absolute inset-0 h-full w-full scale-105 object-cover blur-[3px] motion-reduce:hidden"
+            className="absolute inset-0 h-full w-full scale-110 object-cover blur-[12px] motion-reduce:hidden"
             src={video} poster={poster}
             autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
           />

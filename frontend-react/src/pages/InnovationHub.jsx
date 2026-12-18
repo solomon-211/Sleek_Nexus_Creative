@@ -160,7 +160,7 @@ export default function InnovationHub() {
               <p className="hero-eyebrow">SNC Innovation Hub</p>
               <h1 className="display-heading text-white mb-6">
                 <span className="text-white">Technology &amp; Innovation</span>{' '}
-                <span className="text-accent">Hub</span>
+                <span className="highlight-block">Hub</span>
               </h1>
               <p className="text-white/80 text-base sm:text-[1.0625rem] leading-relaxed mb-8 max-w-2xl">
                 Based in Juba, South Sudan, building digital products, delivering software solutions, and driving transformation for organizations at home and abroad, aligned with the UN Sustainable Development Goals.
@@ -223,7 +223,7 @@ export default function InnovationHub() {
       </section>
 
       {/* ── SDGs SECTION ──────────────────────────────────────────────── */}
-      <section className="py-12 sm:py-16 bg-white">
+      <section id="sdgs" className="py-12 sm:py-16 bg-white">
         <div className="container-page">
           <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Global alignment</p>
@@ -258,7 +258,7 @@ export default function InnovationHub() {
       </section>
 
       {/* ── INNOVATION IN ACTION — real, live proof points ───────────────── */}
-      <section className="py-12 sm:py-16 bg-gray-50">
+      <section id="in-action" className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
           <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Not just a vision</p>
@@ -328,7 +328,7 @@ export default function InnovationHub() {
       </section>
 
       {/* ── WAYS TO GET INVOLVED — the Hub serves more than just clients ── */}
-      <section className="py-12 sm:py-16 bg-gray-50">
+      <section id="get-involved" className="py-12 sm:py-16 bg-gray-50">
         <div className="container-page">
           <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Who the Hub is for</p>
@@ -356,7 +356,7 @@ export default function InnovationHub() {
            Matches the visible-content-must-back-structured-data rule noted in
            index.html: this page's FAQPage JSON-LD (see pageSeo['/innovation-hub'])
            needs real rendered FAQ content, not just schema. */}
-      <section className="py-12 sm:py-16 bg-white">
+      <section id="about-hub" className="py-12 sm:py-16 bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-10">
             <p className="eyebrow">Questions</p>

@@ -86,7 +86,7 @@ export default function Reports() {
           <Stat label="RevPAR" value={usd(revpar)} sub="room revenue per available room-night" icon="fa-chart-line" />
         </> : <>
           <Stat label="Payments" value={payments.length} sub="in this period" icon="fa-receipt" />
-          <Stat label="Bookings" value={bookings.data?.length ?? 0} sub="touching this period" icon="fa-book" />
+          <Stat label="Bookings" value={bookings.data?.length ?? 0} sub="touching this period" icon="fa-calendar-check" />
         </>}
       </div>
 

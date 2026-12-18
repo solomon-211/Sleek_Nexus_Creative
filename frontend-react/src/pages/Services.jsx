@@ -85,7 +85,7 @@ export default function Services() {
       />
 
       {/* Sticky anchor nav */}
-      <div className="site-subnav sticky top-[4.5rem] [@media(min-width:1024px)_and_(min-height:421px)]:top-[7.75rem] z-20 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+      <div className="site-subnav sticky top-[4.5rem] [@media(min-width:1024px)_and_(min-height:421px)]:top-[4.75rem] z-20 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
         <div className="container-page">
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-2">
             {navItems.map(({ id, icon, label }) => (

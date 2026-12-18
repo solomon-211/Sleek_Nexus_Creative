@@ -51,7 +51,7 @@ export default function Bookings() {
 
         {q.loading ? <Loading /> : (
           <Table head={['Guest', 'Room', 'Dates', 'Source', 'Status', 'Balance']}
-            empty={!rows.length && <Empty icon="fa-book" title="No bookings here">Try another search or tab, or create a booking.</Empty>}>
+            empty={!rows.length && <Empty icon="fa-calendar-check" title="No bookings here">Try another search or tab, or create a booking.</Empty>}>
             {rows.map((b) => (
               <tr key={b.id} className="transition-colors hover:bg-gray-50/80">
                 <td className="px-5 py-3.5">

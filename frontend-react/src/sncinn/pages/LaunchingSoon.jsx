@@ -53,7 +53,7 @@ export default function LaunchingSoon({ door = 'manager' }) {
       </form>
 
       <details className="ap-help">
-        <summary><i className="fas fa-flask" aria-hidden="true" /> Use a demo account <i className="fas fa-chevron-down text-xs" aria-hidden="true" /></summary>
+        <summary><i className="fas fa-play" aria-hidden="true" /> Use a demo account <i className="fas fa-chevron-down text-xs" aria-hidden="true" /></summary>
         <p className="mt-3">Hotel accounts open with our pilot. Until then, tap an account to fill in the form (password <code className="font-mono font-semibold text-dark">{DEMO_PASSWORD}</code>).</p>
         {['small', 'medium', 'large'].map((plan) => (
           <div key={plan} className="mt-3">
