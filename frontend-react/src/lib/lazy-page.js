@@ -1,4 +1,4 @@
-import { lazy } from 'react'
+import { createElement, lazy, useState } from 'react'
 
 /**
  * lazyPage — React.lazy that survives a dropped request.
@@ -47,4 +47,20 @@ async function load(fetchPage, reload) {
 }
 
 // `reload: false` for decoration, which is never worth reloading a page over.
-export const lazyPage = (fetchPage, { reload = true } = {}) => lazy(() => load(fetchPage, reload))
+//
+// Page.preload() fetches the page ahead of time. A page already fetched when
+// it first shows is drawn at once, with no loading screen in between: used
+// when the HTML arrives with the page's content already in it
+// (scripts/prerender.mjs), so that content never flashes to a spinner.
+export const lazyPage = (fetchPage, { reload = true } = {}) => {
+  let loaded = null
+  const fetchOnce = () => load(fetchPage, reload).then((m) => { loaded = m; return m })
+  const Lazy = lazy(fetchOnce)
+  function Page(props) {
+    // Decided once, so a page never swaps between the two and loses its state.
+    const [direct] = useState(() => Boolean(loaded))
+    return direct ? createElement(loaded.default, props) : createElement(Lazy, props)
+  }
+  Page.preload = fetchOnce
+  return Page
+}

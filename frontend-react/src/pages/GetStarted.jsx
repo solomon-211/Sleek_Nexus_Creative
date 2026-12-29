@@ -16,6 +16,7 @@ import { findOffer } from '../lib/catalog'
 import { packages } from '../lib/packages-data'
 import Img from '../components/ui/Img'
 import CtaBand from '../components/ui/CtaBand'
+import { PORTAL_OPEN } from '../lib/apply-auth'
 
 const DRAFT_KEY = 'project_brief'
 
@@ -139,7 +140,7 @@ export default function GetStarted() {
             </p>
           </div>
           {/* The client portal, top right: apply online and follow the application. */}
-          <Link to="/apply/login"
+          {PORTAL_OPEN && <Link to="/apply/login"
             className="group flex w-full max-w-sm flex-shrink-0 items-center gap-4 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md transition-colors hover:border-primary hover:bg-white/15 sm:w-auto lg:mt-2">
             <span className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-xl bg-primary text-lg text-[#13232D]">
               <i className="fas fa-user-lock" aria-hidden="true" />
@@ -149,7 +150,7 @@ export default function GetStarted() {
               <span className="mt-0.5 block font-semibold leading-snug text-white">Apply online and follow your application</span>
             </span>
             <span className="flex-shrink-0 rounded-lg bg-white px-3.5 py-2 text-sm font-bold text-[#13232D] transition-colors group-hover:bg-primary">Log in</span>
-          </Link>
+          </Link>}
         </div>
       </section>
 
@@ -379,7 +380,7 @@ export default function GetStarted() {
         </div>
       </section>
       {/* Client portal: the same brief as a full online application, saved to an account. */}
-      <section id="client-portal" className="scroll-mt-20 pb-14 sm:pb-16" aria-labelledby="portal-title">
+      {PORTAL_OPEN && <section id="client-portal" className="scroll-mt-20 pb-14 sm:pb-16" aria-labelledby="portal-title">
         <div className="container-page">
           <div className="relative overflow-hidden rounded-3xl bg-dark text-white">
             <div className="relative grid gap-10 p-7 sm:p-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:p-14">
@@ -420,7 +421,7 @@ export default function GetStarted() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
       {/* FAQ */}
       <section className="py-12 sm:py-16 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -5,6 +5,7 @@
 import { pageSeo } from './seo-data'
 import { liveProducts } from './work-data'
 import { offers, briefLink } from './catalog'
+import { PORTAL_OPEN } from './apply-auth'
 
 // Friendly names and icons for each route; descriptions come from seo-data.
 const PAGES = [
@@ -14,7 +15,7 @@ const PAGES = [
   { to: '/work',                 title: 'Our work',                 icon: 'fa-briefcase',        group: 'Pages' },
   { to: '/innovation-hub',       title: 'Innovation Hub',           icon: 'fa-lightbulb',        group: 'Pages' },
   { to: '/get-started',          title: 'Start a project',          icon: 'fa-paper-plane',      group: 'Pages' },
-  { to: '/apply',                title: 'Apply for help (online application)', icon: 'fa-file-pen', group: 'Pages' },
+  ...(PORTAL_OPEN ? [{ to: '/apply', title: 'Apply for help (online application)', icon: 'fa-file-pen', group: 'Pages' }] : []),
   { to: '/contact',              title: 'Contact us',               icon: 'fa-envelope',         group: 'Pages' },
   { to: '/services/web-dev',     title: 'Web development',          icon: 'fa-code',             group: 'Services' },
   { to: '/services/mobile-apps', title: 'Mobile app development',   icon: 'fa-mobile-screen',    group: 'Services' },

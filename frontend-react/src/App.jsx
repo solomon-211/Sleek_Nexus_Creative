@@ -46,6 +46,18 @@ const SncinnApp  = (import.meta.env.DEV || import.meta.env.VITE_SNCINN_LIVE === 
 // rendered without the public site's navbar, footer and contact bar.
 const Admin      = lazyPage(() => import('./pages/Admin'))
 
+// The page shown at each address, so its file can be fetched before the app
+// starts (main.jsx), when the HTML already holds that page's content.
+const PAGES_BY_PATH = {
+  '/innovation-hub': InnovationHub, '/about': About, '/services': Services, '/work': Work, '/contact': Contact,
+  '/privacy': Privacy, '/terms': Terms, '/get-started': GetStarted,
+  '/services/web-dev': WebDev, '/services/mobile-apps': MobileApps, '/services/ui-ux': UIUX,
+  '/services/print': Print, '/services/branding': Branding, '/services/consulting': Consulting,
+  ...(SNCInn ? { '/products/sncinn': SNCInn } : {}),
+}
+// eslint-disable-next-line react-refresh/only-export-components -- used once, by main.jsx, before the app starts
+export const preloadPage = (pathname) => PAGES_BY_PATH[pathname.replace(/\/+$/, '') || '/']?.preload?.()
+
 function SiteOrAdmin() {
   const { pathname } = useLocation()
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {

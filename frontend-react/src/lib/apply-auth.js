@@ -9,6 +9,11 @@ import { useSyncExternalStore } from 'react'
 import { supabase, isConfigured } from './admin-api'
 
 export const LIVE = isConfigured
+// The live website without Supabase (disconnected in .env.production): the
+// portal is paused rather than falling back to the preview account, so nobody
+// thinks they applied when nothing reached the team. Local and test builds
+// keep the preview.
+export const PORTAL_OPEN = LIVE || import.meta.env.MODE !== 'production'
 const LOCAL_KEY = 'snc_apply_preview_user'
 // Preview only: an account waiting for its email to be confirmed.
 const PENDING_KEY = 'snc_apply_preview_pending'
