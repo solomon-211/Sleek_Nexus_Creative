@@ -18,6 +18,9 @@ import Img from '../components/ui/Img'
 import CtaBand from '../components/ui/CtaBand'
 import { PORTAL_OPEN } from '../lib/apply-auth'
 
+// The "Client portal" card in the hero. Turned off for now: set to PORTAL_OPEN to bring it back.
+const SHOW_HERO_PORTAL_CARD = false
+
 const DRAFT_KEY = 'project_brief'
 
 const EMPTY_BRIEF = { name: '', email: '', phone: '', company: '', service: '', budget: '', timeline: '', description: '', website: '' }
@@ -140,7 +143,7 @@ export default function GetStarted() {
             </p>
           </div>
           {/* The client portal, top right: apply online and follow the application. */}
-          {PORTAL_OPEN && <Link to="/apply/login"
+          {SHOW_HERO_PORTAL_CARD && <Link to="/apply/login"
             className="group flex w-full max-w-sm flex-shrink-0 items-center gap-4 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md transition-colors hover:border-primary hover:bg-white/15 sm:w-auto lg:mt-2">
             <span className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-xl bg-primary text-lg text-[#13232D]">
               <i className="fas fa-user-lock" aria-hidden="true" />
