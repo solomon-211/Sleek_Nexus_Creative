@@ -85,17 +85,17 @@ export default function Navbar() {
     >
       {/* ── Row 1 ── */}
       <div className="container-page container-wide flex h-[4.5rem] items-center gap-2 lg:h-[4.75rem] lg:gap-4 lg:max-xl:gap-3 lg:max-xl:px-6">
-        <Link to="/" className="mr-auto flex min-w-0 flex-shrink-0 items-center gap-2 sm:gap-3" aria-label="Sleek Nexus Creative, home">
+        <Link to="/" className="mr-auto flex min-w-0 flex-shrink-0 items-center gap-2 sm:gap-3 lg:mr-0" aria-label="Sleek Nexus Creative, home">
           <Img src="/images/snc-mark.png" alt="" sizes="96px" loading="eager" className="h-[1.625rem] xl:h-[1.875rem] w-auto flex-shrink-0 object-contain" />
           {/* The full name, always on one line; it only gets smaller on narrow phones. */}
-          <span className="whitespace-nowrap text-[clamp(0.7rem,3.7vw,1rem)] font-extrabold uppercase tracking-tight text-dark max-[280px]:hidden sm:border-l-2 sm:border-gray-200 sm:pl-3 xl:text-[1.125rem]">
+          <span className="whitespace-nowrap text-[clamp(0.7rem,3.7vw,1rem)] font-extrabold uppercase tracking-tight text-dark max-[280px]:hidden lg:max-xl:hidden sm:border-l-2 sm:border-gray-200 sm:pl-3 xl:text-[1.125rem]">
             Sleek Nexus Creative
           </span>
         </Link>
 
-        <SearchBox className="hidden min-w-0 flex-1 lg:block" />
+        <SearchBox shortcut className="hidden min-w-[8rem] max-w-[26rem] flex-1 lg:block" />
 
-        <ul className="hidden flex-shrink-0 items-center lg:flex">
+        <ul className="hidden flex-shrink-0 items-center lg:ml-auto lg:flex">
           {[pages[0], pages[1], servicesMenu, ...pages.slice(2)].map(({ label, to, menu }) => (
             <li key={label} className="group relative">
               <NavLink to={to} end={to === '/'} className={({ isActive }) => `${pageClass({ isActive })} ${menu ? 'flex items-center gap-1' : ''}`}>
@@ -126,10 +126,10 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        {/* `hidden` sits on a wrapper: .btn-primary sets its own display. */}
-        <span className={`hidden flex-shrink-0 ${SNCINN_LIVE ? 'min-[1380px]:block' : 'xl:block'}`}>
-          {/* Navy while you are on the Get Started page. */}
-          <NavLink to="/get-started" className={({ isActive }) => `btn-primary whitespace-nowrap rounded-md px-6 py-3 text-[0.8125rem] font-bold uppercase tracking-wide ${isActive ? '!bg-dark !text-white' : ''}`}>
+        {/* `hidden` sits on a wrapper: .btn-primary sets its own display.
+            The client portal is reached from the Start a project page. */}
+        <span className={`hidden flex-shrink-0 ${SNCINN_LIVE ? 'min-[1180px]:flex' : 'lg:flex'}`}>
+          <NavLink to="/get-started" className={({ isActive }) => `btn-primary whitespace-nowrap rounded-md px-6 py-3 text-[0.8125rem] font-bold uppercase tracking-wide ${isActive || location.pathname.startsWith('/apply') ? '!bg-dark !text-white' : ''}`}>
             Start a project
           </NavLink>
         </span>

@@ -156,7 +156,7 @@ function sectionPages(section, portal, role, has, solo) {
 const isOn = (p, pathname) => Boolean(matchPath({ path: p.path, end: p.end ?? false }, pathname))
 
 function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
-  const { role, has, access } = useSession()
+  const { role, has, access, hotel } = useSession()
   const { pathname } = useLocation()
   const leave = useLeave()
   const staff = !['owner', 'manager'].includes(role)
@@ -165,7 +165,22 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
   const solo = access.accounts === 1
   return (
     <div className="flex h-full flex-col bg-[#13232D] text-white">
-      <div className="h-5" />
+      {/* Brand: the SNCInn logo and the hotel this account runs */}
+      <Link to={DOORS[portal].home} onClick={onNavigate} title={hotel?.name}
+        className={`flex flex-shrink-0 flex-col items-center border-b border-white/10 text-center ${collapsed ? 'px-2 py-4' : 'px-4 pb-5 pt-6'}`}>
+        {collapsed ? (
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-white shadow-sm"><Hotel size={20} className="text-primary" aria-hidden="true" /></span>
+        ) : (
+          <>
+            <span className="flex h-12 items-center rounded-xl bg-white px-3 shadow-[0_8px_20px_-10px_rgba(0,0,0,0.6)]">
+              <img src="/images/sncinn-logo.png" alt="SNCInn" width="640" height="308" className="h-9 w-auto" />
+            </span>
+            <span className="mt-3 block max-w-full truncate text-[0.9rem] font-bold leading-tight">{hotel?.name}</span>
+            <span className="mt-0.5 block text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-primary">{hotel?.city ? `${hotel.city} · ` : ''}{portal === 'owner' ? 'Owner' : 'Hotel management'}</span>
+          </>
+        )}
+      </Link>
+      <div className="h-4" />
 
       <nav className={`flex-1 space-y-5 overflow-y-auto pb-4 ${collapsed ? 'px-2' : 'px-3'}`} aria-label="SNCInn">
         {GROUPS[portal].map((group) => {
@@ -191,22 +206,21 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
                   return (
                     <li key={n.to}>
                       <NavLink to={n.to} end={n.end} onClick={onNavigate} title={collapsed ? label : undefined}
-                        className={({ isActive: own }) => { const isActive = sectionOn ?? own; return `group relative flex items-center rounded-lg py-2.5 text-sm transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-white/[0.08] font-semibold text-primary' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}` }}>
+                        className={({ isActive: own }) => { const isActive = sectionOn ?? own; return `group relative flex items-center rounded-lg py-2.5 text-sm transition duration-200 ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'bg-primary font-bold text-[#13232D] shadow-[0_8px_18px_-10px_rgba(254,127,45,0.9)]' : 'font-medium text-white/80 hover:bg-white/[0.08] hover:text-white'}` }}>
                         {({ isActive: own }) => { const isActive = sectionOn ?? own; return (
                           <>
-                            {isActive && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary" aria-hidden="true" />}
-                            <Icon size={collapsed ? 20 : 18} className={isActive ? 'text-primary' : 'text-white/60 group-hover:text-white'} aria-hidden="true" />
+                            <Icon size={collapsed ? 20 : 18} className={isActive ? 'text-[#13232D]' : 'text-white/60 group-hover:text-white'} aria-hidden="true" />
                             {collapsed ? (
                               <>
                                 <span className="sr-only">{label}</span>
-                                {count > 0 && <span className="absolute right-2 top-1.5 h-2 w-2 rounded-full bg-primary ring-2 ring-[#13232D]" aria-hidden="true" />}
+                                {count > 0 && <span className={`absolute right-2 top-1.5 h-2 w-2 rounded-full ring-2 ${isActive ? 'bg-[#13232D] ring-primary' : 'bg-primary ring-[#13232D]'}`} aria-hidden="true" />}
                               </>
                             ) : (
                               <>
                                 <span className={`flex-1 ${locked ? 'text-white/40' : ''}`}>{label}</span>
                                 {locked && <Lock size={13} className="text-white/35" aria-label="Not in your plan" />}
                                 {count > 0 && (
-                                  <span className={`min-w-[1.4rem] rounded-full px-1.5 py-0.5 text-center text-[0.7rem] font-bold ${n.count === 'requests' ? 'bg-primary text-dark' : 'bg-white/15 text-white'}`}>{count}</span>
+                                  <span className={`min-w-[1.4rem] rounded-full px-1.5 py-0.5 text-center text-[0.7rem] font-bold ${isActive ? 'bg-[#13232D] text-white' : n.count === 'requests' ? 'bg-primary text-dark' : 'bg-white/15 text-white'}`}>{count}</span>
                                 )}
                               </>
                             )}
@@ -222,6 +236,15 @@ function Sidebar({ portal, onNavigate, counts, collapsed = false, onToggle }) {
         })}
       </nav>
 
+      {!collapsed && (
+        <div className="relative mx-3 mb-3 overflow-hidden rounded-xl px-4 pb-4 pt-7 text-center">
+          <svg className="absolute inset-x-0 top-0 h-6 w-full" viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 20 C 60 2, 150 2, 240 14" fill="none" stroke="#FE7F2D" strokeWidth="3" strokeLinecap="round" />
+            <path d="M0 24 C 70 8, 160 8, 240 20" fill="none" stroke="#FE7F2D" strokeOpacity="0.35" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+          <p className="font-heading text-[0.8rem] font-bold italic leading-snug text-white/85">Where paper registers end,<br /><span className="text-primary">SNCInn begins.</span></p>
+        </div>
+      )}
       <div className={`space-y-1 border-t border-white/10 ${collapsed ? 'p-2' : 'p-3'}`}>
         {!collapsed && <SyncStatus />}
         {onToggle && (
@@ -293,12 +316,13 @@ function ProfileMenu({ portal }) {
   return (
     <div className="relative" ref={ref}>
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="menu"
-        className="flex h-11 items-center gap-2.5 rounded-full bg-white p-1 text-dark shadow-sm ring-1 ring-white/60 transition-shadow hover:shadow-md sm:pr-4">
+        className="flex h-10 items-center gap-2 rounded-full bg-white p-1 text-dark ring-1 ring-gray-200 transition-colors hover:ring-primary sm:pr-3">
         <Avatar name={name} size="sm" />
         <span className="hidden max-w-[11rem] truncate text-sm font-bold sm:block">{name}</span>
+        <i className="fas fa-chevron-down hidden text-[0.6rem] text-gray-400 sm:block" aria-hidden="true" />
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 top-[3.25rem] w-72 overflow-hidden rounded-2xl border border-gray-200 bg-white text-dark shadow-[0_16px_48px_rgba(16,24,40,0.18)]">
+        <div role="menu" className="absolute right-0 top-[3rem] w-72 overflow-hidden rounded-2xl border border-gray-200 bg-white text-dark shadow-[0_16px_48px_rgba(16,24,40,0.18)]">
           <div className="flex items-center gap-3 border-b border-gray-100 px-4 py-4">
             <Avatar name={name} />
             <div className="min-w-0">
@@ -341,8 +365,8 @@ function ProfileMenu({ portal }) {
   )
 }
 
-function TopBar({ portal, onMenu, openRequests, rooms, collapsed }) {
-  const { can, hotel } = useSession()
+function TopBar({ portal, onMenu, onToggle, openRequests, rooms, collapsed }) {
+  const { can } = useSession()
   const navigate = useNavigate()
   const install = useInstallPrompt()
   const [term, setTerm] = useState('')
@@ -362,26 +386,16 @@ function TopBar({ portal, onMenu, openRequests, rooms, collapsed }) {
   }, [])
 
   return (
-    <header className="site-nav fixed inset-x-0 top-0 z-40 flex h-[4.5rem] items-center bg-[#13232D] text-white shadow-[0_2px_12px_rgba(0,0,0,0.12)]">
-      {/* Brand card, above the sidebar */}
-      <div className={`flex h-full items-center px-3 transition-[width] duration-200 lg:flex-shrink-0 lg:border-r lg:border-white/10 ${collapsed ? 'lg:w-20 lg:px-3' : 'lg:w-[17rem] lg:px-4'}`}>
-        <button type="button" onClick={onMenu} className="mr-1 flex h-10 w-10 items-center justify-center rounded-xl hover:bg-white/10 lg:hidden" aria-label="Open menu">
-          <Menu size={20} aria-hidden="true" />
+    <header className={`site-nav fixed right-0 top-0 z-40 flex h-16 items-center border-b-2 border-primary bg-white text-dark shadow-[0_6px_18px_-14px_rgba(19,35,45,0.5)] transition-[left] duration-200 left-0 ${collapsed ? 'lg:left-20' : 'lg:left-[17rem]'}`}>
+      <div className="flex h-full items-center pl-3 lg:pl-5">
+        <button type="button" onClick={onMenu} className="flex h-10 w-10 items-center justify-center rounded-xl text-dark hover:bg-gray-100 lg:hidden" aria-label="Open menu">
+          <Menu size={21} aria-hidden="true" />
         </button>
-        <Link to={DOORS[portal].home} title="SNCInn" className={`flex min-w-0 items-center gap-2.5 transition-colors sm:gap-3 lg:flex-1 lg:rounded-2xl lg:border lg:border-white/15 lg:bg-white/[0.08] lg:py-2 lg:pl-2 lg:pr-4 lg:hover:bg-white/[0.12] ${collapsed ? 'lg:justify-center lg:border-0 lg:bg-transparent lg:p-0 lg:hover:bg-transparent' : ''}`}>
-          {collapsed ? (
-            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-white shadow-sm">
-              <Hotel size={19} className="text-primary" aria-hidden="true" />
-            </span>
-          ) : (
-            <span className="flex h-10 flex-shrink-0 items-center rounded-xl bg-white px-2 shadow-sm">
-              <img src="/images/sncinn-logo.png" alt="SNCInn" width="640" height="308" className="h-8 w-auto" />
-            </span>
-          )}
-          <span className={`hidden min-w-0 sm:block ${collapsed ? 'lg:hidden' : ''}`}>
-            <span className="block truncate text-[0.8rem] font-bold leading-tight text-white">{hotel?.name}</span>
-            {hotel?.city && <span className="block truncate text-[0.7rem] text-white/55">{hotel.city}</span>}
-          </span>
+        <button type="button" onClick={onToggle} className="hidden h-10 w-10 items-center justify-center rounded-xl text-dark hover:bg-gray-100 lg:flex" aria-label={collapsed ? 'Expand menu' : 'Collapse menu'}>
+          <Menu size={21} aria-hidden="true" />
+        </button>
+        <Link to={DOORS[portal].home} className="ml-1 flex items-center lg:hidden" aria-label="SNCInn home">
+          <img src="/images/sncinn-logo.png" alt="SNCInn" width="640" height="308" className="h-8 w-auto" />
         </Link>
       </div>
 
@@ -391,7 +405,7 @@ function TopBar({ portal, onMenu, openRequests, rooms, collapsed }) {
             onSubmit={(e) => { e.preventDefault(); navigate(`/sncinn/app/guests?q=${encodeURIComponent(term.trim())}`) }}>
             <Search size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
             <input ref={searchRef} value={term} onChange={(e) => setTerm(e.target.value)} type="search" placeholder="Search guests by name, phone or ID…" aria-label="Search guests"
-              className="h-11 w-full rounded-lg border-0 bg-white pl-11 pr-20 text-sm text-dark shadow-sm placeholder:text-gray-400 focus:ring-2 focus:ring-primary" />
+              className="h-10 w-full rounded-full border border-gray-200 bg-gray-50 pl-11 pr-20 text-sm text-dark placeholder:text-gray-400 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/30" />
             <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-gray-200 bg-gray-50 px-2 py-0.5 font-mono text-[0.7rem] text-gray-500">Ctrl K</kbd>
           </form>
         ) : <div className="hidden flex-1 md:block" />}
@@ -399,27 +413,27 @@ function TopBar({ portal, onMenu, openRequests, rooms, collapsed }) {
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           {install && (
             <button type="button" onClick={install}
-              className="hidden h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-dark shadow-sm transition-shadow hover:shadow-md sm:flex">
+              className="hidden h-10 items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 text-sm font-bold text-dark transition-colors hover:border-primary sm:flex">
               <Download size={16} aria-hidden="true" /> Install app
             </button>
           )}
           {desk && (
             <Link to="/sncinn/app/bookings/new"
-              className="btn-primary h-11 whitespace-nowrap px-4 py-0 text-sm max-sm:!hidden">
+              className="btn-primary h-10 whitespace-nowrap px-4 py-0 text-sm max-sm:!hidden">
               <Plus size={17} aria-hidden="true" /> <span className="hidden lg:inline">New booking</span>
             </Link>
           )}
 
           {portal === 'manager' && <div className="relative" ref={bellRef}>
             <button type="button" onClick={() => setBellOpen(!bellOpen)} aria-expanded={bellOpen}
-              className="relative flex h-11 w-11 items-center justify-center rounded-lg bg-white/[0.08] transition-colors hover:bg-white/[0.14]" aria-label={`Guest requests: ${openRequests.length} open`}>
+              className="relative flex h-10 w-10 items-center justify-center rounded-full text-dark transition-colors hover:bg-gray-100" aria-label={`Guest requests: ${openRequests.length} open`}>
               <Bell size={19} aria-hidden="true" />
               {openRequests.length > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-primary px-1 text-[0.65rem] font-bold text-dark ring-2 ring-dark">{openRequests.length}</span>
+                <span className="absolute -right-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-primary px-1 text-[0.65rem] font-bold text-dark ring-2 ring-white">{openRequests.length}</span>
               )}
             </button>
             {bellOpen && (
-              <div className="absolute right-0 top-[3.25rem] w-[22rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-gray-200 bg-white text-dark shadow-[0_16px_48px_rgba(16,24,40,0.18)]">
+              <div className="absolute right-0 top-[3rem] w-[22rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-gray-200 bg-white text-dark shadow-[0_16px_48px_rgba(16,24,40,0.18)]">
                 <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
                   <p className="font-heading text-sm font-bold">Guest requests</p>
                   <span className="text-xs text-gray-500">{openRequests.length} open</span>
@@ -473,9 +487,9 @@ export default function Shell({ portal = 'manager' }) {
   }
 
   return (
-    <div className={`min-h-screen bg-[#F5F6F8] pt-[4.5rem] transition-[padding] duration-200 ${collapsed ? 'lg:pl-20' : 'lg:pl-[17rem]'}`}>
-      <TopBar portal={portal} onMenu={() => setOpen(true)} openRequests={openRequests} rooms={rooms.data ?? []} collapsed={collapsed} />
-      <aside className={`fixed bottom-0 left-0 top-[4.5rem] z-30 hidden transition-[width] duration-200 lg:block ${collapsed ? 'w-20' : 'w-[17rem]'}`}>
+    <div className={`min-h-screen bg-[#F4F2EF] pt-16 transition-[padding] duration-200 ${collapsed ? 'lg:pl-20' : 'lg:pl-[17rem]'}`}>
+      <TopBar portal={portal} onMenu={() => setOpen(true)} onToggle={toggle} openRequests={openRequests} rooms={rooms.data ?? []} collapsed={collapsed} />
+      <aside className={`fixed bottom-0 left-0 top-0 z-50 hidden transition-[width] duration-200 lg:block ${collapsed ? 'w-20' : 'w-[17rem]'}`}>
         <Sidebar portal={portal} counts={counts} collapsed={collapsed} onToggle={toggle} />
       </aside>
 
@@ -490,7 +504,7 @@ export default function Shell({ portal = 'manager' }) {
 
       <IdleGuard />
 
-      <main key={location.pathname} className="mx-auto max-w-none px-4 py-7 sm:px-6 lg:px-8 lg:py-9 motion-safe:animate-[fade-in-up_0.35s_ease]">
+      <main key={location.pathname} className="mx-auto max-w-none px-4 py-6 sm:px-6 lg:px-8 lg:py-7 motion-safe:animate-[fade-in-up_0.35s_ease]">
         <SectionNav portal={portal} counts={counts} />
         <Outlet />
       </main>

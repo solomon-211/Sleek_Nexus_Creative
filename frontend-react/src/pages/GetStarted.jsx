@@ -130,7 +130,7 @@ export default function GetStarted() {
           className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-top"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-dark via-dark/80 to-dark/30" />
-        <div className="container-page relative">
+        <div className="container-page relative flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-2xl">
             <p className="hero-eyebrow">Free consultation, reply within 24 hours</p>
             <h1 className="display-heading mb-5">Let’s build <span className="highlight-block">something that works</span></h1>
@@ -138,6 +138,18 @@ export default function GetStarted() {
               Tell us about your project and we’ll come back with a free discovery call and a proposal made for you. No commitment.
             </p>
           </div>
+          {/* The client portal, top right: apply online and follow the application. */}
+          <Link to="/apply/login"
+            className="group flex w-full max-w-sm flex-shrink-0 items-center gap-4 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md transition-colors hover:border-primary hover:bg-white/15 sm:w-auto lg:mt-2">
+            <span className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-xl bg-primary text-lg text-[#13232D]">
+              <i className="fas fa-user-lock" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-bold uppercase tracking-[0.16em] text-primary">Client portal</span>
+              <span className="mt-0.5 block font-semibold leading-snug text-white">Apply online and follow your application</span>
+            </span>
+            <span className="flex-shrink-0 rounded-lg bg-white px-3.5 py-2 text-sm font-bold text-[#13232D] transition-colors group-hover:bg-primary">Log in</span>
+          </Link>
         </div>
       </section>
 
@@ -362,6 +374,49 @@ export default function GetStarted() {
                   <i className="fas fa-arrow-right text-xs text-dark/40 transition-transform group-hover:translate-x-1 group-hover:text-[#A8420B]" />
                 </Link>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* Client portal: the same brief as a full online application, saved to an account. */}
+      <section id="client-portal" className="scroll-mt-20 pb-14 sm:pb-16" aria-labelledby="portal-title">
+        <div className="container-page">
+          <div className="relative overflow-hidden rounded-3xl bg-dark text-white">
+            <div className="relative grid gap-10 p-7 sm:p-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:p-14">
+              <div>
+                <p className="hero-eyebrow">Client portal</p>
+                <h2 id="portal-title" className="font-heading text-3xl font-black leading-tight sm:text-4xl">Prefer to apply online and follow every step?</h2>
+                <p className="mt-4 max-w-xl text-white/80 md:text-lg">
+                  Create a free account and send us a full application for your project. It saves as you go, and you can see where it stands at any time.
+                </p>
+                <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                  {[
+                    ['fa-floppy-disk', 'Saves as you go', 'Stop and come back any time.'],
+                    ['fa-bell', 'Status by email', 'We email you when it moves to a new stage.'],
+                    ['fa-message', 'Messages from the team', 'Read our replies in your portal.'],
+                    ['fa-file-arrow-down', 'Download a PDF', 'Keep a copy of what you sent.'],
+                    ['fa-trash-can', 'Your choice', 'Withdraw or delete an application if you change your mind.'],
+                    ['fa-folder-open', 'All in one place', 'Every application under one account.'],
+                  ].map(([icon, title, text]) => (
+                    <li key={title} className="flex gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-dark"><i className={`fas ${icon} text-sm`} aria-hidden="true" /></span>
+                      <span className="text-sm"><b className="block text-white">{title}</b><span className="text-white/70">{text}</span></span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-2xl bg-white p-6 text-dark shadow-2xl sm:p-8">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary"><i className="fas fa-user-lock text-lg" aria-hidden="true" /></span>
+                <h3 className="mt-4 text-xl font-bold">Your SNC client portal</h3>
+                <p className="mt-1 text-sm text-muted">Log in to continue an application, or create an account to start one.</p>
+                <div className="mt-6 space-y-3">
+                  <Link to="/apply/login" className="group flex w-full items-center justify-center gap-3 rounded-xl bg-dark px-5 py-3 font-semibold text-white transition-colors hover:bg-primary hover:text-dark">
+                    Open client portal <i className="fas fa-arrow-right text-sm transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </Link>
+                  <Link to="/apply/register" className="btn-secondary w-full">Create a free account</Link>
+                </div>
+                <p className="mt-5 text-center text-xs text-muted">Open all year · no deadline · free to apply</p>
+              </div>
             </div>
           </div>
         </div>

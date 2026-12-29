@@ -5,12 +5,12 @@
 // live in Reports.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, LogIn, LogOut } from '../icons'
+import { LogIn, LogOut } from '../icons'
 import { useSession } from '../lib/session'
 import { useQuery } from '../lib/offline'
 import { read, write, useAction } from '../lib/api'
-import { isoDate, addDays, shortDay, usd, ssp, ago, REQUEST_KINDS, ROOM_STATUS } from '../lib/format'
-import { Avatar, Badge, Card, Empty, Loading, Modal, Notice, QueryState, Stat, Tabs, toneClass } from '../ui'
+import { isoDate, addDays, shortDay, usd, ssp, ago, REQUEST_KINDS, ROOM_STATUS, BOOKING_STATUS } from '../lib/format'
+import { Avatar, Badge, Card, Empty, Loading, Modal, Notice, PageHead, QueryState, Stat, Table, Tabs, toneClass } from '../ui'
 
 export default function Dashboard() {
   const { hotel, membership } = useSession()
@@ -60,36 +60,95 @@ export default function Dashboard() {
     leaving: { rows: leaving, empty: 'No check-outs due', icon: 'fa-plane-departure' },
   }
 
+  // The latest bookings around today, newest arrival first.
+  const recent = [...new Map([...(week.data ?? []), ...bookings].map((x) => [x.id, x])).values()]
+    .filter((x) => x.status !== 'cancelled')
+    .sort((x, y) => String(y.check_in).localeCompare(String(x.check_in)))
+    .slice(0, 6)
+  const guestsIn = inHouse.reduce((n, b) => n + (Number(b.adults ?? 1) || 1) + (Number(b.children ?? 0) || 0), 0)
+
   return (
     <>
       <QueryState query={rooms} />
 
-      {/* ── Welcome ── */}
-      <section className="relative mb-6 overflow-hidden rounded-[1.375rem] bg-dark px-6 py-5 text-white shadow-[0_12px_32px_rgba(35,61,77,0.25)] sm:px-8">
-        <div className="pointer-events-none absolute inset-0 bg-motif opacity-[0.06]" aria-hidden="true" />
-        <div className="relative flex flex-wrap items-center justify-between gap-6">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-primary">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-            <h1 className="mt-1 font-heading text-3xl font-black uppercase tracking-tight sm:text-4xl">{greeting}{firstName ? `, ${firstName}` : ''}</h1>
-            <p className="mt-1.5 text-sm text-white/60">{hotel.name}</p>
-          </div>
-          <OccupancyRing pct={occupancy} occupied={occupied} sellable={sellable} />
-        </div>
-      </section>
+      <PageHead icon="fa-gauge-high" title="Dashboard"
+        subtitle={`${greeting}${firstName ? `, ${firstName}` : ''}. Here is ${hotel.name} today.`}
+        actions={<span className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-dark shadow-sm">
+          <i className="fas fa-calendar-day text-primary" aria-hidden="true" />
+          {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })}
+        </span>} />
 
-      {/* ── What needs you ── */}
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <Link to="/sncinn/app/requests" className="block rounded-2xl transition-transform hover:-translate-y-0.5">
-          <Stat label="Open guest requests" value={open.length} sub={overdue ? `${overdue} waiting too long` : open.length ? 'All within time' : 'All caught up'} icon="fa-bell-concierge" tone={overdue ? 'red' : open.length ? 'orange' : 'green'} />
-        </Link>
+      {/* ── Four numbers ── */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Link to="/sncinn/app/rooms" className="block rounded-2xl transition-transform hover:-translate-y-0.5">
-          <Stat label="Rooms to clean" value={toClean} sub={cleaning ? `${cleaning} being cleaned now` : toClean ? 'Waiting for housekeeping' : 'Every room is ready'} icon="fa-spray-can-sparkles" tone={toClean ? 'orange' : 'green'} />
+          <Stat label="Total rooms" value={roomList.length} sub={`${roomList.filter((r) => r.status === 'available').length} available now · ${occupancy}% occupied`} icon="fa-bed" tone="navy" />
         </Link>
-        <Stat label="Money in today" value={usd(todayPaid)} sub={`${ssp(todayPaid * rate)} · ${usd(monthPaid)} this month`} icon="fa-hand-holding-dollar" tone="navy" />
-        <Stat label="Owed by guests in house" value={usd(owed)} sub={owed > 0 ? ssp(owed * rate) : 'All in-house bills are paid'} icon="fa-file-invoice-dollar" tone={owed > 0 ? 'red' : 'green'} />
+        <Link to="/sncinn/app/bookings" className="block rounded-2xl transition-transform hover:-translate-y-0.5">
+          <Stat label="Arriving today" value={waiting.length} sub={`${leaving.length} leaving today`} icon="fa-calendar-check" tone="navy" />
+        </Link>
+        <Link to="/sncinn/app/guests" className="block rounded-2xl transition-transform hover:-translate-y-0.5">
+          <Stat label="Guests in house" value={guestsIn} sub={`In ${inHouse.length} room${inHouse.length === 1 ? '' : 's'}${owed > 0 ? ` · ${usd(owed)} still owed` : ' · all bills paid'}`} icon="fa-users" tone="navy" />
+        </Link>
+        <Link to="/sncinn/app/reports" className="block rounded-2xl transition-transform hover:-translate-y-0.5">
+          <Stat label="Money in this month" value={usd(monthPaid)} sub={`${usd(todayPaid)} today · ${ssp(monthPaid * rate)}`} icon="fa-dollar-sign" tone="navy" />
+        </Link>
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-5">
+        {/* ── Booking statistics ── */}
+        <Card className="xl:col-span-3" title="Booking statistics" subtitle="Rooms booked each night, the next 7 nights"
+          actions={<Link to="/sncinn/app/calendar" className="text-sm font-semibold text-[#A8420B] hover:underline">Calendar</Link>}>
+          <NightsChart bookings={week.data ?? []} sellable={sellable} today={today} />
+        </Card>
+
+        {/* ── Room status ── */}
+        <Card className="xl:col-span-2" title="Room status" subtitle="Every room, right now"
+          actions={<Link to="/sncinn/app/rooms" className="text-sm font-semibold text-[#A8420B] hover:underline">Rooms</Link>}>
+          <RoomDonut rooms={roomList} />
+        </Card>
+
+        {/* ── Recent bookings ── */}
+        <Card className="xl:col-span-3" padded={false} title="Recent bookings" subtitle="Current and upcoming stays"
+          actions={<Link to="/sncinn/app/bookings" className="text-sm font-semibold text-[#A8420B] hover:underline">View all</Link>}>
+          {recent.length === 0 ? <Empty icon="fa-calendar" title="No bookings yet" /> : (
+            <Table head={['#', 'Guest', 'Room', 'Check in', 'Check out', 'Status']}>
+              {recent.map((b, i) => (
+                <tr key={b.id} className="transition-colors hover:bg-[#FFF8F2]">
+                  <td className="px-5 py-3 text-gray-400">{i + 1}</td>
+                  <td className="px-5 py-3">
+                    <Link to={`/sncinn/app/bookings/${b.id}`} className="flex items-center gap-2.5 font-semibold text-dark hover:text-[#A8420B]">
+                      <Avatar name={b.guests?.full_name} size="sm" /> <span className="truncate">{b.guests?.full_name}</span>
+                    </Link>
+                  </td>
+                  <td className="px-5 py-3 font-semibold text-dark">{b.rooms?.number ?? roomList.find((r) => r.id === b.room_id)?.number ?? '—'}</td>
+                  <td className="px-5 py-3 text-gray-600">{shortDay(b.check_in)}</td>
+                  <td className="px-5 py-3 text-gray-600">{shortDay(b.check_out)}</td>
+                  <td className="px-5 py-3"><Badge tone={BOOKING_STATUS[b.status]?.tone}>{BOOKING_STATUS[b.status]?.label ?? b.status}</Badge></td>
+                </tr>
+              ))}
+            </Table>
+          )}
+        </Card>
+
+        {/* ── Quick actions ── */}
+        <Card className="xl:col-span-2" title="Quick actions">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {[
+              ['/sncinn/app/bookings/new', 'fa-calendar-plus', 'New booking'],
+              ['/sncinn/app/calendar', 'fa-calendar-days', 'Room calendar'],
+              ['/sncinn/app/guests', 'fa-user-group', 'Guests'],
+              ['/sncinn/app/requests', 'fa-bell-concierge', 'Requests'],
+              ['/sncinn/app/rooms', 'fa-bed', 'Room status'],
+              ['/sncinn/app/reports', 'fa-chart-column', 'Reports'],
+            ].map(([to, icon, label]) => (
+              <Link key={to} to={to} className="group flex flex-col items-center gap-2 rounded-xl border border-[#F1D9C4] bg-[#FFFAF5] px-2 py-4 text-center transition-all hover:-translate-y-0.5 hover:border-primary hover:bg-white hover:shadow-[0_10px_22px_-14px_rgba(19,35,45,0.5)]">
+                <span className="grid h-10 w-10 place-items-center rounded-lg bg-[#13232D] text-primary transition-colors group-hover:bg-primary group-hover:text-[#13232D]"><i className={`fas ${icon}`} aria-hidden="true" /></span>
+                <span className="text-xs font-semibold text-dark">{label}</span>
+              </Link>
+            ))}
+          </div>
+        </Card>
+
         {/* ── Guests today ── */}
         <Card className="xl:col-span-3" padded={false} title="Guests today" subtitle="Tap a guest to check in, take payment or check out">
           <div className="p-3 pb-0 sm:p-4 sm:pb-0">
@@ -115,7 +174,6 @@ export default function Dashboard() {
                     <span className={`hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold sm:inline-flex ${list === 'arriving' ? 'bg-dark text-white' : list === 'leaving' ? 'bg-primary text-dark' : 'bg-gray-100 text-dark'}`}>
                       {list === 'arriving' ? <><LogIn size={13} aria-hidden="true" /> Check in</> : list === 'leaving' ? <><LogOut size={13} aria-hidden="true" /> Check out</> : <>View bill</>}
                     </span>
-                    <ArrowRight size={16} className="text-gray-300 transition-transform group-hover:translate-x-0.5 group-hover:text-gray-500" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
@@ -124,7 +182,7 @@ export default function Dashboard() {
         </Card>
 
         {/* ── Guest requests ── */}
-        <Card className="xl:col-span-2" padded={false} title="Guest requests" subtitle="Sent from guests' portals and logged at the desk"
+        <Card className="xl:col-span-2" padded={false} title="Guest requests" subtitle={overdue ? `${overdue} waiting too long` : 'Sent from guests\' portals and logged at the desk'}
           actions={<Link to="/sncinn/app/requests" className="text-sm font-semibold text-[#A8420B] hover:underline">All</Link>}>
           {open.length === 0 ? <Empty icon="fa-bell" title="All caught up">New requests appear here instantly.</Empty> : (
             <ul className="divide-y divide-gray-100 p-2">
@@ -147,40 +205,13 @@ export default function Dashboard() {
           )}
         </Card>
 
-        {/* ── Next seven nights ── */}
-        <Card className="xl:col-span-5" title="Next 7 nights" subtitle="Rooms booked each night, with arrivals and departures"
-          actions={<Link to="/sncinn/app/calendar" className="text-sm font-semibold text-[#A8420B] hover:underline">Open calendar</Link>}>
-          <WeekAhead bookings={week.data ?? []} sellable={sellable} today={today} />
-        </Card>
-
         {/* ── Room board ── */}
-        <Card className="xl:col-span-5" title="Room board" subtitle="Every room, live. Tap one to change its status."
+        <Card className="xl:col-span-5" title="Room board" subtitle={`Every room, live. Tap one to change its status.${toClean ? ` ${toClean} to clean.` : ''}${cleaning ? ` ${cleaning} being cleaned.` : ''}`}
           actions={<Link to="/sncinn/app/rooms" className="text-sm font-semibold text-[#A8420B] hover:underline">Manage rooms</Link>}>
           <RoomBoard rooms={roomList} bookings={inHouse} />
         </Card>
-
       </div>
     </>
-  )
-}
-
-function OccupancyRing({ pct, occupied, sellable }) {
-  const r = 52
-  const c = 2 * Math.PI * r
-  return (
-    <div className="flex flex-wrap items-center gap-5">
-      <svg className="h-32 w-32 flex-shrink-0" viewBox="0 0 140 140" role="img" aria-label={`Occupancy tonight ${pct}%`}>
-        <circle cx="70" cy="70" r={r} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="12" />
-        <circle cx="70" cy="70" r={r} fill="none" stroke="#FE7F2D" strokeWidth="12" strokeLinecap="round"
-          strokeDasharray={`${(pct / 100) * c} ${c}`} transform="rotate(-90 70 70)" className="transition-all duration-1000" />
-        <text x="70" y="70" textAnchor="middle" dominantBaseline="central" className="fill-white font-heading font-black" fontSize="30">{pct}%</text>
-      </svg>
-      <div>
-        <p className="text-xs font-bold uppercase tracking-widest text-white/50">Occupancy</p>
-        <p className="mt-1 font-heading text-xl font-black">{occupied} of {sellable}</p>
-        <p className="text-sm text-white/60">rooms occupied now</p>
-      </div>
-    </div>
   )
 }
 
@@ -247,41 +278,112 @@ function RoomBoard({ rooms, bookings }) {
   )
 }
 
-// One bar per night: how many sellable rooms are booked. Single series, so no
-// legend; today and the busiest night carry their number, every bar shows it on
-// hover, and a hidden table reads it all out for screen readers.
-function WeekAhead({ bookings, sellable, today }) {
+const ROOM_HEX = { available: '#10B981', occupied: '#0284C7', dirty: '#F97316', cleaning: '#F5B70A', out_of_service: '#DC2626' }
+
+// Room status as a ring: one segment per status, a 2px gap between them,
+// the total in the middle, and a labelled legend with counts (never colour alone).
+function RoomDonut({ rooms }) {
+  const total = rooms.length
+  const parts = Object.keys(ROOM_STATUS).map((k) => ({ k, n: rooms.filter((r) => r.status === k).length })).filter((p) => p.n > 0)
+  const r = 54, c = 2 * Math.PI * r, gap = parts.length > 1 ? 3 : 0
+  let at = 0
+  return (
+    <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-center xl:flex-col 2xl:flex-row">
+      <svg viewBox="0 0 140 140" className="h-40 w-40 flex-shrink-0" role="img" aria-label={`${total} rooms: ${parts.map((p) => `${p.n} ${ROOM_STATUS[p.k].label.toLowerCase()}`).join(', ')}`}>
+        <circle cx="70" cy="70" r={r} fill="none" stroke="#F1F2F4" strokeWidth="16" />
+        {parts.map((p) => {
+          const len = (p.n / total) * c
+          const seg = <circle key={p.k} cx="70" cy="70" r={r} fill="none" stroke={ROOM_HEX[p.k]} strokeWidth="16"
+            strokeDasharray={`${Math.max(len - gap, 0.5)} ${c}`} strokeDashoffset={-at} transform="rotate(-90 70 70)"><title>{ROOM_STATUS[p.k].label}: {p.n}</title></circle>
+          at += len
+          return seg
+        })}
+        <text x="70" y="64" textAnchor="middle" className="fill-[#233D4D] font-heading font-black" fontSize="30">{total}</text>
+        <text x="70" y="86" textAnchor="middle" className="fill-gray-500" fontSize="12">Rooms</text>
+      </svg>
+      <ul className="w-full max-w-[14rem] space-y-2 text-sm">
+        {Object.entries(ROOM_STATUS).map(([k, v]) => {
+          const n = rooms.filter((x) => x.status === k).length
+          return (
+            <li key={k} className="flex items-center justify-between gap-3">
+              <span className="flex items-center gap-2 text-gray-600"><span className="h-2.5 w-2.5 rounded-full" style={{ background: ROOM_HEX[k] }} aria-hidden="true" />{v.label}</span>
+              <strong className="tabular-nums text-dark">{n}</strong>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
+// Rooms booked each of the next seven nights: one series, so no legend. A 2px
+// line with 8px points over a light area, today and the busiest night labelled,
+// a tooltip on every point, and a hidden table for screen readers.
+function NightsChart({ bookings, sellable, today }) {
+  const [hover, setHover] = useState(null)
   const live = bookings.filter((b) => b.status === 'reserved' || b.status === 'checked_in')
   const nights = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(today, i)
-    const booked = new Set(live.filter((b) => b.check_in <= d && b.check_out > d).map((b) => b.room_id)).size
     return {
-      d, booked,
-      pct: sellable ? Math.min(100, Math.round((booked / sellable) * 100)) : 0,
+      d,
+      booked: new Set(live.filter((b) => b.check_in <= d && b.check_out > d).map((b) => b.room_id)).size,
       arrive: live.filter((b) => b.check_in === d).length,
       leave: bookings.filter((b) => b.check_out === d && b.status !== 'cancelled').length,
     }
   })
-  const peak = nights.reduce((m, n, i) => (n.pct > nights[m].pct ? i : m), 0)
+  const W = 560, H = 290, L = 34, R = 14, T = 24, B = 34
+  const max = Math.max(sellable, 1)
+  const step = Math.max(1, Math.ceil(max / 4))
+  const ticks = Array.from({ length: Math.floor(max / step) + 1 }, (_, i) => i * step)
+  const x = (i) => L + (i * (W - L - R)) / 6
+  const y = (v) => T + (1 - v / max) * (H - T - B)
+  const line = nights.map((n, i) => `${i ? 'L' : 'M'}${x(i)} ${y(n.booked)}`).join(' ')
+  const area = `${line} L${x(6)} ${y(0)} L${x(0)} ${y(0)} Z`
+  const peak = nights.reduce((m, n, i) => (n.booked > nights[m].booked ? i : m), 0)
+  const label = (n, i) => (i === 0 ? 'Tonight' : new Date(`${n.d}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'short' }))
+  const h = hover !== null ? nights[hover] : null
   return (
-    <div>
-      <div className="grid grid-cols-7 gap-2 sm:gap-4">
-        {nights.map((n, i) => (
-          <div key={n.d} className="group flex flex-col items-center">
-            <div className="relative flex h-36 w-full items-end justify-center rounded-lg bg-gray-50">
-              <span className={`absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md px-1.5 text-xs font-bold text-dark ${i === 0 || i === peak ? '' : 'opacity-0 group-hover:opacity-100'}`}>{n.pct}%</span>
-              <div className="w-3/5 max-w-[3rem] rounded-t bg-dark transition-[height] duration-700" style={{ height: `${Math.max(n.pct, 2)}%` }}
-                title={`${shortDay(n.d)}: ${n.booked} of ${sellable} rooms booked (${n.pct}%), ${n.arrive} arriving, ${n.leave} leaving`} />
-            </div>
-            <p className={`mt-2 text-xs font-bold ${i === 0 ? 'text-[#A8420B]' : 'text-dark'}`}>{i === 0 ? 'Tonight' : new Date(`${n.d}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' })}</p>
-            <p className="mt-0.5 text-[0.7rem] text-gray-500">{n.arrive} in · {n.leave} out</p>
-          </div>
+    <div className="relative">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Rooms booked over the next seven nights" onMouseLeave={() => setHover(null)}>
+        <defs>
+          <linearGradient id="nights-fill" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#FE7F2D" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#FE7F2D" stopOpacity="0.02" />
+          </linearGradient>
+        </defs>
+        {ticks.map((t) => (
+          <g key={t}>
+            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#EEF0F3" strokeWidth="1" />
+            <text x={L - 8} y={y(t)} textAnchor="end" dominantBaseline="middle" fontSize="11" className="fill-gray-400">{t}</text>
+          </g>
         ))}
-      </div>
+        <path d={area} fill="url(#nights-fill)" />
+        <path d={line} fill="none" stroke="#FE7F2D" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={T} y2={y(0)} stroke="#233D4D" strokeOpacity="0.25" strokeDasharray="3 3" />}
+        {nights.map((n, i) => (
+          <g key={n.d}>
+            <circle cx={x(i)} cy={y(n.booked)} r={hover === i ? 6 : 4.5} fill="#FE7F2D" stroke="#fff" strokeWidth="2" />
+            {(i === 0 || i === peak) && hover === null && (
+              <text x={x(i)} y={y(n.booked) - 12} textAnchor="middle" fontSize="11" fontWeight="700" className="fill-[#233D4D]">{n.booked}</text>
+            )}
+            <text x={x(i)} y={H - 12} textAnchor="middle" fontSize="11" fontWeight={i === 0 ? 700 : 500} className={i === 0 ? 'fill-[#A8420B]' : 'fill-gray-500'}>{label(n, i)}</text>
+            <rect x={x(i) - (W - L - R) / 12} y={T} width={(W - L - R) / 6} height={H - T - B} fill="transparent"
+              onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)} tabIndex={0} aria-label={`${label(n, i)}: ${n.booked} of ${sellable} rooms booked`} />
+          </g>
+        ))}
+      </svg>
+      {h && (
+        <div className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-lg bg-[#13232D] px-3 py-2 text-xs text-white shadow-lg"
+          style={{ left: `${(x(hover) / W) * 100}%` }}>
+          <p className="font-bold">{shortDay(h.d)}</p>
+          <p className="mt-0.5 text-white/80">{h.booked} of {sellable} rooms booked</p>
+          <p className="text-white/80">{h.arrive} arriving · {h.leave} leaving</p>
+        </div>
+      )}
       <table className="sr-only">
         <caption>Rooms booked over the next seven nights</caption>
-        <thead><tr><th>Night</th><th>Rooms booked</th><th>Occupancy</th><th>Arriving</th><th>Leaving</th></tr></thead>
-        <tbody>{nights.map((n) => <tr key={n.d}><td>{shortDay(n.d)}</td><td>{n.booked} of {sellable}</td><td>{n.pct}%</td><td>{n.arrive}</td><td>{n.leave}</td></tr>)}</tbody>
+        <thead><tr><th>Night</th><th>Rooms booked</th><th>Arriving</th><th>Leaving</th></tr></thead>
+        <tbody>{nights.map((n) => <tr key={n.d}><td>{shortDay(n.d)}</td><td>{n.booked} of {sellable}</td><td>{n.arrive}</td><td>{n.leave}</td></tr>)}</tbody>
       </table>
     </div>
   )

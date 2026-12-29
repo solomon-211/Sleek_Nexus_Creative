@@ -76,27 +76,34 @@ export function Segmented({ value, onChange, options, className = '' }) {
 // ─── Surfaces ────────────────────────────────────────────────────────────────
 export function Card({ title, subtitle, icon, actions, children, className = '', padded = true }) {
   return (
-    <section className={`card-still ${className}`}>
+    <section className={`card-still !rounded-2xl ${className}`}>
       {(title || actions) && (
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-4">
-          <div className="flex min-w-0 items-center gap-3">
-            {icon && (
-              <span className="icon-tile h-9 w-9">
-                <i className={`fas ${icon} text-[0.8rem]`} aria-hidden="true" />
-              </span>
-            )}
+        <header className="inn-card-head flex flex-wrap items-center justify-between gap-3 rounded-t-[calc(1rem-1px)] px-5 py-3.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <i className={`fas ${icon || cardIcon(title)} text-[0.9rem] text-primary`} aria-hidden="true" />
             <div className="min-w-0">
-              {title && <h2 className="font-heading text-base font-black uppercase tracking-tight text-dark">{title}</h2>}
-              {subtitle && <p className="text-xs text-gray-500">{subtitle}</p>}
+              {title && <h2 className="font-heading text-[0.95rem] font-bold leading-tight text-white">{title}</h2>}
+              {subtitle && <p className="mt-0.5 text-xs text-white/60">{subtitle}</p>}
             </div>
           </div>
-          {actions && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{actions}</div>}
+          {actions && <div className="inn-actions flex min-w-0 max-w-full flex-wrap items-center gap-2">{actions}</div>}
         </header>
       )}
       <div className={padded ? 'p-5' : ''}>{children}</div>
     </section>
   )
 }
+
+// An icon for a card or page from its title, so every screen gets one
+// without each having to pick.
+const ICON_WORDS = [
+  [/request|order/i, 'fa-bell-concierge'], [/booking|reservation|stay/i, 'fa-calendar-check'], [/calendar|night/i, 'fa-calendar-days'],
+  [/guest/i, 'fa-users'], [/room|board/i, 'fa-bed'], [/clean/i, 'fa-spray-can-sparkles'], [/repair|maint|problem|upkeep/i, 'fa-screwdriver-wrench'],
+  [/report|money|revenue|income|paid/i, 'fa-chart-column'], [/bill|invoice|payment|folio/i, 'fa-file-invoice-dollar'], [/audit/i, 'fa-clipboard-list'],
+  [/service|price/i, 'fa-tags'], [/photo/i, 'fa-images'], [/manager|team|staff/i, 'fa-user-tie'], [/security|sign-in|password/i, 'fa-shield-halved'],
+  [/setting|hotel|propert/i, 'fa-gear'], [/sync|saved change|offline/i, 'fa-rotate'], [/profile|account/i, 'fa-user'], [/action/i, 'fa-bolt'],
+]
+const cardIcon = (title) => (typeof title === 'string' && ICON_WORDS.find(([re]) => re.test(title))?.[1]) || 'fa-hotel'
 
 const TONES = {
   green: { chip: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20', dot: 'bg-emerald-500', fill: 'bg-emerald-500', soft: 'bg-emerald-50 border-emerald-200 text-emerald-800' },
@@ -129,39 +136,42 @@ export function Avatar({ name = '?', size = 'md' }) {
   return <span className={`inline-flex flex-shrink-0 items-center justify-center rounded-full font-bold ${tint} ${sizes[size]}`} aria-hidden="true">{initials}</span>
 }
 
-export function PageHead({ title, subtitle, eyebrow, actions }) {
+export function PageHead({ title, subtitle, eyebrow, actions, icon }) {
   return (
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-      <div className="min-w-0">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="font-heading text-[clamp(min(1.75rem,9vw),3vw,2.25rem)] font-black uppercase leading-[1.05] tracking-[-0.02em] text-dark">{title}</h1>
-        {subtitle && <p className="mt-2 max-w-2xl text-base text-muted">{subtitle}</p>}
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="flex min-w-0 items-center gap-4">
+        <span className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-xl bg-[#13232D] text-lg text-primary shadow-[0_8px_18px_-10px_rgba(19,35,45,0.8)]">
+          <i className={`fas ${icon || cardIcon(typeof title === 'string' ? title : eyebrow)}`} aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          {eyebrow && <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[#A8420B]">{eyebrow}</p>}
+          <h1 className="font-heading text-[clamp(1.4rem,2.4vw,1.85rem)] font-black leading-tight tracking-[-0.01em] text-dark">{title}</h1>
+          {subtitle && <p className="mt-0.5 max-w-2xl text-sm text-muted">{subtitle}</p>}
+        </div>
       </div>
       {actions && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{actions}</div>}
     </div>
   )
 }
 
+const STAT_TONES = { navy: 'bg-[#13232D] text-white', orange: 'bg-primary text-[#13232D]', green: 'bg-emerald-600 text-white', red: 'bg-red-600 text-white', blue: 'bg-sky-600 text-white' }
 export function Stat({ label, value, sub, icon, tone = 'navy', progress }) {
-  const icons = {
-    navy: 'icon-tile-navy',
-    orange: '',
-    green: 'icon-tile-green',
-    red: 'icon-tile-red',
-  }
   return (
-    <div className="card-still h-full p-5">
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-[0.8rem] font-semibold text-gray-500">{label}</p>
-        {icon && <span className={`icon-tile h-11 w-11 ${icons[tone] ?? ''}`}><i className={`fas ${icon} text-base`} aria-hidden="true" /></span>}
+    <div className="relative h-full overflow-hidden rounded-2xl border border-[#EFE7DC] bg-gradient-to-r from-white via-white to-[#FFE9D6] p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_10px_22px_-14px_rgba(16,24,40,0.25)]">
+      <span aria-hidden="true" className="absolute inset-y-3 right-0 w-1 rounded-l-full bg-primary/70" />
+      <div className="flex items-center gap-4">
+        {icon && <span className={`grid h-12 w-12 flex-shrink-0 place-items-center rounded-full ${STAT_TONES[tone] ?? STAT_TONES.navy}`}><i className={`fas ${icon} text-base`} aria-hidden="true" /></span>}
+        <div className="min-w-0">
+          <p className="break-words font-heading text-[1.6rem] font-black leading-none tracking-tight text-dark">{value}</p>
+          <p className="mt-1.5 text-[0.8rem] font-semibold text-gray-600">{label}</p>
+        </div>
       </div>
-      <p className="mt-1 break-words font-heading text-[1.75rem] font-black leading-none tracking-tight text-dark">{value}</p>
       {progress !== undefined && (
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-gray-100" role="presentation">
           <div className="h-full rounded-full bg-dark transition-all duration-700" style={{ width: `${Math.min(100, Math.max(0, progress))}%` }} />
         </div>
       )}
-      {sub && <p className="mt-2.5 text-xs text-gray-500">{sub}</p>}
+      {sub && <p className="mt-3 text-xs text-gray-500">{sub}</p>}
     </div>
   )
 }
@@ -262,8 +272,8 @@ export function Table({ head, children, empty }) {
     <div className="overflow-x-auto">
       <table className="w-full min-w-[37.5rem] text-left text-sm">
         <thead>
-          <tr className="border-b border-gray-100 bg-gray-50/70 text-[0.7rem] font-bold uppercase tracking-wider text-gray-500">
-            {head.map((h) => <th key={h} className="px-5 py-3">{h}</th>)}
+          <tr className="border-b border-gray-200 bg-[#F6F3EF] text-[0.7rem] font-bold uppercase tracking-wider text-dark/70">
+            {head.map((h) => <th key={h} className="whitespace-nowrap px-5 py-3">{h}</th>)}
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-100">{children}</tbody>

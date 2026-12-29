@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { LogIn, ArrowUpRight, Phone, Mail, MapPin, Clock3, Whatsapp, Send } from '../icons'
+import { ArrowUpRight, Phone, Mail, MapPin, Clock3, Whatsapp, Send } from '../icons'
 import { socials } from '../../lib/site'
 import { SNCINN_EMAIL, SNCINN_PHONE, SNCINN_TEL, SNCINN_WHATSAPP } from './contact-info'
 
@@ -63,7 +63,6 @@ export default function SiteLayout() {
           </ul>
 
           <div className="hidden flex-shrink-0 items-center gap-2 lg:flex xl:gap-4">
-            <Link to="/sncinn/login" className="flex items-center gap-2 whitespace-nowrap rounded-md bg-dark px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:bg-[#2C4A5C]"><i className="fas fa-right-to-bracket text-xs text-primary" aria-hidden="true" />Sign in</Link>
             {/* Navy while you are on the contact page it opens. */}
             <NavLink to="/sncinn/contact" className={({ isActive }) => `btn-primary whitespace-nowrap px-6 py-2.5 text-sm font-bold uppercase tracking-wide ${isActive ? '!bg-dark !text-white' : ''}`}>Get started</NavLink>
           </div>
@@ -91,9 +90,6 @@ export default function SiteLayout() {
                   {l.label}
                 </NavLink>
               ))}
-              <NavLink to="/sncinn/login" onClick={() => setOpen(false)} className="flex w-full items-center gap-2 border-b border-gray-200 px-6 py-3.5 text-base font-semibold text-dark transition-colors hover:bg-gray-50">
-                <LogIn size={14} aria-hidden="true" /> Sign in
-              </NavLink>
               <div className="px-6 py-4">
                 <Link to="/sncinn/contact" onClick={() => setOpen(false)} className="text-sm uppercase btn-primary w-full justify-center">Get started</Link>
               </div>

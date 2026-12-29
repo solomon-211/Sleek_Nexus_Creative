@@ -108,7 +108,7 @@ test('nobody can write who checked a guest in or out by hand', async () => {
 })
 
 test('booking status only moves forward', async () => {
-  const id = await book(manager, room102, '2027-04-01', '2027-04-02')
+  const id = await book(manager, room102, '2029-04-01', '2029-04-02')
   const early = await t.fails(t.as(manager, ({ q }) => q(`update bookings set status = 'checked_out' where id = $1`, [id])))
   assert.match(early.message, /Only a checked-in booking/)
   await t.as(manager, ({ q }) => q(`update bookings set status = 'checked_in' where id = $1`, [id]))

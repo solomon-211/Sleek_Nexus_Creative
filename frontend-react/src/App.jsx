@@ -22,6 +22,7 @@ const Privacy    = lazyPage(() => import('./pages/Privacy'))
 const Terms      = lazyPage(() => import('./pages/Terms'))
 const GetStarted = lazyPage(() => import('./pages/GetStarted'))
 const NotFound   = lazyPage(() => import('./pages/NotFound'))
+const ApplyPortal = lazyPage(() => import('./pages/apply/ApplyPortal'))
 
 // Services sub-pages
 const WebDev     = lazyPage(() => import('./pages/services/WebDev'))
@@ -93,7 +94,9 @@ function AnimatedRoutes() {
   const location = useLocation()
   return (
     <AnimatePresence mode="wait" initial={false}>
-      <Routes location={location} key={location.pathname}>
+      {/* The /apply portal counts as one page: moving between its screens does
+          not replay the page animation, so its bar stays still. */}
+      <Routes location={location} key={location.pathname.startsWith('/apply/') ? '/apply' : location.pathname}>
                   {/* Main */}
                   <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
                   <Route path="/innovation-hub" element={<PageWrapper><InnovationHub /></PageWrapper>} />
@@ -102,6 +105,7 @@ function AnimatedRoutes() {
                   <Route path="/work" element={<PageWrapper><Work /></PageWrapper>} />
                   <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
                   <Route path="/get-started" element={<PageWrapper><GetStarted /></PageWrapper>} />
+                  <Route path="/apply/*" element={<ApplyPortal />} />
                   <Route path="/privacy" element={<PageWrapper><Privacy /></PageWrapper>} />
                   <Route path="/terms" element={<PageWrapper><Terms /></PageWrapper>} />
 

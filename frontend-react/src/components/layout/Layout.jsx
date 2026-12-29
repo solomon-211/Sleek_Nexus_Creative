@@ -8,8 +8,17 @@ import PageViewTracker from './PageViewTracker'
 import { TransitionProvider } from '../ui/TransitionOverlay'
 import { motion } from 'framer-motion'
 import { pageVariants } from '../../lib/animations'
+import { useLocation } from 'react-router-dom'
+import { usePortalSignedIn, isPortalAuthPage } from '../../lib/portal-chrome'
 
 export default function Layout({ children }) {
+  const { pathname } = useLocation()
+  // Signed-in applicants are working inside the portal: no website navbar,
+  // footer, WhatsApp bubble or phone action bar there (the portal has its own
+  // bar and footer).
+  // The welcome / log-in / register screens are shown the same way.
+  const signedIn = usePortalSignedIn()
+  const inPortal = (signedIn && (pathname === '/apply' || pathname.startsWith('/apply/'))) || isPortalAuthPage(pathname)
   return (
     <TransitionProvider>
       <div className="flex flex-col min-h-screen">
@@ -21,10 +30,10 @@ export default function Layout({ children }) {
         </a>
         <ScrollToTop />
         <PageViewTracker />
-        <Navbar />
+        {!inPortal && <Navbar />}
         <motion.main
           id="main-content"
-          className="flex-1 pt-[8.25rem] lg:pt-[4.75rem]"
+          className={`flex-1 ${inPortal ? '' : 'pt-[8.25rem] lg:pt-[4.75rem]'}`}
           variants={pageVariants}
           initial="initial"
           animate="animate"
@@ -32,9 +41,9 @@ export default function Layout({ children }) {
         >
           {children}
         </motion.main>
-        <Footer />
-        <MobileActionBar />
-        <WhatsAppButton />
+        {!inPortal && <Footer />}
+        {!inPortal && <MobileActionBar />}
+        {!inPortal && <WhatsAppButton />}
         <CookieBanner />
       </div>
     </TransitionProvider>

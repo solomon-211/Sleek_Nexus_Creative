@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import Insights from '../components/admin/Insights'
+import Applications from '../components/admin/Applications'
 import {
   supabase, isConfigured, STATUSES, FORM_TYPES,
   signIn, signOut, fetchLeads, updateLead, isAdmin, toCsv,
@@ -202,7 +203,7 @@ function LeadDetail({ lead, onSaved, onClose }) {
 }
 
 function Dashboard({ session }) {
-  const [tab, setTab] = useState('leads') // leads | insights
+  const [tab, setTab] = useState('leads') // leads | applications | insights
   const [leads, setLeads] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -262,7 +263,7 @@ function Dashboard({ session }) {
             <span className="font-heading font-black uppercase text-sm hidden sm:inline">Sleek Nexus Creative</span>
           </Link>
           <nav className="flex items-center gap-1 bg-white/10 rounded-xl p-1" aria-label="Dashboard sections">
-            {[['leads', 'Leads', 'fa-inbox'], ['insights', 'Insights', 'fa-chart-column']].map(([id, label, icon]) => (
+            {[['leads', 'Leads', 'fa-inbox'], ['applications', 'Applications', 'fa-file-pen'], ['insights', 'Insights', 'fa-chart-column']].map(([id, label, icon]) => (
               <button key={id} onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-colors ${tab === id ? 'bg-white text-dark' : 'text-white/80 hover:text-white'}`}>
                 <i className={`fas ${icon} text-xs`} />{label}
@@ -277,7 +278,7 @@ function Dashboard({ session }) {
       </header>
 
       <main className="container-page py-8 sm:py-10">
-        {tab === 'insights' ? <Insights /> : (<>
+        {tab === 'insights' ? <Insights /> : tab === 'applications' ? <Applications /> : (<>
         {/* Status overview — also the status filter */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
           {[{ id: 'all', label: 'All leads' }, ...STATUSES].map((s) => (

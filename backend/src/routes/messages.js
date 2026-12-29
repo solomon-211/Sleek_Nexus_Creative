@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { z } from 'zod'
 import { getSupabase } from '../lib/supabase.js'
 import { notifyTeam } from '../lib/notify.js'
+import { confirmApplicant } from '../lib/confirm.js'
 
 const schema = z.object({
   type:     z.enum(['contact', 'get_started']),
@@ -110,6 +111,10 @@ messagesRoute.post('/', async (c) => {
   // still needs to send its own fallback email (false when Resend isn't
   // configured yet, or rejected the send).
   const notified = await notifyTeam(c.env, { type, name, email, phone, company, service, budget, timeline, message })
+
+  // Online applications (/apply): also confirm to the applicant. Checked
+  // against the database, and sent only to the account that owns it.
+  await confirmApplicant(c.env, supabase, { service, message })
 
   // 201 — created
   return c.json({ ok: true, notified }, 201)
